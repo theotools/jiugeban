@@ -1,4 +1,4 @@
-export type SourceKey = 'zaimanhua' | 'manhuagui';
+export type SourceKey = 'zaimanhua' | 'copymanga' | 'mangabz' | 'manhuagui' | 'manhuaren' | 'baozimh' | '8comic' | 'komiic' | 'dm5' | 'ykmh';
 
 export type ContentMode = 'L1' | 'L2' | 'L3';
 
@@ -11,10 +11,38 @@ export interface PageRef {
   h?: number;
 }
 
-export interface Chapter {
-  /** 本站穩定 key：`zmh-{comicId}-{chapterId}` */
+/** 一條來源線路（某個 source 嘅某部作品） */
+export interface TitleLine {
   id: string;
   source: SourceKey;
+  sourceName: string;
+  slug: string;
+  externalKey: string;
+  externalId: string;
+  sourceUrl: string;
+  mode: ContentMode;
+  hot: number;
+  lastUpdatedAt: number | null;
+  latestChapter: string | null;
+  chapterCount: number;
+  internalChapterCount: number;
+  coverUrl: string;
+  author: string;
+  isPrimary: boolean;
+}
+
+/** 章節基本資料（每一話都帶住自己來源嘅 context，方便多源線路） */
+export interface ChapterBase {
+  /** 本站穩定 key：`{source}-{comicId}-{chapterId}` */
+  id: string;
+  source: SourceKey;
+  sourceName: string;
+  /** 所屬來源作品 id／slug（線路） */
+  sourceTitleId: string;
+  sourceSlug: string;
+  /** 圖片代理會用到：source + externalKey + externalId + sourceChapterId */
+  sourceExternalKey: string;
+  sourceExternalId: string;
   sourceChapterId: string;
   title: string;
   titleHans: string;
@@ -27,17 +55,23 @@ export interface Chapter {
   sourceUrl: string;
 }
 
+export interface Chapter extends ChapterBase {
+  /** 同一話喺其他來源嘅版本（線路 2/3…） */
+  alt?: ChapterBase[];
+}
+
 export interface Title {
-  /** 穩定 key：`{source}-{externalId}` */
+  /** 穩定 key：canonical primary `{source}-{externalId}` */
   id: string;
   slug: string;
+  /** primary line 嘅 source 資料（向後兼容） */
   source: SourceKey;
   sourceName: string;
   externalId: string;
   externalKey: string;
   /** 繁體顯示名 */
   title: string;
-  /** 簡體原名 */
+  /** 簡體名 */
   titleHans: string;
   aliases: string[];
   author: string;
@@ -55,6 +89,8 @@ export interface Title {
   lastUpdatedAt: number | null;
   latestChapter: string | null;
   chapters: Chapter[];
+  /** 所有來源線路（primary 排第一） */
+  lines: TitleLine[];
   syncedAt: number;
   hidden?: boolean;
 }
@@ -62,6 +98,7 @@ export interface Title {
 export interface LibraryFile {
   generatedAt: number;
   source: string;
+  sources?: string[];
   titles: Title[];
 }
 

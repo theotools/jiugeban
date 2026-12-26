@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { readerChapters, readerNeighbours, pageImageSrc, getReaderChapter } from '../../data/library';
+import { readerChapters, readerNeighbours, pageImageSrc, getReaderChapter, isReadable } from '../../data/library';
 import { formatDate } from '../../lib/format';
 
 export function getStaticPaths() {
@@ -14,7 +14,7 @@ interface Props {
 const rc = getReaderChapter(Astro.props.chapterId);
 if (!rc) throw new Error(`Reader chapter not found: ${Astro.props.chapterId}`);
 
-const { title, chapter } = rc;
+const { title, chapter, variants } = rc;
 const { prev, next } = readerNeighbours(rc);
 const pages = chapter.pages ?? [];
 const canonical = `/read/${chapter.id}`;
@@ -67,8 +67,24 @@ const readerData = {
       </h1>
       <p>
         <span data-no-i18n><span class="hant-only">{chapter.title}</span><span class="hans-only">{chapter.titleHans}</span></span>
-        · {formatDate(chapter.publishedAt, true)} · 共 {pages.length} 頁
+        · {formatDate(chapter.publishedAt, true)} · 共 {pages.length} 頁 · 來源：{chapter.sourceName}
       </p>
+      {variants.length > 1 && (
+        <div class="line-switch" aria-label="線路切換">
+          <span class="muted small">線路：</span>
+          {variants.map((v, i) => {
+            const active = v.id === chapter.id;
+            const readable = isReadable(v);
+            return active ? (
+              <span class="chip on">線路 {i + 1} · {v.sourceName}（本站）</span>
+            ) : (
+              <a class="chip" href={readable ? `/read/${v.id}` : v.sourceUrl} target={readable ? undefined : '_blank'} rel={readable ? undefined : 'noopener'}>
+                線路 {i + 1} · {v.sourceName}{readable ? '' : ' ↗'}
+              </a>
+            );
+          })}
+        </div>
+      )}
     </header>
 
     <div class="reader-ad">
@@ -80,7 +96,7 @@ const readerData = {
         <>
           <figure>
             <img
-              src={pageImageSrc(title, chapter, i)}
+              src={pageImageSrc(chapter, i)}
               alt={`${title.title} ${chapter.title} 第 ${i + 1} 頁`}
               width="820"
               height="1160"

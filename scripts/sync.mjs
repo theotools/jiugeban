@@ -23,7 +23,7 @@ import { createZaimanhuaAdapter, ZAIMANHUA } from './adapters/zaimanhua.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const OUT = path.join(ROOT, 'src', 'data', 'generated', 'library.json');
+const OUT = path.join(ROOT, 'src', 'data', 'generated', 'sources', 'zaimanhua.json');
 
 const args = Object.fromEntries(
   process.argv

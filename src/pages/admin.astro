@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { titles, library } from '../data/library';
+import { titles, library, internalChapterCount } from '../data/library';
 import { formatDate } from '../lib/format';
 
 const rows = titles.map((t) => ({
@@ -19,7 +19,7 @@ const rows = titles.map((t) => ({
   latestAt: t.lastUpdatedAt,
 }));
 const totalChapters = titles.reduce((n, t) => n + t.chapters.length, 0);
-const l2Chapters = titles.reduce((n, t) => n + t.chapters.filter((c) => c.pages && c.pages.length > 0).length, 0);
+const l2Chapters = titles.reduce((n, t) => n + internalChapterCount(t), 0);
 ---
 
 <Base title="後台" description="九格半後台：作品模式、DMCA 下架與 takedown log。" noindex>

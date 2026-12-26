@@ -1125,6 +1125,31 @@ a.tag:hover {
   white-space: pre-line;
 }
 
+.line-list,
+.line-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 6px;
+}
+
+.line-switch {
+  justify-content: center;
+  margin: 14px 0 0;
+}
+
+.line-switch .chip {
+  font-size: 0.78rem;
+  padding: 5px 11px;
+}
+
+a.chip:hover {
+  color: var(--paper);
+  background: var(--acc-soft);
+  border-color: rgba(255, 90, 54, 0.4);
+}
+
 .detail-actions {
   display: flex;
   flex-wrap: wrap;

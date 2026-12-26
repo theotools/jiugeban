@@ -3,53 +3,63 @@
 > **一頁九格半，故事看不完。**
 > Astro 5 靜態前台 + Cloudflare Pages Functions + D1 + R2 + GitHub Actions，按 JUHUI（劇匯）嘅零伺服器模式重寫；目標：一個人、每月 ≤ US$50、香港／台灣／內地同步。
 
-**🌐 試用網址（2026-12-26 已部署）：<https://jiugeban.pages.dev>**
-免費 Cloudflare Pages 試用；`jiugeban.com` 未註冊。已建 D1 `jiugeban`（APAC，已跑 migration）、R2 `jiugeban-images`（7 日 lifecycle，頭 4 部作品 8 話共 51 張圖已預熱入 R2）。Admin 目前仍係本機預覽。
+**🌐 試用網址（2026-12-27 已更新部署）：<https://jiugeban.pages.dev>**
+免費 Cloudflare Pages 試用；`jiugeban.com` 未註冊。已建 D1 `jiugeban`（APAC，已跑 migration）、R2 `jiugeban-images`（7 日 lifecycle；再漫畫 51 張 + 拷貝漫畫 508 張 L2 圖已預熱入 R2；拷貝 12 個章節嘅 page list 亦已上傳 R2）。Admin 目前仍係本機預覽。
 
 ---
 
-## 而家做到咩（2026-12-26 第一 slice）
+## 而家做到咩（2026-12-27 第二 slice：多源 + 深度）
 
 | 功能 | 狀態 |
 |---|---|
-| 再漫畫（zaimanhua）真實資料同步 | ✅ 28 部作品、1,434 話章節；4 部熱門作品共 8 話有內頁可站內閱讀 |
-| 首頁 | ✅ 主打 Hero、繼續閱讀、數據條、人氣排行、最新更新、題材篩選 |
-| 作品頁 `/manga/[slug]` | ✅ 封面、作者、狀態、標籤、簡介、章節目錄（可切換新舊排序）、相關作品、JSON-LD |
-| 閱讀器 `/read/[id]` | ✅ 垂直捲動、lazy load、預載、進度條、自動記住頁數並回復位置、鍵盤 ← →、收藏、圖片失敗重試 |
-| 搜尋 `/search` | ✅ 靜態分塊索引、OpenCC 繁簡互通、別名／作者／拼音 slug、狀態篩選、URL query 同步 |
+| 來源 | ✅ **3 個**：拷貝漫畫（60 部）、Mangabz（40 部 L1）、再漫畫（28 部）→ 128 個來源作品 → **125 部 canonical 作品**（3 部跨源合併多線路） |
+| 章節深度 | ✅ **21,848 話**章節（另有 366 個跨源 alt 線路）；**20 話可站內閱讀**（再漫畫 8 話 + 拷貝 12 話） |
+| 拷貝漫畫 adapter | ✅ API v3（實測 total 57,095 部）＋章節頁 AES-128-CBC 解密；L2 圖片代理 production 實測 MISS→HIT |
+| Mangabz adapter | ✅ 繁中 L1：排行榜／詳情／章節索引（9,928 話）；已同拷貝合併 3 部作品（一拳超人／古見同學／碧藍之海） |
+| 多源資料模型 | ✅ canonical `Title` + `lines[]`；章節 `alt[]` 線路；`build-library.mjs` 保守合併（標題/別名 + 作者）；標題頁「線路」pill、章節「N 線路」badge、閱讀器「線路切換」 |
+| 首頁 | ✅ 主打 Hero、繼續閱讀、數據條、人氣排行、最新更新、題材篩選（動態來源文字） |
+| 作品頁 `/manga/[slug]` | ✅ 封面、作者、狀態、標籤、簡介、線路、章節目錄（可切換新舊排序）、相關作品、JSON-LD |
+| 閱讀器 `/read/[id]` | ✅ 垂直捲動、lazy load、預載、進度條、自動記住頁數並回復位置、鍵盤 ← →、收藏、圖片失敗重試、多線路切換 |
+| 搜尋 `/search` | ✅ 靜態分塊索引（125 部）、OpenCC 繁簡互通、別名（例：我独自升级 / one punch man → 一拳超人）、作者、狀態篩選 |
 | 書架 `/me` | ✅ 免登入 localStorage；收藏、最近閱讀、進度百分比、清除紀錄 |
 | 繁簡切換 | ✅ 全站 UI 文字 + 作品名（`.hant-only` / `.hans-only`）、持久化、搜尋與閱讀頁跟隨 |
 | 後台 `/admin` | 🟡 MVP 預覽：作品表、模式切換、L0 下架、takedown log、CSV 匯出（存 localStorage；D1 接線係下一 slice） |
 | DMCA / About / 404 / SEO | ✅ `/dmca`、`/about`、`/404`、robots、sitemap、canonical、OG、JSON-LD、IndexNow 準備中 |
-| 圖片代理 `/i/...` | ✅ Pages Function：白名單驗證、回源重抓簽名、R2 快取（wrangler pages dev 實測 HIT/MISS）、邊緣 cache header |
+| 圖片代理 `/i/...` | ✅ Pages Function：`zaimanhua` + `copymanga` 白名單驗證、R2 快取、copymanga 先讀 R2 page list 再抓 CDN 圖 |
 | D1 schema | ✅ `migrations/0001_init.sql`（source/title/chapter/page_cache/takedown/audit_log/crawl_run）；runtime 未接 |
-| 測試 | ✅ `npm run check` 0 errors；`npm run test:smoke` 7 項；`npm run build` 44 頁 |
+| 測試 | ✅ `npm run check` 0 errors / 0 warnings / 1 hint；`npm run test:smoke` 9 項；`npm run build` 153 頁 |
 
 **下一 slice 優先次序：**
-1. 接 D1：`sync --d1` 寫入 → `/manga`、`/read` 改用 Function SSR 讀 D1 → admin API（Cloudflare Access + `withAuth`）→ L0 下架真正即時生效（D1 hidden + epoch bump + R2 prefix delete + deploy hook）。
-2. 看漫畫（manhuagui）L1 adapter（繁中章節索引，點入跳原站）。
-3. 正式部署 Cloudflare Pages + 填 `wrangler.toml` + 由 production IP 重跑一次 `crawl:test`。
-4. CI／E2E／圖片 403 監控／Telegram 通知。
+1. 看漫畫（manhuagui）L1 adapter（繁中；用 `mhgui.com` 備援；先 metadata + 章節外連）。
+2. 漫畫人／8comic／包子（App API／GoDa API）→ 再擴深度；Komiic、漫蛙。
+3. 接 D1：`sync --d1` 寫入 → `/manga`、`/read` 改用 Function SSR 讀 D1 → admin API（Cloudflare Access + `withAuth`）→ L0 下架真正即時生效（D1 hidden + epoch bump + R2 prefix delete + deploy hook）。
+4. CI／E2E／圖片 403 監控／Telegram 通知；`sync` 完自動 `pages:upload`。
 
 ---
 
 ## 快速開始
 
-需求：Node **>= 22.18**（大 build 建議 Node 22；本機 Node 26 建 44 頁冇問題）。
+需求：Node **>= 22.18**（大 build 建議 Node 22；本機 Node 26 建 153 頁冇問題）。
 
 ```bash
 npm install
 npm run dev                    # http://localhost:4321（astro dev 冇 Functions，閱讀器圖片直連原站）
 
-npm run sync                   # 抓再漫畫 → src/data/generated/library.json（約 50 秒）
-npm run sync -- --limit=12 --pages-titles=2   # 細量 sync
-npm run crawl:test search "海贼王"             # 印 adapter 解析結果
+# 三個來源分開 sync（全部會保留已抓 pages；再 build-library 合併）
+npm run sync:zmh               # 再漫畫 → src/data/generated/sources/zaimanhua.json（約 50 秒）
+npm run sync:copy -- --limit=60 --pages-titles=6 --chapters-per-title=2   # 拷貝（約 3.5 分鐘）
+npm run sync:mbz -- --limit=40 --pages=5                                  # Mangabz L1（約 1 分鐘）
+npm run library                # sources/*.json → library.json（跨源合併）
+npm run index                  # library.json → public/lib/idx（predev / prebuild 會自動跑）
+npm run pages:upload           # 將拷貝 L2 章節 page list 上傳 R2（要 wrangler login；production Proxy 必需）
+# 或者一次過：npm run sync   （zmh + copy + mbz + library + index；pages:upload 另外跑）
+
+npm run crawl:test search "海贼王"             # 印 zaimanhua adapter 解析結果
 npm run crawl:test title soushen1
 npm run crawl:test pages soushen1 87931 199932
 
-npm run index                  # 重新產生 public/lib/idx（predev / prebuild 會自動跑）
 npm run check                  # astro check
-npm run test:smoke             # 離線資料不變量 + parser fixture
+npm run test:smoke             # 離線資料不變量 + parser fixture（zaimanhua + copymanga）
 npm run build                  # dist/
 npm run preview                # 靜態預覽（圖片 /i/ 會 404；要測 Function 見下）
 
@@ -65,12 +75,17 @@ npx wrangler pages dev dist --port 8788
 ### 已驗證（本機）
 
 ```text
-npm run check       → 0 errors / 0 warnings / 2 hints
-npm run build       → 44 page(s) built in ~2.3s
-npm run test:smoke  → 7 項通過（28 部、1,434 話、8 話有內頁）
-wrangler pages dev  → /api/health 200；/i/zaimanhua/zhuoguishi/67387/134293/0 第一次 200 image/jpeg（回源），第二次 24ms（R2 HIT）；壞 key 400
-瀏覽器實測（手機 751px）：繁簡切換、搜尋「捉鬼师」「捉鬼師」「booky」、閱讀器載入／進度／回復位置／收藏、詳情頁收藏與章節排序、/me、/admin 篩選
-桌面 1280×900：Edge headless 截圖正常（header 搜尋、Hero、rail、grid）
+npm run check       → 0 errors / 0 warnings / 1 hint
+npm run build       → 153 page(s) built in ~4.1s
+npm run test:smoke  → 9 項通過（125 部 canonical、22,214 章節 id、366 個 alt 線路、20 個站內版本）
+wrangler pages dev / production 實測：
+  /api/health 200
+  /i/zaimanhua/... 第一次回源 200、R2 HIT 24ms
+  /i/copymanga/modujingbingdenuli/<uuid>/<uuid>/0 → R2 page list → CDN 圖 200（MISS 1.2–2s、HIT ~1s）
+  壞 key 400
+瀏覽器實測（手機）：繁簡切換、搜尋「捉鬼师／捉鬼師／booky／我独自升级／one punch man」、
+  拷貝閱讀器（魔都精兵的奴隸 61 頁、進度 p16/61）、進度回復、收藏、詳情頁線路 pill、
+  /me、/admin 篩選；合併作品「一拳超人」線路（拷貝＋Mangabz）正常顯示
 ```
 
 ---
@@ -107,10 +122,16 @@ manhua/
 │  ├─ favicon.svg / icon-*.png / og-cover.png / manifest.webmanifest / robots.txt
 │  └─ lib/idx/                 # 生成：搜尋索引（gitignore）
 ├─ scripts/
-│  ├─ adapters/zaimanhua.mjs   # zaimanhua adapter（search/getTitle/getChapters/getPages/healthCheck）
+│  ├─ adapters/zaimanhua.mjs   # 再漫畫 adapter（search/getTitle/getChapters/getPages/healthCheck）
+│  ├─ adapters/copymanga.mjs   # 拷貝 adapter（API v3 + AES-128-CBC；parseCopymangaChapter）
+│  ├─ adapters/mangabz.mjs     # Mangabz adapter（L1；排行榜／搜尋／詳情／章節）
 │  ├─ lib/http.mjs             # 每域排隊、1.2s ± 400ms、retry、403/驗證偵測、SourceError
-│  ├─ sync.mjs                 # discovery（rank/home/category）→ detail → pages → library.json
+│  ├─ sync.mjs                 # 再漫畫 discovery（rank/home/category）→ detail → pages → sources/zaimanhua.json
+│  ├─ sync-copymanga.mjs       # 拷貝 discovery（popular + latest）→ detail → chapters → pages → sources/copymanga.json
+│  ├─ sync-mangabz.mjs         # Mangabz discovery（列表）→ detail → chapters → sources/mangabz.json
+│  ├─ build-library.mjs        # sources/*.json → canonical library.json（合併同作品、lines、alt 線路）
 │  ├─ build-index.mjs          # library.json → 分塊搜尋索引
+│  ├─ upload-pages.mjs         # L2 章節 page list → R2 pages/...（copymanga production Proxy 需要）
 │  ├─ make-assets.mjs          # favicon.svg → icon / og PNG
 │  ├─ crawl-test.mjs           # CLI debug
 │  └─ smoke.mjs                # 離線測試
@@ -119,10 +140,12 @@ manhua/
 │  └─ api/health.ts
 └─ src/
    ├─ data/
-   │  ├─ types.ts              # Title / Chapter / PageRef / SearchRow
+   │  ├─ types.ts              # Title / TitleLine / Chapter / ChapterBase / PageRef / SearchRow
    │  ├─ seed.ts               # 冇 generated 時 fallback
-   │  ├─ library.ts            # import.meta.glob 載入 + helper（readerHref / latestChapters / …）
-   │  └─ generated/library.json# 生成：真實資料（commit；sync 會更新）
+   │  ├─ library.ts            # import.meta.glob 載入 + helper（readerHref / pageImageSrc / variants / lines…）
+   │  └─ generated/
+   │     ├─ sources/*.json     # 生成：每 source 一份（zaimanhua / copymanga / mangabz；commit）
+   │     └─ library.json       # 生成：合併後 canonical（commit）
    ├─ lib/
    │  ├─ site.ts               # 品牌、網域、email
    │  ├─ format.ts             # 日期、狀態、數字
@@ -145,23 +168,26 @@ manhua/
 
 ```text
 ① GitHub Actions（每 6 小時）/ 本機 npm run sync
-     → scripts/sync.mjs
-         discovery：抓 /rank、首頁、分類頁 HTML 抽 comic_py
-         detail：GET v4api.zaimanhua.com/api/v1/comic1/comic/detail?comic_py=...
-         pages（只限熱門頭 4 部 × 頭 2 話）：GET www.zaimanhua.com/view/{py}/{comicId}/{chapterId}
-     → src/data/generated/library.json（commit；sync 會保留已抓 pages）
-     → scripts/build-index.mjs → public/lib/idx/meta.json + {hash}/search-N.json
+     → sync.mjs / sync-copymanga.mjs / sync-mangabz.mjs
+       → src/data/generated/sources/{zaimanhua,copymanga,mangabz}.json（commit；會保留已抓 pages）
+     → build-library.mjs
+       → 跨源合併（正規化標題/別名 + 作者）→ canonical titles + lines[] + 章節 alt[]
+       → src/data/generated/library.json（commit）
+     → build-index.mjs → public/lib/idx/meta.json + {hash}/search-N.json
+     → （拷貝 L2）upload-pages.mjs → R2 pages/copymanga/{key}/{comicUuid}/{chapterUuid}.json
 
 ② npm run build（Astro）
-     → 首頁 / 排行 / 所有作品頁（靜態，SEO HTML）
-     → 只有 pages.length > 0 嘅章節先出 /read/[id]；其餘章節係 L1 外連
+     → 首頁 / 排行 / 所有 canonical 作品頁（靜態，SEO HTML）
+     → 只有 pages.length > 0 嘅章節（含 alt）先出 /read/[id]；其餘章節係 L1 外連
      → sitemap
 
 ③ 讀者
-     作品頁 → 章節（站內：/read/...；原站：L1 外連）
-     閱讀器 → 圖片 src = /i/zaimanhua/{key}/{comicId}/{chapterId}/{idx}（production）
-     圖片代理 → 驗證路徑 → R2 hit 即出 → miss 回源抓 chapter 頁抽 page_url → 抓圖 → 寫 R2 → 回傳
-     書架／進度 → localStorage（jgb_books / jgb_history）
+     作品頁 → 線路 pill；章節（站內：/read/...；原站：L1 外連；多線路章節有 badge）
+     閱讀器 → 圖片 src = /i/{source}/{sourceExternalKey}/{sourceExternalId}/{chapterSourceId}/{idx}（production）
+     圖片代理 → 驗證路徑 → R2 hit 即出 → 未 hit：
+       zaimanhua：回源抓 chapter 頁抽 page_url（帶 t 簽名）→ 抓圖
+       copymanga：讀 R2 page list → 抓 CDN 圖（Worker 直接 fetch 漫畫站會收 "error" 5 bytes）
+     書架／進度／偏好 → localStorage（jgb_books / jgb_history / jgb_lang）
 ```
 
 ### 三層 mode（L0–L3）
@@ -169,8 +195,8 @@ manhua/
 | 層 | 行為 | 現況 |
 |---|---|---|
 | **L0** | 完全下架：作品頁 410、搜尋移除、R2／CF purge、crawler 不再收錄 | admin 預覽有 flag；runtime 下一 slice |
-| **L1** | 只存 metadata + 章節索引；點入跳原站（預設） | ✅ 所有作品預設；只有已抓內頁嘅章節例外 |
-| **L2** | 圖片經 `/i/` proxy，R2 快取 bytes；每頁回源時重新解簽名 | ✅ 4 部作品 8 話 |
+| **L1** | 只存 metadata + 章節索引；點入跳原站（預設） | ✅ 所有作品預設；Mangabz 40 部全 L1；拷貝其餘章節 L1 |
+| **L2** | 圖片經 `/i/` proxy，R2 快取 bytes；每頁回源時重新解簽名／讀 page list | ✅ 再漫畫 4 部 8 話 + 拷貝 6 部 12 話（508 張圖已預熱 R2） |
 | **L3** | 下載永久存檔 | 未做（上線先唔好做） |
 
 ### 再漫畫 adapter 實測（比手冊 v1.0 更新）
@@ -183,6 +209,21 @@ manhua/
 - 圖片 `images.zaimanhua.com` 實測：帶 Referer、無 Referer、錯 Referer 都 200（但照帶 `Referer: https://www.zaimanhua.com/` + 正常 Chrome UA 最穩）。
 - 搜尋 API 對熱門日漫關鍵字未必排第一（例如「海贼王」top 1 係劇場版）；discovery 用 `/rank` + 首頁 + 分類頁，唔靠單一 keyword search。
 - 預設 sync 大約 43 個 request／48 秒（`limit=28`）；加量請預留時間。
+
+### 拷貝漫畫 adapter 實測（2026-12-26／27）
+
+- API base：`https://api.copy4000.com/api/v3`；headers `platform: 1`、`version: 2026.10.16`、手機 UA、Referer `https://www.mangacopy.com/`。冇 platform/version 會回空 list。
+- 排行榜：`GET /comics?ordering=-popular|-datetime_updated&limit=&offset=`（實測 total 57,095）；搜尋：`GET /search/comic?platform=1&q=&limit=&offset=`；詳情：`GET /comic2/{path_word}?platform=1`；章節：`GET /comic/{path_word}/group/{group}/chapters?limit=500&offset=`（每組最多 500，要 paginate）。
+- 章節內頁：desktop 頁 `https://www.mangacopy.com/comic/{path_word}/chapter/{chapter_uuid}` 有 `var cct = '...'`（16 byte AES-128 key）同 `var contentKey = '...'`（前 16 字元 = IV ASCII；其餘 hex = AES-128-CBC PKCS#7 ciphertext）→ 解密 → JSON `[{url}]`。圖片喺 `sh.mangafunb.fun` 等 CDN，免 Referer 都 200。
+- 域名叫法成日轉：Keiyoushi 認 `mangacopy.com`、`copy4000.com`、`copy5000.com`、`copy20.com`、`copymanga.fun`；網上另見 `2026copy.com`、`copy3000.com`、`mangacopy.cn`。API host 用 `api.copy4000.com` 而家通。
+- ⚠️ **Cloudflare Worker 直接 fetch `www.mangacopy.com`（任何鏡像）會收到 5 bytes `"error"`**（本地 Node／瀏覽器正常）。所以 production `/i/copymanga` 要先讀 R2 page list（`pages/copymanga/{key}/{comicUuid}/{chapterUuid}.json`，由 `npm run pages:upload` 上傳）；R2 冇 page list 先回源（會 fail）。CDN 圖本身 Worker fetch 正常。
+- 頁數：`chapter.size` 只作選 L2 預覽參考（有時同實際解密出嘅頁數差 1）；實際 pages 以解密結果為準。
+
+### Mangabz adapter 實測（L1）
+
+- 排行榜 `https://mangabz.com/manga-list-p{page}/`（每頁 12 部）；詳情 `/{slug}bz/`（例：`/73bz/`）；章節 `href="/m{chapterId}/"`，`order` 用 chapter id 遞增（開始閱讀 = 最細 id）。
+- 詳情 HTML 有 `detail-info-title`、`detail-info-cover`、`detail-info-tip`（作者／狀態／題材）、`detail-info-content`（簡介）、`#chapterlistload`（章節 + `（NP）` 頁數）。
+- 只做 L1（所有章節外連原站）；`/search?title=…` 有時回唔到目標作品（我們探測「鬼滅之刃」回雜項），discovery 用排行榜列表較穩。封面直連 `cover.mangabz.com`。
 
 ---
 
@@ -218,11 +259,14 @@ manhua/
 ## 已知限制（誠實清單）
 
 - D1 只係 schema，未接 runtime；`/admin` 操作存 localStorage，唔會真係令 production 頁面下架。
-- 作品資料只來自再漫畫；未接看漫畫／其他源；「多線路」資料模型未做。
+- 來源：拷貝漫畫（60 部／10,854 話，12 話 L2）、Mangabz（40 部／9,928 話，全 L1）、再漫畫（28 部／1,434 話，8 話 L2）；未接看漫畫（manhuagui，我們網絡 timeout 未通）／漫畫人／包子／8comic。
+- 跨源合併好保守：3 部合併（一拳超人／古見同學／碧藍之海）；章節標題格式差異大時會 append 未配對章節（例：一拳超人 882 章節有 386 個 Mangabz 章節未配對到）；未做中文數字章節正規化（第一話 vs 第1話）同人工 override。
+- 拷貝漫畫 L2 只覆蓋已抓 pages 嘅章節；Worker 直接 fetch 漫畫站會收 "error"，所以 cache miss 要先有 R2 page list（`npm run pages:upload`）；新章節／新 L2 章節未上傳 page list 會 502。
+- Mangabz 只有 L1（章節連結跳原站）；封面直連 `cover.mangabz.com`，未鏡像去 R2。
 - 首頁「探索作品」最多顯示 60 部；未有完整目錄分頁／分類頁。
 - 未做帳號同步、PWA 離線、廣告、真實 analytics、上色。
-- 圖片代理冇全域 rate limit、冇 403 率 metrics、冇 circuit breaker；成功後冇轉 WebP（原樣 cache，content-type 照跟）。
-- sync 嘅 discovery 靠 HTML 頁面；失敗會跳過該頁；建議 GitHub Actions 加失敗通知。
+- 圖片代理冇全域 rate limit、冇 403 率 metrics、冇 circuit breaker；成功後冇轉 WebP（原樣 cache，content-type 照跟）；copymanga 圖片每張約 200–750KB，R2 用量比再漫畫大。
+- sync 嘅 discovery 靠 HTML 頁面／列表；失敗會跳過該頁；建議 GitHub Actions 加失敗通知同自動 `pages:upload`。
 - 未做 Playwright E2E（本 slice 用 smoke + 手動瀏覽器實測）。
 - 版面／文案用**繁體書面語**（唔用港式口語），一鍵轉簡體；如要改返港式口語，只改 UI 字串即可。
 - 版權：本站非法律意見；DMCA 流程見 `/dmca`，正式上線前搵香港 IP 律師睇一次。

@@ -30,6 +30,7 @@ export const seedTitles: Title[] = [
     lastUpdatedAt: null,
     latestChapter: null,
     chapters: [],
+    lines: [],
     syncedAt: 0,
   },
 ];

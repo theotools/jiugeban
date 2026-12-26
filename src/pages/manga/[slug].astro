@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import MangaCard from '../../components/MangaCard.astro';
 import Cover from '../../components/Cover.astro';
-import { titles, absoluteUrl } from '../../data/library';
+import { titles, absoluteUrl, internalChapterCount, firstReadableChapter, totalReadablePages, bestReaderChapter, isReadable, chapterVariants } from '../../data/library';
 import type { Title } from '../../data/types';
 import { statusLabel, statusLabelHans, formatDate, relativeTime } from '../../lib/format';
 
@@ -15,12 +15,13 @@ interface Props {
 }
 const { title } = Astro.props;
 
-const internalChapters = title.chapters.filter((c) => c.pages && c.pages.length > 0);
-const firstInternal = internalChapters[0];
-const hasReader = internalChapters.length > 0;
-const startHref = firstInternal ? `/read/${firstInternal.id}` : '#chapters';
-const totalPages = internalChapters.reduce((n, c) => n + (c.pages?.length ?? 0), 0);
+const internalCount = internalChapterCount(title);
+const firstReadable = firstReadableChapter(title);
+const hasReader = Boolean(firstReadable);
+const startHref = firstReadable ? `/read/${firstReadable.id}` : '#chapters';
+const totalPages = totalReadablePages(title);
 const ordered = [...title.chapters].reverse();
+const lines = title.lines ?? [];
 const desc = title.description
   ? `${title.description.replace(/\s+/g, ' ').slice(0, 110)}${title.description.length > 110 ? '…' : ''}`
   : `${title.title} 漫畫：章節索引、簡介、作者及站內閱讀。`;
@@ -101,8 +102,21 @@ const jsonLd = {
           <span>來源：<a class="accent" href={title.sourceUrl} target="_blank" rel="noopener">{title.sourceName}</a></span>
           <span>更新：<b>{relativeTime(title.lastUpdatedAt)}</b></span>
           <span>章節：<b>{title.chapters.length}</b></span>
-          {hasReader && <span>站內閱讀：<b>{internalChapters.length} 話 / {totalPages} 頁</b></span>}
+          {hasReader && <span>站內閱讀：<b>{internalCount} 話 / {totalPages} 頁</b></span>}
         </div>
+
+        {lines.length > 0 && (
+          <div class="line-list" aria-label="來源線路">
+            <span class="muted small">線路：</span>
+            {lines.map((line, i) =>
+              line.isPrimary ? (
+                <span class="pill pill-acc">線路 {i + 1} · {line.sourceName}（本站）</span>
+              ) : (
+                <a class="pill" href={line.sourceUrl} target="_blank" rel="noopener">線路 {i + 1} · {line.sourceName} ↗</a>
+              ),
+            )}
+          </div>
+        )}
 
         {title.tags.length > 0 && (
           <div class="detail-tags" data-no-i18n>
@@ -154,8 +168,8 @@ const jsonLd = {
       </svg>
       <span>
         {hasReader
-          ? `《${title.title}》首 ${internalChapters.length} 話提供站內閱讀（經圖片代理載入）；其餘章節暫為原站連結，點擊會跳轉至 ${title.sourceName}。`
-          : `《${title.title}》暫為 L1 索引模式：只收錄作品資料與章節索引，點擊章節會跳轉至 ${title.sourceName} 原站閱讀。`}
+          ? `《${title.title}》有 ${internalCount} 話提供站內閱讀（經圖片代理載入）；其餘章節暫為原站連結，點擊會跳轉至該章節的來源站。`
+          : `《${title.title}》暫為 L1 索引模式：只收錄作品資料與章節索引，點擊章節會跳轉至來源站（${title.sourceName}）閱讀。`}
       </span>
     </div>
 
@@ -174,11 +188,13 @@ const jsonLd = {
       {title.chapters.length > 0 ? (
         <div class="chapter-list" id="chapterList">
           {ordered.map((c) => {
-            const internal = Boolean(c.pages && c.pages.length > 0);
+            const best = bestReaderChapter(c);
+            const internal = isReadable(best);
+            const variantCount = chapterVariants(c).length;
             return (
               <a
                 class="chapter-item"
-                href={internal ? `/read/${c.id}` : c.sourceUrl}
+                href={internal ? `/read/${best.id}` : c.sourceUrl}
                 target={internal ? undefined : '_blank'}
                 rel={internal ? undefined : 'noopener'}
               >
@@ -188,6 +204,7 @@ const jsonLd = {
                 </span>
                 <span class="ch-side">
                   {internal ? <span class="badge">站內</span> : <span class="badge ext">原站 ↗</span>}
+                  {variantCount > 1 && <span class="badge">{variantCount} 線路</span>}
                   <time datetime={c.publishedAt ? new Date(c.publishedAt * 1000).toISOString() : undefined}>{formatDate(c.publishedAt)}</time>
                 </span>
               </a>

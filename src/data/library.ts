@@ -1,10 +1,10 @@
 import { seedTitles } from './seed';
-import type { Chapter, LibraryFile, SearchRow, Title } from './types';
+import type { Chapter, ChapterBase, LibraryFile, SearchRow, Title } from './types';
 import { SITE } from '../lib/site';
 
 /**
  * 好似 JUHUI 咁用 import.meta.glob 讀 generated/*.json：
- * 檔案唔存在都唔會 build 失敗。sync 完之後 library.json 會取代 seed。
+ * 檔案唔存在都唔會 build 失敗。build-library 完之後 library.json 會取代 seed。
  */
 const modules = import.meta.glob<LibraryFile>('./generated/library.json', {
   eager: true,
@@ -28,39 +28,87 @@ export const titleBySlug = new Map(titles.map((t) => [t.slug, t]));
 export const titleById = new Map(titles.map((t) => [t.id, t]));
 
 export interface ReaderChapter {
-  chapter: Chapter;
+  chapter: ChapterBase;
   title: Title;
-  index: number;
+  /** 同一話喺各來源嘅版本（線路），包括自己 */
+  variants: ChapterBase[];
+}
+
+export function isReadable(c: ChapterBase | Chapter | undefined | null): boolean {
+  return Boolean(c && c.pages && c.pages.length > 0);
 }
 
 /** 只有已抓取內頁（pages.length > 0）嘅章節先有本站閱讀器 */
-export function readerHref(title: Title, chapter: Chapter): string {
-  if (chapter.pages && chapter.pages.length > 0) return `/read/${chapter.id}`;
-  return chapter.sourceUrl;
+export function readerHref(chapter: ChapterBase): string {
+  return isReadable(chapter) ? `/read/${chapter.id}` : chapter.sourceUrl;
 }
 
-export function isInternalReader(chapter: Chapter): boolean {
-  return Boolean(chapter.pages && chapter.pages.length > 0);
+/** 一章有多條線路時，揀第一條有內頁嘅（自己優先） */
+export function bestReaderChapter(chapter: Chapter): ChapterBase {
+  if (isReadable(chapter)) return chapter;
+  const alt = (chapter.alt ?? []).find((a) => isReadable(a));
+  return alt ?? chapter;
+}
+
+export function chapterVariants(chapter: Chapter): ChapterBase[] {
+  return [chapter, ...(chapter.alt ?? [])];
 }
 
 /** 圖片代理 URL（production）；dev 或 PUBLIC_IMG_MODE=origin 時直接連原站 */
-export function pageImageSrc(title: Title, chapter: Chapter, idx: number): string {
+export function pageImageSrc(chapter: ChapterBase, idx: number): string {
   const mode = import.meta.env.PUBLIC_IMG_MODE;
   if (import.meta.env.DEV || mode === 'origin') {
     const u = chapter.pages?.[idx]?.url;
     if (u) return u;
   }
-  return `/i/${title.source}/${title.externalKey}/${title.externalId}/${chapter.sourceChapterId}/${idx}`;
+  return `/i/${chapter.source}/${chapter.sourceExternalKey}/${chapter.sourceExternalId}/${chapter.sourceChapterId}/${idx}`;
+}
+
+/** 所有可站內閱讀嘅章節（包括其他線路） */
+export function internalChapterCount(title: Title): number {
+  let n = 0;
+  for (const c of title.chapters) {
+    if (isReadable(c)) n += 1;
+    for (const a of c.alt ?? []) if (isReadable(a)) n += 1;
+  }
+  return n;
+}
+
+export function firstReadableChapter(title: Title): ChapterBase | undefined {
+  for (const c of title.chapters) {
+    const best = bestReaderChapter(c);
+    if (isReadable(best)) return best;
+  }
+  return undefined;
+}
+
+export function totalReadablePages(title: Title): number {
+  let n = 0;
+  for (const c of title.chapters) {
+    for (const v of chapterVariants(c)) if (isReadable(v)) n += v.pages?.length ?? 0;
+  }
+  return n;
 }
 
 const readerIndex = new Map<string, ReaderChapter>();
+/** 每條線路自己嘅章節序列（用嚟計上一話／下一話） */
+const lineReaders = new Map<string, ReaderChapter[]>();
+
 for (const title of titles) {
-  title.chapters.forEach((chapter, index) => {
-    if (chapter.pages && chapter.pages.length > 0) {
-      readerIndex.set(chapter.id, { chapter, title, index });
+  for (const chapter of title.chapters) {
+    const variants = chapterVariants(chapter);
+    for (const v of variants) {
+      if (!isReadable(v)) continue;
+      const ref: ReaderChapter = { chapter: v, title, variants };
+      readerIndex.set(v.id, ref);
+      const key = `${title.id}|${v.source}`;
+      const bucket = lineReaders.get(key);
+      if (bucket) bucket.push(ref);
+      else lineReaders.set(key, [ref]);
     }
-  });
+  }
 }
+for (const bucket of lineReaders.values()) bucket.sort((a, b) => a.chapter.order - b.chapter.order || (a.chapter.publishedAt ?? 0) - (b.chapter.publishedAt ?? 0));
 
 export const readerChapters = [...readerIndex.values()];
 
@@ -68,34 +116,20 @@ export function getReaderChapter(id: string): ReaderChapter | undefined {
   return readerIndex.get(id);
 }
 
-/** 搵閱讀器入面嘅上一話／下一話（只限有 pages 嘅連續章節） */
+/** 搵閱讀器入面嘅上一話／下一話（只限同一線路、有 pages 嘅章節） */
 export function readerNeighbours(rc: ReaderChapter): {
   prev?: ReaderChapter;
   next?: ReaderChapter;
 } {
-  const chapters = rc.title.chapters;
-  let prev: ReaderChapter | undefined;
-  let next: ReaderChapter | undefined;
-  for (let i = rc.index - 1; i >= 0; i--) {
-    const c = chapters[i]!;
-    if (readerIndex.has(c.id)) {
-      prev = readerIndex.get(c.id);
-      break;
-    }
-  }
-  for (let i = rc.index + 1; i < chapters.length; i++) {
-    const c = chapters[i]!;
-    if (readerIndex.has(c.id)) {
-      next = readerIndex.get(c.id);
-      break;
-    }
-  }
-  return { prev, next };
+  const bucket = lineReaders.get(`${rc.title.id}|${rc.chapter.source}`) ?? [];
+  const i = bucket.findIndex((r) => r.chapter.id === rc.chapter.id);
+  if (i < 0) return {};
+  return { prev: bucket[i - 1], next: bucket[i + 1] };
 }
 
 export interface RecentUpdate {
   title: Title;
-  chapter: Chapter;
+  chapter: ChapterBase;
 }
 
 export function latestChapters(limit = 12): RecentUpdate[] {

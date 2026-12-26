@@ -1,28 +1,28 @@
-name: Sync zaimanhua
+name: Sync manga sources
 
 # 每 6 小時同步一次；亦可以喺 Actions 頁手動撳 Run workflow。
-# 會 commit src/data/generated/library.json 嘅變動；Cloudflare Pages 如果連咗 GitHub 會自動 redeploy。
+# 會 commit src/data/generated/sources/*.json 同 library.json 嘅變動；Cloudflare Pages 如果連咗 GitHub 會自動 redeploy。
 on:
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
     inputs:
-      limit:
-        description: '最多抓幾多部作品'
+      limit_copy:
+        description: '拷貝最多抓幾多部'
         required: false
-        default: '28'
+        default: '60'
 
 permissions:
   contents: write
 
 concurrency:
-  group: sync-zaimanhua
+  group: sync-manhua
   cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,19 +30,29 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Sync
-        run: npm run sync -- --limit=${{ github.event.inputs.limit || '28' }} --categories=3 --pages-titles=4 --chapters-per-title=2
-      - name: Rebuild search index + smoke test
-        run: npm run index && npm run test:smoke
+      - name: Sync zaimanhua
+        run: node scripts/sync.mjs --limit=28 --categories=3 --pages-titles=4 --chapters-per-title=2
+      - name: Sync copymanga
+        run: node scripts/sync-copymanga.mjs --limit=${{ github.event.inputs.limit_copy || '60' }} --pages-titles=6 --chapters-per-title=2
+      - name: Sync mangabz (L1)
+        run: node scripts/sync-mangabz.mjs --limit=40 --pages=5
+      - name: Merge + search index + smoke test
+        run: npm run library && npm run index && npm run test:smoke
+      - name: Upload L2 page lists to R2 (optional — needs Cloudflare secrets)
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run pages:upload
       - name: Commit if changed
         run: |
           git config user.name "jiugeban-sync-bot"
           git config user.email "sync@jiugeban.com"
-          git add src/data/generated/library.json
+          git add src/data/generated/sources src/data/generated/library.json
           if git diff --cached --quiet; then
             echo "No library changes."
           else
-            git commit -m "chore(sync): refresh zaimanhua library [skip ci]"
+            git commit -m "chore(sync): refresh manga sources [skip ci]"
             git push
           fi
       - name: Trigger Cloudflare deploy hook (optional)
