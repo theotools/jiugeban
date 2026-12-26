@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /search
-Disallow: /me
-Disallow: /admin
-Disallow: /api/
-
-Sitemap: https://jiugeban.com/sitemap-index.xml

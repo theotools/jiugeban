@@ -8,7 +8,10 @@
 
 ## ⭐ 接手狀態（handoff 時睇呢段先）
 
-**更新日期：2026-12-26（第一 slice 完成，未部署）**
+**更新日期：2026-12-26（第一 slice 完成，已部署試用：https://jiugeban.pages.dev）**
+
+已建立／已設定：Cloudflare Pages project `jiugeban`；D1 `jiugeban`（id `79af4ec7-25c1-4350-bed5-b6252d238760`，APAC，已 `migrations apply --remote`）；R2 `jiugeban-images`（lifecycle `img7d`：`img/` 7 日過期）；51 張 L2 圖片已預熱入 R2。
+**未做：** `jiugeban.com` 未註冊（build 用 `PUBLIC_SITE=https://jiugeban.pages.dev`）；Cloudflare Access 未設；D1 runtime 未接；GitHub remote 未推。
 
 ```text
 npm run check       → 0 errors / 0 warnings / 2 hints
@@ -120,7 +123,7 @@ npx wrangler pages dev dist --port 8788   # 測 /i/ 同 /api/（先 build）
 - `astro dev` 唔跑 Functions → 本機 dev 閱讀器直接用原站 URL（`pageImageSrc` 判斷 `import.meta.env.DEV`）。
 - 靜態 build 嘅閱讀器圖片係 `/i/...`；要測 Function 一定要 build 完再 `wrangler pages dev dist`（唔係 `astro preview`）。
 - `_headers` 後蓋前；重複 header 會 comma-merge。要覆寫 Cache-Control 用 `! Cache-Control` detach（見 `public/_headers`）。
-- `wrangler.toml` `database_id` 而家係 placeholder；本機 wrangler pages dev 照行，正式 deploy 前要填。
+- `wrangler.toml` `database_id` 已填真 `jiugeban` D1 id；改 D1／R2 綁定前先 `wrangler d1 list` / `wrangler r2 bucket list` 對一次。部署指令（試用期）：`$env:PUBLIC_SITE='https://jiugeban.pages.dev'; npm run build; npx wrangler pages deploy dist --project-name=jiugeban --branch=main`。
 - `throw new Response()` 喺 Pages Functions 唔會自動變 response；將來寫 admin API 一定要包 `withAuth`（參考 JUHUI `functions/api/admin/_auth.ts`，需要 `jose`）。
 
 ### 4.2 繁簡／文字

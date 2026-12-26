@@ -3,6 +3,9 @@
 > **一頁九格半，故事看不完。**
 > Astro 5 靜態前台 + Cloudflare Pages Functions + D1 + R2 + GitHub Actions，按 JUHUI（劇匯）嘅零伺服器模式重寫；目標：一個人、每月 ≤ US$50、香港／台灣／內地同步。
 
+**🌐 試用網址（2026-12-26 已部署）：<https://jiugeban.pages.dev>**
+免費 Cloudflare Pages 試用；`jiugeban.com` 未註冊。已建 D1 `jiugeban`（APAC，已跑 migration）、R2 `jiugeban-images`（7 日 lifecycle，頭 4 部作品 8 話共 51 張圖已預熱入 R2）。Admin 目前仍係本機預覽。
+
 ---
 
 ## 而家做到咩（2026-12-26 第一 slice）
@@ -190,10 +193,10 @@ manhua/
 3. **D1**：`npm run db:create` → 複製 `database_id` 填入 `wrangler.toml`；`npm run db:migrate:remote`（本機可 `npm run db:migrate:local`）。
 4. **R2**：建立 bucket `jiugeban-images`（同 `wrangler.toml` 一致）；建議 lifecycle 7 日；如常改 `IMG_EPOCH` 做快取版本。
 5. **Build & 部署**：`npm run build && npm run deploy`（`wrangler pages deploy dist --project-name=jiugeban`）。
-6. **Pages 設定**：綁定自訂網域 `jiugeban.com`；設環境變數 `ACCESS_TEAM`、`ALLOW_EMAILS`（admin 用，下一 slice 接 Access 時必須）；`PUBLIC_SITE` 係 build-time env。
-7. **GitHub**：推上 repo；`.github/workflows/` 已備 `ci.yml`、`sync.yml`、`deploy.yml`。deploy 需要 repo secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`（填好 `database_id` 之後才用）。
+6. **Pages 設定**：綁定自訂網域 `jiugeban.com`（未買；而家試用 `jiugeban.pages.dev`，build 時設 `PUBLIC_SITE=https://jiugeban.pages.dev`）；設環境變數 `ACCESS_TEAM`、`ALLOW_EMAILS`（admin 用，下一 slice 接 Access 時必須）；`PUBLIC_SITE` 係 build-time env。
+7. **GitHub**：推上 repo；`.github/workflows/` 已備 `ci.yml`、`sync.yml`、`deploy.yml`。deploy 需要 repo secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`。
 
-> ⚠️ `wrangler.toml` 個 `database_id` 而家係 `REPLACE_WITH_YOUR_D1_ID`。未填之前，`wrangler pages dev` 照跑（本地）；正式 `pages deploy` 前請先填。
+> ✅ `wrangler.toml` 個 `database_id` 已填（`jiugeban` D1，APAC）；R2 bucket `jiugeban-images` 已建立並設 `img/` 前綴 7 日過期。
 
 ---
 

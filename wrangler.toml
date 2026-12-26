@@ -17,7 +17,7 @@ IMG_EPOCH = "1"
 [[d1_databases]]
 binding = "DB"
 database_name = "jiugeban"
-database_id = "REPLACE_WITH_YOUR_D1_ID"
+database_id = "79af4ec7-25c1-4350-bed5-b6252d238760"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
