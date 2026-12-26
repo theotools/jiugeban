@@ -1,0 +1,299 @@
+---
+import Base from '../layouts/Base.astro';
+import { titles, library } from '../data/library';
+import { formatDate } from '../lib/format';
+
+const rows = titles.map((t) => ({
+  id: t.id,
+  slug: t.slug,
+  title: t.title,
+  titleHans: t.titleHans,
+  author: t.author,
+  cover: t.coverUrl,
+  source: t.sourceName,
+  sourceUrl: t.sourceUrl,
+  chapters: t.chapters.length,
+  mode: t.mode,
+  hot: t.hot,
+  latest: t.latestChapter ?? '',
+  latestAt: t.lastUpdatedAt,
+}));
+const totalChapters = titles.reduce((n, t) => n + t.chapters.length, 0);
+const l2Chapters = titles.reduce((n, t) => n + t.chapters.filter((c) => c.pages && c.pages.length > 0).length, 0);
+---
+
+<Base title="後台" description="九格半後台：作品模式、DMCA 下架與 takedown log。" noindex>
+  <div class="container">
+    <header class="page-head">
+      <h1>後台 <span class="muted" style="font-size:.8rem;font-family:var(--font);font-weight:500">Admin</span></h1>
+      <p>MVP 預覽模式：操作記錄在你的裝置（localStorage）；正式環境會由 Cloudflare Access 保護、寫入 D1，並觸發 R2／邊緣快取 purge。</p>
+    </header>
+
+    <div class="admin-summary">
+      <div class="stat"><b id="statTitles">{titles.length}</b><span>收錄作品</span></div>
+      <div class="stat"><b>{totalChapters.toLocaleString()}</b><span>章節索引</span></div>
+      <div class="stat"><b id="statL2">{l2Chapters}</b><span>可站內閱讀章節（已抓取內頁）</span></div>
+      <div class="stat"><b id="statLogs">0</b><span>本機 takedown 紀錄</span></div>
+    </div>
+
+    <div class="notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01" /><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /></svg>
+      <span>
+        <b>DMCA 下架流程：</b>收到投訴 → 按「L0 下架」→ 填權利人／備註 → 寫入 takedown log → 「匯出 CSV」存檔。
+        正式版 L0 = 作品頁 410、搜尋移除、R2／CF 快取 purge、crawler 不會自動升回 L2；L1 = 只保留索引與原站連結。
+        資料最後同步：{formatDate(library.generatedAt, true)}。
+      </span>
+    </div>
+
+    <div class="admin-toolbar">
+      <input id="adminSearch" type="search" placeholder="篩選作品名／作者／來源…" aria-label="篩選作品" />
+      <button class="btn btn-sm btn-primary" type="button" id="exportCsv">匯出 takedown log CSV</button>
+      <button class="btn btn-sm btn-ghost" type="button" id="clearAdmin">清除本機操作</button>
+      <span class="muted small" id="adminShown"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>作品</th>
+            <th>來源</th>
+            <th>話數</th>
+            <th>模式</th>
+            <th>熱度</th>
+            <th>最新更新</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="adminRows"></tbody>
+      </table>
+    </div>
+
+    <section class="section" aria-labelledby="logTitle">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="logTitle">Takedown log</h2>
+          <p class="section-sub">這裡只顯示／儲存本機紀錄；正式版寫入 D1，並可匯出 CSV。</p>
+        </div>
+      </div>
+      <div class="table-wrap" id="logWrap"></div>
+    </section>
+  </div>
+
+  <script id="adminData" type="application/json" set:html={JSON.stringify(rows)} />
+</Base>
+
+<script>
+  import { escapeHtml, titleHtml } from '../lib/store';
+
+  interface AdminRow {
+    id: string;
+    slug: string;
+    title: string;
+    titleHans: string;
+    author: string;
+    cover: string;
+    source: string;
+    sourceUrl: string;
+    chapters: number;
+    mode: string;
+    hot: number;
+    latest: string;
+    latestAt: number | null;
+  }
+  interface LogEntry {
+    at: string;
+    titleId: string;
+    title: string;
+    action: string;
+    claimant: string;
+    note: string;
+  }
+
+  const dataEl = document.getElementById('adminData');
+  const rows: AdminRow[] = dataEl ? (JSON.parse(dataEl.textContent || '[]') as AdminRow[]) : [];
+  const tbody = document.getElementById('adminRows');
+  const logWrap = document.getElementById('logWrap');
+  const search = document.getElementById('adminSearch') as HTMLInputElement | null;
+  const shown = document.getElementById('adminShown');
+  const statLogs = document.getElementById('statLogs');
+  const statL2 = document.getElementById('statL2');
+
+  const OV_KEY = 'jgb_admin_overrides';
+  const LOG_KEY = 'jgb_takedown_log';
+
+  function readOverrides(): Record<string, string> {
+    try {
+      return JSON.parse(localStorage.getItem(OV_KEY) || '{}') as Record<string, string>;
+    } catch {
+      return {};
+    }
+  }
+  function writeOverrides(v: Record<string, string>) {
+    try {
+      localStorage.setItem(OV_KEY, JSON.stringify(v));
+    } catch {
+      /* ignore */
+    }
+  }
+  function readLog(): LogEntry[] {
+    try {
+      const v = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+      return Array.isArray(v) ? (v as LogEntry[]) : [];
+    } catch {
+      return [];
+    }
+  }
+  function writeLog(v: LogEntry[]) {
+    try {
+      localStorage.setItem(LOG_KEY, JSON.stringify(v));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  const stateOf = (r: AdminRow, ov: Record<string, string>) => ov[r.id] ?? r.mode;
+
+  function applySummary() {
+    const ov = readOverrides();
+    const log = readLog();
+    if (statLogs) statLogs.textContent = String(log.length);
+    if (statL2) {
+      // 粗略估算：L2 title 數（精確章節數在 build 時計算）
+      statL2.textContent = String(rows.filter((r) => stateOf(r, ov) === 'L2').length) + ' 部';
+    }
+  }
+
+  function renderLog() {
+    if (!logWrap) return;
+    const log = readLog().slice().reverse();
+    if (log.length === 0) {
+      logWrap.innerHTML = `<div class="empty-state" style="border:0;border-radius:0"><b>未有紀錄</b><span>按上方任何作品的「L0 下架」即會記錄。</span></div>`;
+      return;
+    }
+    logWrap.innerHTML = `<table class="admin-table"><thead><tr><th>時間</th><th>作品</th><th>動作</th><th>權利人</th><th>備註</th></tr></thead><tbody>${log
+      .map(
+        (l) =>
+          `<tr><td>${escapeHtml(new Date(l.at).toLocaleString('zh-HK', { hour12: false }))}</td><td data-no-i18n>${escapeHtml(l.title)}</td><td>${escapeHtml(l.action)}</td><td>${escapeHtml(l.claimant || '—')}</td><td>${escapeHtml(l.note || '—')}</td></tr>`,
+      )
+      .join('')}</tbody></table>`;
+  }
+
+  function renderRows() {
+    if (!tbody) return;
+    const ov = readOverrides();
+    const q = (search?.value ?? '').trim().toLowerCase();
+    const list = rows.filter((r) => {
+      if (!q) return true;
+      return `${r.title} ${r.titleHans} ${r.author} ${r.source} ${r.slug}`.toLowerCase().includes(q);
+    });
+    tbody.innerHTML = list
+      .map((r) => {
+        const state = stateOf(r, ov);
+        const img = r.cover
+          ? `<img src="${escapeHtml(r.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />`
+          : '';
+        const modeOptions = ['L0', 'L1', 'L2', 'L3']
+          .map((m) => `<option value="${m}"${m === state ? ' selected' : ''}>${m}</option>`)
+          .join('');
+        const isL0 = state === 'L0';
+        return `<tr data-id="${escapeHtml(r.id)}">
+          <td><div style="display:flex;align-items:center;gap:10px;min-width:190px">
+            <a href="/manga/${encodeURIComponent(r.slug)}" target="_blank" rel="noopener" style="flex:none"><div class="cover"><div class="cover-fallback"><small>9½</small></div>${img}</div></a>
+            <div style="min-width:0"><a href="/manga/${encodeURIComponent(r.slug)}" target="_blank" rel="noopener" style="font-weight:600;display:block" data-no-i18n>${titleHtml(r.title, r.titleHans)}</a><span class="muted small">${escapeHtml(r.author || '作者不詳')} · ${escapeHtml(r.id)}</span></div>
+          </div></td>
+          <td><a class="accent" href="${escapeHtml(r.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(r.source)} ↗</a></td>
+          <td>${r.chapters}</td>
+          <td><select data-mode aria-label="模式">${modeOptions}</select></td>
+          <td>${r.hot}</td>
+          <td class="muted small">${escapeHtml(r.latest || '—')}</td>
+          <td><button type="button" class="btn btn-sm ${isL0 ? 'btn-ghost' : 'btn-soft'}" data-takedown>${isL0 ? '還原' : 'L0 下架'}</button></td>
+        </tr>`;
+      })
+      .join('');
+    if (shown) shown.textContent = `顯示 ${list.length} / ${rows.length} 部`;
+    applySummary();
+  }
+
+  tbody?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-takedown]');
+    if (!btn) return;
+    const tr = btn.closest<HTMLTableRowElement>('tr');
+    const id = tr?.dataset.id;
+    const row = rows.find((r) => r.id === id);
+    if (!row) return;
+    const ov = readOverrides();
+    if (stateOf(row, ov) === 'L0') {
+      delete ov[row.id];
+      writeOverrides(ov);
+      renderRows();
+      renderLog();
+      window.dispatchEvent(new CustomEvent('jgb:toast', { detail: `已還原 ${row.title}` }));
+      return;
+    }
+    const claimant = window.prompt(`L0 下架《${row.title}》\n權利人／來源（例如出版社名、DMCA email）：`, '');
+    if (claimant === null) return;
+    const note = window.prompt('備註（作品連結、要求、期限等，可留空）：', '') ?? '';
+    const log = readLog();
+    log.push({ at: new Date().toISOString(), titleId: row.id, title: row.title, action: 'L0 下架', claimant, note });
+    writeLog(log);
+    ov[row.id] = 'L0';
+    writeOverrides(ov);
+    renderRows();
+    renderLog();
+    window.dispatchEvent(new CustomEvent('jgb:toast', { detail: `已記錄 L0 下架：${row.title}` }));
+  });
+
+  tbody?.addEventListener('change', (e) => {
+    const target = e.target as HTMLElement | null;
+    const sel = target?.closest('[data-mode]') as HTMLSelectElement | null;
+    if (!sel) return;
+    const tr = sel.closest<HTMLTableRowElement>('tr');
+    const id = tr?.dataset.id;
+    const row = rows.find((r) => r.id === id);
+    if (!row) return;
+    const ov = readOverrides();
+    if (sel.value === row.mode) delete ov[row.id];
+    else ov[row.id] = sel.value;
+    writeOverrides(ov);
+    renderRows();
+    window.dispatchEvent(new CustomEvent('jgb:toast', { detail: `${row.title}：模式改為 ${sel.value}` }));
+  });
+
+  search?.addEventListener('input', renderRows);
+
+  document.getElementById('exportCsv')?.addEventListener('click', () => {
+    const log = readLog();
+    if (log.length === 0) {
+      window.dispatchEvent(new CustomEvent('jgb:toast', { detail: '未有 takedown 紀錄可匯出' }));
+      return;
+    }
+    const head = ['time', 'title_id', 'title', 'action', 'claimant', 'note'];
+    const escCsv = (v: string) => `"${String(v).replace(/"/g, '""')}"`;
+    const csv =
+      '\ufeff' +
+      [head.join(','), ...log.map((l) => [l.at, l.titleId, l.title, l.action, l.claimant, l.note].map(escCsv).join(','))].join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `jiugeban-takedown-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById('clearAdmin')?.addEventListener('click', () => {
+    if (!confirm('清除本機模式改動同 takedown log？')) return;
+    try {
+      localStorage.removeItem(OV_KEY);
+      localStorage.removeItem(LOG_KEY);
+    } catch {
+      /* ignore */
+    }
+    renderRows();
+    renderLog();
+    window.dispatchEvent(new CustomEvent('jgb:toast', { detail: '已清除本機操作' }));
+  });
+
+  renderRows();
+  renderLog();
+</script>

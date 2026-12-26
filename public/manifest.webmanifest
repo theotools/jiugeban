@@ -1,0 +1,17 @@
+{
+  "name": "九格半 9½ — 中港台漫畫聚合閱讀",
+  "short_name": "九格半",
+  "description": "一頁九格半，故事睇唔完。繁簡互通、統一書架、進度記錄、手機優先的漫畫閱讀站。",
+  "lang": "zh-Hant",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0e",
+  "theme_color": "#0b0b0e",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

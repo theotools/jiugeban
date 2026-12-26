@@ -1,0 +1,47 @@
+---
+import Logo from './Logo.astro';
+import { SITE } from '../lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <Logo />
+        <p>
+          九格半（9½）— 一頁九格半，故事看不完。面向香港、台灣與內地的漫畫聚合閱讀站：繁簡互通、統一書架、進度記錄、手機優先。
+        </p>
+        <p class="small" style="margin-top:8px">
+          聯絡：<a href={`mailto:${SITE.email}`} style="color:var(--muted);text-decoration:underline">{SITE.email}</a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <h3>探索</h3>
+        <a href="/">首頁</a>
+        <a href="/rank">人氣排行</a>
+        <a href="/search">搜尋作品</a>
+        <a href="/me">我的書架</a>
+      </div>
+      <div class="footer-col">
+        <h3>關於</h3>
+        <a href="/about">關於九格半</a>
+        <a href="/dmca">版權投訴 / DMCA</a>
+        <a href="/admin">後台</a>
+      </div>
+      <div class="footer-col">
+        <h3>資料來源</h3>
+        <p>再漫畫（zaimanhua.com）</p>
+        <p>看漫畫（manhuagui.com）— 準備中</p>
+        <p class="small" style="margin-top:10px;color:var(--muted-2)">
+          本站不擁有作品版權；所有漫畫、封面及商標版權歸原作者及出版社所有。
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} 九格半 9½ · jiugeban.com</span>
+      <span>作品索引只供試閱；如版權方要求，會於 48 小時內下架。</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,27 @@
+---
+export interface Props {
+  title: string;
+  titleHans?: string;
+  coverUrl?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { title, titleHans = title, coverUrl = '', eager = false, class: className = '' } = Astro.props;
+---
+
+<div class:list={['cover', className]}>
+  <div class="cover-fallback" data-no-i18n aria-hidden="true">
+    <span>{title.slice(0, 4)}</span>
+    <small>9½</small>
+  </div>
+  {coverUrl && (
+    <img
+      src={coverUrl}
+      alt={`${title} 封面`}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      referrerpolicy="no-referrer"
+      onerror="this.style.display='none'"
+    />
+  )}
+</div>

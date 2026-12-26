@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+import { titles, library, usingRealData } from '../data/library';
+import { formatDate } from '../lib/format';
+
+const totalChapters = titles.reduce((n, t) => n + t.chapters.length, 0);
+const l2 = titles.filter((t) => t.mode === 'L2');
+---
+
+<Base title="關於九格半" description="關於九格半 9½：一頁九格半，故事看不完。中港台漫畫聚合閱讀站，支援繁簡互通、統一書架、進度記錄。">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="麵包屑"><a href="/">首頁</a><span>/</span><span aria-current="page">關於</span></nav>
+    <article class="prose">
+      <h1 style="font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.7rem);margin:0 0 8px">關於九格半 9½</h1>
+      <p><b>一頁九格半，故事看不完。</b></p>
+      <p>
+        九格半是一個面向香港、台灣與內地讀者的漫畫聚合閱讀站。漫畫是一格一格組成的故事；我們想做好那「半格」——搜尋、書架、進度、繁簡轉換與手機閱讀體驗——讓你找漫畫和追漫畫都更快、更順。
+      </p>
+
+      <h2>目前有什麼</h2>
+      <ul>
+        <li><b>繁簡互通搜尋</b>：以 OpenCC 轉換查詢，輸入繁體或簡體、別名、作者名都能找到。</li>
+        <li><b>作品索引</b>：收錄 {titles.length} 部作品、{totalChapters.toLocaleString()} 話章節（資料最後同步：{formatDate(library.generatedAt, true)}）。</li>
+        <li><b>站內閱讀</b>：{l2.length} 部熱門作品的部分章節可以在本站直接閱讀（圖片經九格半代理）；其他章節為 L1 連結，點入跳轉原站。</li>
+        <li><b>書架與進度</b>：免登入，存在你的裝置；最近閱讀會記住讀到哪一頁。</li>
+        <li><b>手機優先</b>：底部導覽、垂直捲動、圖片 lazy load、← → 鍵盤切換章節。</li>
+      </ul>
+
+      <h2>資料來源</h2>
+      <p>
+        目前作品資料與章節索引來自 <a href="https://www.zaimanhua.com/" target="_blank" rel="noopener">再漫畫（zaimanhua.com）</a>；之後會加入
+        <a href="https://www.manhuagui.com/" target="_blank" rel="noopener">看漫畫（manhuagui.com）</a> 等繁體中文來源，讓港台讀者有更多繁體選擇。
+      </p>
+      <blockquote>
+        本站不擁有任何漫畫、封面或商標的版權；所有作品版權歸原作者及出版社所有。本站只提供索引、連結與試閱；如版權方要求，會於 48 小時內下架（見 <a href="/dmca">版權投訴 / DMCA</a>）。
+      </blockquote>
+
+      <h2>技術</h2>
+      <p>
+        Astro 靜態前台 + Cloudflare Pages Functions + D1 + R2 + GitHub Actions 定時同步。頁面盡量零 JavaScript 都可以閱讀；書架、進度與繁簡切換是漸進增強。
+      </p>
+
+      <h2>接下來</h2>
+      <ul>
+        <li>加入看漫畫（繁中）L1 章節索引，之後才把熱門作品升級到 L2。</li>
+        <li>更多可站內閱讀的章節、圖片代理快取與下架演練。</li>
+        <li>帳號與跨裝置進度同步（目前先使用 localStorage）。</li>
+        <li>人氣榜加入真實閱讀數據；彩色試點。</li>
+      </ul>
+
+      <h2>聯絡</h2>
+      <p>一般查詢：<a href={`mailto:${SITE.email}`}>{SITE.email}</a> · 版權投訴：<a href={`mailto:${SITE.dmcaEmail}`}>{SITE.dmcaEmail}</a></p>
+      <p class="small muted">品牌：九格半 9½（jiugeban.com）。{usingRealData ? '資料同步正常。' : '目前是示範資料。'}</p>
+    </article>
+  </div>
+</Base>

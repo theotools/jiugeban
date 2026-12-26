@@ -1,0 +1,234 @@
+---
+import Base from '../../layouts/Base.astro';
+import MangaCard from '../../components/MangaCard.astro';
+import Cover from '../../components/Cover.astro';
+import { titles, absoluteUrl } from '../../data/library';
+import type { Title } from '../../data/types';
+import { statusLabel, statusLabelHans, formatDate, relativeTime } from '../../lib/format';
+
+export function getStaticPaths() {
+  return titles.map((title) => ({ params: { slug: title.slug }, props: { title } }));
+}
+
+interface Props {
+  title: Title;
+}
+const { title } = Astro.props;
+
+const internalChapters = title.chapters.filter((c) => c.pages && c.pages.length > 0);
+const firstInternal = internalChapters[0];
+const hasReader = internalChapters.length > 0;
+const startHref = firstInternal ? `/read/${firstInternal.id}` : '#chapters';
+const totalPages = internalChapters.reduce((n, c) => n + (c.pages?.length ?? 0), 0);
+const ordered = [...title.chapters].reverse();
+const desc = title.description
+  ? `${title.description.replace(/\s+/g, ' ').slice(0, 110)}${title.description.length > 110 ? '…' : ''}`
+  : `${title.title} 漫畫：章節索引、簡介、作者及站內閱讀。`;
+const canonical = absoluteUrl(`/manga/${title.slug}`);
+
+const sameTag = titles.filter((t) => t.id !== title.id && t.tags.some((tag) => title.tags.includes(tag)));
+const fallback = titles.filter((t) => t.id !== title.id && !sameTag.some((s) => s.id === t.id));
+const related = [...sameTag, ...fallback].slice(0, 8);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Book',
+      name: title.title,
+      alternateName: [title.titleHans, ...title.aliases].filter(Boolean),
+      url: canonical,
+      image: title.coverUrl || undefined,
+      description: title.description || undefined,
+      inLanguage: 'zh-Hans',
+      bookFormat: 'https://schema.org/EBook',
+      genre: title.tags.length ? title.tags : undefined,
+      author: { '@type': 'Person', name: title.author || '不詳' },
+      publisher: { '@type': 'Organization', name: title.sourceName },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: '首頁', item: absoluteUrl('/') },
+        { '@type': 'ListItem', position: 2, name: title.title, item: canonical },
+      ],
+    },
+  ],
+};
+---
+
+<Base title={`${title.title} 漫畫`} description={desc} canonical={canonical} image={title.coverUrl || undefined} ogType="book">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <div class="container">
+    <nav class="breadcrumb" aria-label="麵包屑">
+      <a href="/">首頁</a>
+      <span>/</span>
+      <a href="/#browse">作品</a>
+      <span>/</span>
+      <span aria-current="page" data-no-i18n>
+        <span class="hant-only">{title.title}</span>
+        <span class="hans-only">{title.titleHans}</span>
+      </span>
+    </nav>
+
+    <section class="detail">
+      <div class="detail-cover">
+        <Cover title={title.title} titleHans={title.titleHans} coverUrl={title.coverUrl} eager />
+      </div>
+      <div class="detail-info">
+        <h1 data-no-i18n>
+          <span class="hant-only">{title.title}</span>
+          <span class="hans-only">{title.titleHans}</span>
+        </h1>
+        <div class="detail-alt" data-no-i18n>
+          <span class="hant-only">
+            {title.titleHans !== title.title ? `原題：${title.titleHans}` : ''}
+            {title.aliases.length ? `${title.titleHans !== title.title ? ' · ' : ''}別名：${title.aliases.join('、')}` : ''}
+          </span>
+          <span class="hans-only">
+            {title.titleHans !== title.title ? `原题：${title.titleHans}` : ''}
+            {title.aliases.length ? `${title.titleHans !== title.title ? ' · ' : ''}别名：${title.aliases.join('、')}` : ''}
+          </span>
+        </div>
+
+        <div class="detail-meta">
+          <span class:list={['pill', `pill-${title.status}`]} data-no-i18n>
+            <span class="hant-only">{statusLabel(title.status)}</span>
+            <span class="hans-only">{statusLabelHans(title.status)}</span>
+          </span>
+          <span>作者：<b>{title.author || '不詳'}</b></span>
+          <span>來源：<a class="accent" href={title.sourceUrl} target="_blank" rel="noopener">{title.sourceName}</a></span>
+          <span>更新：<b>{relativeTime(title.lastUpdatedAt)}</b></span>
+          <span>章節：<b>{title.chapters.length}</b></span>
+          {hasReader && <span>站內閱讀：<b>{internalChapters.length} 話 / {totalPages} 頁</b></span>}
+        </div>
+
+        {title.tags.length > 0 && (
+          <div class="detail-tags" data-no-i18n>
+            {title.tags.map((tag, i) => (
+              <a class="tag" href={`/search?q=${encodeURIComponent(tag)}`}>
+                <span class="hant-only">{tag}</span>
+                <span class="hans-only">{title.tagsHans[i] ?? tag}</span>
+              </a>
+            ))}
+          </div>
+        )}
+
+        <p class="detail-desc" data-no-i18n>
+          <span class="hant-only">{title.description || '暫無簡介。'}</span>
+          <span class="hans-only">{title.descriptionHans || title.description || '暂无简介。'}</span>
+        </p>
+
+        <div class="detail-actions">
+          <a class="btn btn-primary" href={startHref}>
+            {hasReader ? '開始閱讀' : '查看章節'}
+            {hasReader && (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13l11-6.5z" /></svg>
+            )}
+          </a>
+          <button
+            class="btn btn-ghost"
+            type="button"
+            data-book-toggle
+            data-id={title.id}
+            data-slug={title.slug}
+            data-title={title.title}
+            data-title-hans={title.titleHans}
+            data-cover={title.coverUrl}
+            data-author={title.author}
+            aria-pressed="false"
+          >
+            <span data-book-label>加入書架</span>
+          </button>
+          <a class="btn btn-soft" href={title.sourceUrl} target="_blank" rel="noopener">
+            原站頁面 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16h.01" />
+      </svg>
+      <span>
+        {hasReader
+          ? `《${title.title}》首 ${internalChapters.length} 話提供站內閱讀（經圖片代理載入）；其餘章節暫為原站連結，點擊會跳轉至 ${title.sourceName}。`
+          : `《${title.title}》暫為 L1 索引模式：只收錄作品資料與章節索引，點擊章節會跳轉至 ${title.sourceName} 原站閱讀。`}
+      </span>
+    </div>
+
+    <section class="section" id="chapters" aria-labelledby="chaptersTitle" style="margin-top:26px">
+      <div class="chapter-toolbar">
+        <div>
+          <h2 id="chaptersTitle">章節目錄</h2>
+          <span class="muted">共 {title.chapters.length} 話 · 預設由新至舊</span>
+        </div>
+        <div class="order-toggle" role="group" aria-label="章節排序">
+          <button type="button" class="on" data-order="desc">新 → 舊</button>
+          <button type="button" data-order="asc">舊 → 新</button>
+        </div>
+      </div>
+
+      {title.chapters.length > 0 ? (
+        <div class="chapter-list" id="chapterList">
+          {ordered.map((c) => {
+            const internal = Boolean(c.pages && c.pages.length > 0);
+            return (
+              <a
+                class="chapter-item"
+                href={internal ? `/read/${c.id}` : c.sourceUrl}
+                target={internal ? undefined : '_blank'}
+                rel={internal ? undefined : 'noopener'}
+              >
+                <span class="ch-title" data-no-i18n>
+                  <span class="hant-only">{c.title}</span>
+                  <span class="hans-only">{c.titleHans}</span>
+                </span>
+                <span class="ch-side">
+                  {internal ? <span class="badge">站內</span> : <span class="badge ext">原站 ↗</span>}
+                  <time datetime={c.publishedAt ? new Date(c.publishedAt * 1000).toISOString() : undefined}>{formatDate(c.publishedAt)}</time>
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="empty-state"><b>暫未收錄章節</b>章節索引同步中，請稍後再來。</div>
+      )}
+    </section>
+
+    {related.length > 0 && (
+      <section class="section" aria-labelledby="relatedTitle">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="relatedTitle">相關作品</h2>
+          </div>
+        </div>
+        <div class="rail">
+          {related.map((t) => <MangaCard title={t} showStatus={false} />)}
+        </div>
+      </section>
+    )}
+  </div>
+</Base>
+
+<script>
+  const list = document.getElementById('chapterList');
+  const toggle = document.querySelector<HTMLElement>('.order-toggle');
+  if (list && toggle) {
+    let asc = false;
+    const original = Array.from(list.children);
+    toggle.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-order]');
+      if (!btn) return;
+      asc = btn.dataset.order === 'asc';
+      toggle.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === btn));
+      const orderedNodes = asc ? [...original].reverse() : [...original];
+      const frag = document.createDocumentFragment();
+      orderedNodes.forEach((n) => frag.appendChild(n));
+      list.appendChild(frag);
+    });
+  }
+</script>

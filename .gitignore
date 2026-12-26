@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# cloudflare / wrangler
+.wrangler/
+.dev.vars
+.env
+
+# generated / local
+public/lib/idx/
+src/data/generated/*.local.json
+backup.sql
+*.log
+_dbg-*.png
+test-results/
+playwright-report/

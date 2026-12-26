@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="我的書架" description="九格半書架與閱讀紀錄：免登入，資料只存在你的裝置。" noindex>
+  <div class="container">
+    <header class="page-head">
+      <h1>我的書架</h1>
+      <p>書架與閱讀進度只存在你的裝置（localStorage），免登入、不會上傳。跨裝置同步即將推出。</p>
+    </header>
+
+    <section class="section" aria-labelledby="booksTitle" style="margin-top:10px">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="booksTitle">我的收藏</h2>
+          <p class="section-sub" id="booksCount">尚未加入任何作品</p>
+        </div>
+        <button class="chip" type="button" id="clearBooksBtn" hidden>清空書架</button>
+      </div>
+      <div class="me-grid" id="booksGrid"></div>
+      <div class="empty-state" id="booksEmpty">
+        <b>書架空空如也</b>
+        <span>前往 <a class="accent" href="/">首頁</a> 或 <a class="accent" href="/rank">排行</a>，按「加入書架」就會出現在這裡。</span>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="historyTitle">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="historyTitle">最近閱讀</h2>
+          <p class="section-sub">最多保留 40 條紀錄；點返入去會由上次位置繼續</p>
+        </div>
+        <button class="chip" type="button" id="clearHistoryBtn" hidden>清除紀錄</button>
+      </div>
+      <div class="me-grid" id="historyGrid"></div>
+      <div class="empty-state" id="historyEmpty">
+        <b>未有閱讀紀錄</b>
+        <span>前往 <a class="accent" href="/">首頁</a> 選一套漫畫開始閱讀。</span>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import {
+    readBooks,
+    readHistory,
+    removeBook,
+    clearBooks,
+    clearHistory,
+    escapeHtml,
+    titleHtml,
+    type BookEntry,
+    type HistoryEntry,
+  } from '../lib/store';
+
+  const booksGrid = document.getElementById('booksGrid');
+  const historyGrid = document.getElementById('historyGrid');
+  const booksEmpty = document.getElementById('booksEmpty');
+  const historyEmpty = document.getElementById('historyEmpty');
+  const booksCount = document.getElementById('booksCount');
+  const clearBooksBtn = document.getElementById('clearBooksBtn');
+  const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+
+  function coverHtml(cover: string, title: string): string {
+    const img = cover
+      ? `<img src="${escapeHtml(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />`
+      : '';
+    return `<div class="cover"><div class="cover-fallback" aria-hidden="true"><span>${escapeHtml(title.slice(0, 2))}</span><small>9½</small></div>${img}</div>`;
+  }
+
+  function renderBooks() {
+    if (!booksGrid) return;
+    const books: BookEntry[] = readBooks();
+    booksGrid.innerHTML = books
+      .map(
+        (b) => `<div class="me-item" data-id="${escapeHtml(b.id)}">
+          <a href="/manga/${encodeURIComponent(b.slug)}" aria-label="${escapeHtml(b.title)}">${coverHtml(b.cover, b.title)}</a>
+          <a class="me-item-info" href="/manga/${encodeURIComponent(b.slug)}" data-no-i18n>
+            <b>${titleHtml(b.title, b.titleHans)}</b>
+            <span>${escapeHtml(b.author || '作者不詳')}</span>
+          </a>
+          <button type="button" data-remove-book="${escapeHtml(b.id)}" aria-label="移除 ${escapeHtml(b.title)}" title="移除">✕</button>
+        </div>`,
+      )
+      .join('');
+    if (booksEmpty) booksEmpty.hidden = books.length > 0;
+    if (clearBooksBtn) clearBooksBtn.hidden = books.length === 0;
+    if (booksCount) booksCount.textContent = books.length > 0 ? `已收藏 ${books.length} 部作品` : '尚未加入任何作品';
+  }
+
+  function renderHistory() {
+    if (!historyGrid) return;
+    const history: HistoryEntry[] = readHistory();
+    historyGrid.innerHTML = history
+      .map((h) => {
+        const pct = h.total > 0 ? Math.min(100, Math.round((h.page / h.total) * 100)) : 0;
+        return `<a class="me-item" href="/read/${encodeURIComponent(h.chapterId)}">
+          ${coverHtml(h.cover, h.title)}
+          <span class="me-item-info" data-no-i18n>
+            <b>${titleHtml(h.title, h.titleHans)}</b>
+            <span>${titleHtml(h.chapterTitle, h.chapterTitleHans)} · ${h.page}/${h.total} 頁（${pct}%）</span>
+          </span>
+        </a>`;
+      })
+      .join('');
+    if (historyEmpty) historyEmpty.hidden = history.length > 0;
+    if (clearHistoryBtn) clearHistoryBtn.hidden = history.length === 0;
+  }
+
+  booksGrid?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-remove-book]');
+    if (!btn) return;
+    e.preventDefault();
+    removeBook(btn.dataset.removeBook ?? '');
+    renderBooks();
+  });
+
+  clearBooksBtn?.addEventListener('click', () => {
+    clearBooks();
+    renderBooks();
+    window.dispatchEvent(new CustomEvent('jgb:toast', { detail: '已清空書架' }));
+  });
+
+  clearHistoryBtn?.addEventListener('click', () => {
+    clearHistory();
+    renderHistory();
+    window.dispatchEvent(new CustomEvent('jgb:toast', { detail: '已清除閱讀紀錄' }));
+  });
+
+  renderBooks();
+  renderHistory();
+  window.addEventListener('jgb:books', renderBooks);
+  window.addEventListener('jgb:history', renderHistory);
+</script>

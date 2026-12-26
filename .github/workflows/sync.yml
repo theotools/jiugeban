@@ -1,0 +1,52 @@
+name: Sync zaimanhua
+
+# 每 6 小時同步一次；亦可以喺 Actions 頁手動撳 Run workflow。
+# 會 commit src/data/generated/library.json 嘅變動；Cloudflare Pages 如果連咗 GitHub 會自動 redeploy。
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: '最多抓幾多部作品'
+        required: false
+        default: '28'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-zaimanhua
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Sync
+        run: npm run sync -- --limit=${{ github.event.inputs.limit || '28' }} --categories=3 --pages-titles=4 --chapters-per-title=2
+      - name: Rebuild search index + smoke test
+        run: npm run index && npm run test:smoke
+      - name: Commit if changed
+        run: |
+          git config user.name "jiugeban-sync-bot"
+          git config user.email "sync@jiugeban.com"
+          git add src/data/generated/library.json
+          if git diff --cached --quiet; then
+            echo "No library changes."
+          else
+            git commit -m "chore(sync): refresh zaimanhua library [skip ci]"
+            git push
+          fi
+      - name: Trigger Cloudflare deploy hook (optional)
+        if: ${{ env.DEPLOY_HOOK != '' }}
+        env:
+          DEPLOY_HOOK: ${{ secrets.DEPLOY_HOOK }}
+        run: curl -fsS -X POST "$DEPLOY_HOOK" > /dev/null

@@ -1,0 +1,28 @@
+name = "jiugeban"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+[vars]
+# 正式上線前填：
+# PUBLIC_SITE = "https://jiugeban.com"
+# 圖片代理來源白名單（逗號分隔；留空 = 只准內置 source 白名單）
+ALLOW_HOSTS = "images.zaimanhua.com,us1-3.hamreus.com,eu1-2.hamreus.com"
+# 後台鎖（Cloudflare Access）：production 必須設 ACCESS_TEAM + ALLOW_EMAILS
+ACCESS_TEAM = ""
+ALLOW_EMAILS = ""
+# 圖片快取 epoch（下架時改大呢個數，舊 URL 即時失效）
+# 每個 title 嘅 epoch 存在 D1；呢度係未接 D1 時嘅 fallback
+IMG_EPOCH = "1"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jiugeban"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "jiugeban-images"
+
+[observability]
+enabled = true

@@ -1,0 +1,275 @@
+---
+import Base from '../layouts/Base.astro';
+import MangaCard from '../components/MangaCard.astro';
+import Cover from '../components/Cover.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { titles, latestChapters, allTags, usingRealData } from '../data/library';
+import { SITE } from '../lib/site';
+import { statusLabel, statusLabelHans, relativeTime } from '../lib/format';
+
+const hero = titles[0];
+const heroInternal = hero?.chapters.find((c) => c.pages && c.pages.length > 0);
+const heroHref = hero ? (heroInternal ? `/read/${heroInternal.id}` : `/manga/${hero.slug}`) : '/rank';
+const heroHasReader = Boolean(heroInternal);
+const heroStartLabel = heroHasReader ? '開始閱讀' : '查看章節';
+
+const top = titles.slice(0, 12);
+const latest = latestChapters(12);
+const tags = allTags().slice(0, 14);
+const totalChapters = titles.reduce((n, t) => n + t.chapters.length, 0);
+const l2Chapters = titles.reduce((n, t) => n + t.chapters.filter((c) => c.pages && c.pages.length > 0).length, 0);
+const browse = titles.slice(0, 60);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: SITE.name,
+      alternateName: ['9½', 'JiuGeBan', '九格半漫畫'],
+      url: SITE.url,
+      description: SITE.description,
+      inLanguage: ['zh-Hant', 'zh-Hans'],
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${SITE.url}/search?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@type': 'Organization',
+      name: SITE.name,
+      url: SITE.url,
+      logo: `${SITE.url}/favicon.svg`,
+    },
+  ],
+};
+---
+
+<Base>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <div class="container">
+    {!usingRealData && (
+      <div class="notice" style="margin-top:16px">
+        <span>目前是示範資料。執行 <code>npm run sync</code> 抓取真實作品，再 <code>npm run build</code>。</span>
+      </div>
+    )}
+
+    {hero && (
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-inner">
+          <a class="hero-cover" href={`/manga/${hero.slug}`} aria-label={`${hero.title} 詳情`}>
+            <Cover title={hero.title} titleHans={hero.titleHans} coverUrl={hero.coverUrl} eager />
+          </a>
+          <div class="hero-info">
+            <div class="hero-kicker">本週主打 · 人氣第 1</div>
+            <h1 id="heroTitle" data-no-i18n>
+              <span class="hant-only">{hero.title}</span>
+              <span class="hans-only">{hero.titleHans}</span>
+            </h1>
+            {hero.titleHans !== hero.title && (
+              <div class="hero-alt" data-no-i18n>
+                <span class="hant-only">原題：{hero.titleHans}</span>
+                <span class="hans-only">原题：{hero.titleHans}</span>
+              </div>
+            )}
+            <div class="hero-meta">
+              <span class:list={['pill', `pill-${hero.status}`]} data-no-i18n>
+                <span class="hant-only">{statusLabel(hero.status)}</span>
+                <span class="hans-only">{statusLabelHans(hero.status)}</span>
+              </span>
+              <span>
+                <span class="muted">作者</span>
+                {hero.author || '不詳'}
+              </span>
+              <span>
+                <span class="muted">來源</span>
+                {hero.sourceName}
+              </span>
+              {hero.latestChapter && (
+                <span class="muted">最新：{hero.latestChapter}</span>
+              )}
+            </div>
+            <p class="hero-desc" data-no-i18n>{hero.description || '暫無簡介。'}</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href={heroHref}>
+                {heroStartLabel}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13l11-6.5z" /></svg>
+              </a>
+              <a class="btn btn-ghost" href={`/manga/${hero.slug}`}>作品詳情</a>
+              <button
+                class="btn btn-soft"
+                type="button"
+                data-book-toggle
+                data-id={hero.id}
+                data-slug={hero.slug}
+                data-title={hero.title}
+                data-title-hans={hero.titleHans}
+                data-cover={hero.coverUrl}
+                data-author={hero.author}
+                aria-pressed="false"
+              >
+                <span data-book-label>加入書架</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="section" id="continueSection" hidden aria-labelledby="continueTitle">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="continueTitle">繼續閱讀</h2>
+          <p class="section-sub">由上次停下的位置繼續看（紀錄只存在你的裝置）</p>
+        </div>
+        <button class="chip" type="button" id="clearHistoryBtn">清除紀錄</button>
+      </div>
+      <div class="update-list" id="continueList"></div>
+    </section>
+
+    <section class="stats-strip" aria-label="站點數據">
+      <div class="stat"><b>{titles.length.toLocaleString()}</b><span>收錄作品</span></div>
+      <div class="stat"><b>{totalChapters.toLocaleString()}</b><span>章節索引</span></div>
+      <div class="stat"><b>{l2Chapters.toLocaleString()}</b><span>可站內直接閱讀</span></div>
+      <div class="stat"><b data-no-i18n><span class="hant-only">繁 ⇄ 簡</span><span class="hans-only">繁 ⇄ 简</span></b><span>一鍵切換、搜尋互通</span></div>
+    </section>
+
+    <section class="section" aria-labelledby="rankTitle">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="rankTitle">人氣排行</h2>
+          <p class="section-sub">按討論熱度排序；開站初期先採用來源站的熱度數據</p>
+        </div>
+        <a class="section-link" href="/rank">完整排行 →</a>
+      </div>
+      {top.length > 0 ? (
+        <div class="rail">
+          {top.map((t, i) => <MangaCard title={t} rank={i + 1} />)}
+        </div>
+      ) : (
+        <div class="empty-state"><b>暫時未有名單</b>跑一次 sync 就會有作品。</div>
+      )}
+    </section>
+
+    <section class="section" aria-labelledby="latestTitle">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="latestTitle">最新更新</h2>
+          <p class="section-sub">同步自再漫畫；有「站內」標記的章節可以直接閱讀</p>
+        </div>
+      </div>
+      {latest.length > 0 ? (
+        <div class="update-list">
+          {latest.map(({ title: t, chapter: c }) => {
+            const internal = Boolean(c.pages && c.pages.length > 0);
+            const href = internal ? `/read/${c.id}` : c.sourceUrl;
+            return (
+              <a class="update-item" href={href} target={internal ? undefined : '_blank'} rel={internal ? undefined : 'noopener'}>
+                <Cover title={t.title} coverUrl={t.coverUrl} />
+                <div class="update-info" data-no-i18n>
+                  <b><span class="hant-only">{t.title}</span><span class="hans-only">{t.titleHans}</span></b>
+                  <span><span class="hant-only">{c.title}</span><span class="hans-only">{c.titleHans}</span></span>
+                </div>
+                <span class="update-time">{relativeTime(c.publishedAt)}</span>
+              </a>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="empty-state"><b>未有更新資料</b></div>
+      )}
+    </section>
+
+    <AdSlot name="home-mid" label="廣告位" />
+
+    <section class="section" id="browse" aria-labelledby="browseTitle">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="browseTitle">探索作品</h2>
+          <p class="section-sub">按題材篩選；搜尋支援繁簡、別名與作者</p>
+        </div>
+        <span class="muted small" id="browseCount">{browse.length} 部</span>
+      </div>
+      {tags.length > 0 && (
+        <div class="chips" id="browseChips" role="group" aria-label="題材篩選" style="margin-bottom:20px">
+          <button class="chip on" type="button" data-tag="all">全部</button>
+          {tags.map((tag) => (
+            <button class="chip" type="button" data-tag={tag.name}>{tag.name}</button>
+          ))}
+        </div>
+      )}
+      <div class="grid" id="browseGrid">
+        {browse.map((t) => (
+          <div class="browse-cell" data-tags={t.tags.join('|')}>
+            <MangaCard title={t} showStatus={t.status !== 'ongoing'} />
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import {
+    readHistory,
+    clearHistory,
+    escapeHtml,
+    titleHtml,
+    type HistoryEntry,
+  } from '../lib/store';
+
+  // ---------- 繼續閱讀 ----------
+  const section = document.getElementById('continueSection');
+  const list = document.getElementById('continueList');
+  const clearBtn = document.getElementById('clearHistoryBtn');
+
+  function renderContinue() {
+    if (!section || !list) return;
+    const history = readHistory().slice(0, 8);
+    section.hidden = history.length === 0;
+    list.innerHTML = history
+      .map((h: HistoryEntry) => {
+        const cover = h.cover
+          ? `<img src="${escapeHtml(h.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />`
+          : '';
+        const pct = h.total > 0 ? Math.min(100, Math.round((h.page / h.total) * 100)) : 0;
+        return `<a class="update-item" href="/read/${encodeURIComponent(h.chapterId)}">
+          <div class="cover"><div class="cover-fallback" aria-hidden="true"><small>9½</small></div>${cover}</div>
+          <div class="update-info" data-no-i18n>
+            <b>${titleHtml(h.title, h.titleHans)}</b>
+            <span>${titleHtml(h.chapterTitle, h.chapterTitleHans)} · 讀到 ${h.page}/${h.total} 頁（${pct}%）</span>
+          </div>
+        </a>`;
+      })
+      .join('');
+  }
+
+  renderContinue();
+  window.addEventListener('jgb:history', renderContinue);
+  clearBtn?.addEventListener('click', () => {
+    clearHistory();
+    window.dispatchEvent(new CustomEvent('jgb:toast', { detail: '已清除閱讀紀錄' }));
+  });
+
+  // ---------- 題材篩選 ----------
+  const chips = document.getElementById('browseChips');
+  const grid = document.getElementById('browseGrid');
+  const count = document.getElementById('browseCount');
+  chips?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-tag]');
+    if (!btn || !grid) return;
+    chips.querySelectorAll('.chip').forEach((c) => c.classList.remove('on'));
+    btn.classList.add('on');
+    const tag = btn.dataset.tag ?? 'all';
+    let shown = 0;
+    grid.querySelectorAll<HTMLElement>('.browse-cell').forEach((cell) => {
+      const tags = (cell.dataset.tags ?? '').split('|').filter(Boolean);
+      const ok = tag === 'all' || tags.includes(tag);
+      cell.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    if (count) count.textContent = `${shown} 部`;
+  });
+</script>

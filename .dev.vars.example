@@ -1,0 +1,6 @@
+# 本機 wrangler pages dev 用（複製做 .dev.vars）
+# production 就用 Cloudflare Pages 環境變數／wrangler.toml [vars]
+ACCESS_TEAM=
+ALLOW_EMAILS=
+IMG_EPOCH=1
+# PUBLIC_SITE=https://jiugeban.com

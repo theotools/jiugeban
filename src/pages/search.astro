@@ -1,0 +1,262 @@
+---
+import Base from '../layouts/Base.astro';
+
+---
+
+<Base title="搜尋" description="搜尋九格半收錄的漫畫：支援繁體、簡體、別名、作者與題材。" noindex>
+  <div class="container">
+    <header class="page-head">
+      <h1>搜尋漫畫</h1>
+      <p>支援繁體、簡體、別名、作者與題材。輸入「海賊王」或「海贼王」都能找到；搜尋在你的裝置上完成，不會上傳。</p>
+    </header>
+
+    <form class="search-box" id="searchForm" role="search" action="/search" method="get">
+      <label class="sr-only" for="q">搜尋作品、作者或題材</label>
+      <input
+        id="q"
+        name="q"
+        type="search"
+        placeholder="例如：海賊王、鬼滅之刃、科幻、作者名…"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        maxlength="80"
+        enterkeyhint="search"
+      />
+      <button class="btn btn-primary" type="submit">搜尋</button>
+    </form>
+
+    <div class="chips" id="searchChips" role="group" aria-label="狀態篩選">
+      <button class="chip on" type="button" data-status="all">全部</button>
+      <button class="chip" type="button" data-status="ongoing">連載中</button>
+      <button class="chip" type="button" data-status="completed">已完結</button>
+      <button class="chip" type="button" data-status="oneshot">短篇</button>
+    </div>
+
+    <div class="search-status" id="searchStatus" role="status" aria-live="polite">載入索引中…</div>
+    <div class="grid" id="results"></div>
+    <div class="search-empty" id="searchEmpty" hidden>
+      <b>找不到相關作品</b>
+      <span>試試用作品原名、別名或作者名；也可以返回<a href="/" class="accent">首頁</a>查看人氣排行。</span>
+    </div>
+    <div class="search-empty" id="searchError" hidden>
+      <b>搜尋索引尚未準備好</b>
+      <span>執行一次 <code>npm run sync</code> 再 build 即可。</span>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { getLang } from '../lib/zh';
+
+  type Row = [string, string, string, string, string, string, string, string, string, number, string, string, string];
+
+  const STATUS_LABEL: Record<string, [string, string]> = {
+    ongoing: ['連載中', '连载中'],
+    completed: ['已完結', '已完结'],
+    oneshot: ['短篇', '短篇'],
+    unknown: ['未知', '未知'],
+  };
+
+  const form = document.getElementById('searchForm') as HTMLFormElement | null;
+  const input = document.getElementById('q') as HTMLInputElement | null;
+  const resultsEl = document.getElementById('results');
+  const statusEl = document.getElementById('searchStatus');
+  const emptyEl = document.getElementById('searchEmpty');
+  const errorEl = document.getElementById('searchError');
+  const chipsEl = document.getElementById('searchChips');
+
+  let rows: Row[] = [];
+  let loaded = false;
+  let loadFailed = false;
+  let statusFilter = 'all';
+  let toHant: (s: string) => string = (s) => s;
+  let toHans: (s: string) => string = (s) => s;
+  let lang: 'tw' | 'cn' = getLang();
+  let debounce: number | undefined;
+
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const L = (tw: string, cn: string) => (lang === 'cn' ? cn : tw);
+
+  async function initOpenCC() {
+    const OpenCC = await import('opencc-js');
+    toHant = OpenCC.Converter({ from: 'cn', to: 'tw' });
+    toHans = OpenCC.Converter({ from: 'tw', to: 'cn' });
+  }
+
+  async function loadIndex() {
+    if (loaded) return;
+    try {
+      const metaRes = await fetch('/lib/idx/meta.json', { cache: 'no-store' });
+      if (!metaRes.ok) throw new Error(`meta ${metaRes.status}`);
+      const meta = (await metaRes.json()) as { hash: string; chunks: number };
+      const chunkRows: Row[] = [];
+      for (let i = 0; i < meta.chunks; i++) {
+        const r = await fetch(`/lib/idx/${meta.hash}/search-${i}.json`);
+        if (!r.ok) throw new Error(`chunk ${i} ${r.status}`);
+        const part = (await r.json()) as Row[];
+        chunkRows.push(...part);
+      }
+      rows = chunkRows;
+      loaded = true;
+    } catch (err) {
+      console.warn('[search] index load failed', err);
+      loadFailed = true;
+    }
+  }
+
+  function haystackFor(row: Row): string {
+    const [id, slug, tHant, tHans, aliases, aHant, aHans, tags, , , , latest, keys] = row;
+    return [tHant, tHans, aliases, aHant, aHans, tags, latest, keys, slug, id]
+      .join(' ')
+      .toLowerCase();
+  }
+
+  function scoreRow(row: Row, tokens: string[]): number {
+    const [id, slug, tHant, tHans, aliases, aHant, aHans, , , hot, , , keys] = row;
+    const hay = haystackFor(row);
+    const titleH = tHant.toLowerCase();
+    const titleS = tHans.toLowerCase();
+    const alias = aliases.toLowerCase();
+    const author = `${aHant} ${aHans}`.toLowerCase();
+    const keyStr = `${slug} ${keys} ${id}`.toLowerCase();
+    let score = 0;
+
+    for (const raw of tokens) {
+      const variants = [...new Set([raw, toHans(raw).toLowerCase(), toHant(raw).toLowerCase()].map((s) => s.trim()).filter(Boolean))];
+      const matched = variants.some((v) => hay.includes(v));
+      if (!matched) return -1;
+
+      if (variants.some((v) => v === titleH || v === titleS)) score += 120;
+      else if (variants.some((v) => titleH.startsWith(v) || titleS.startsWith(v))) score += 64;
+      else if (variants.some((v) => titleH.includes(v) || titleS.includes(v))) score += 38;
+      else if (variants.some((v) => alias.includes(v))) score += 24;
+      else if (variants.some((v) => author.includes(v))) score += 20;
+      else if (variants.some((v) => keyStr.includes(v))) score += 12;
+      else score += 5;
+    }
+    return score + Math.min(8, (hot || 0) / 12000);
+  }
+
+  function cardHtml(row: Row): string {
+    const [id, slug, tHant, tHans, , aHant, aHans, , status, , cover, latest] = row;
+    const [labelTw, labelCn] = STATUS_LABEL[status] ?? STATUS_LABEL.unknown!;
+    const fallback = esc(tHant.slice(0, 4));
+    const img = cover
+      ? `<img src="${esc(cover)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />`
+      : '';
+    const href = `/manga/${encodeURIComponent(slug)}`;
+    const author = aHant || aHans || L('作者不詳', '作者不详');
+    return `<article class="card" data-id="${esc(id)}">
+      <a class="card-cover" href="${href}" aria-label="${esc(tHant)} 詳情">
+        <div class="cover"><div class="cover-fallback" aria-hidden="true"><span>${fallback}</span><small>9½</small></div>${img}</div>
+        <span class="pill card-badge pill-${esc(status)}" data-no-i18n><span class="hant-only">${labelTw}</span><span class="hans-only">${labelCn}</span></span>
+      </a>
+      <a class="card-title" href="${href}" data-no-i18n><span class="hant-only">${esc(tHant)}</span><span class="hans-only">${esc(tHans)}</span></a>
+      <div class="card-sub" data-no-i18n>${esc(author)}</div>
+      ${latest ? `<div class="card-latest" data-no-i18n>${esc(latest)}</div>` : ''}
+    </article>`;
+  }
+
+  function updateUrl(q: string) {
+    const url = q ? `/search?q=${encodeURIComponent(q)}` : '/search';
+    if (location.pathname + location.search !== url) history.pushState({ q }, '', url);
+  }
+
+  function setStatus(text: string) {
+    if (statusEl) statusEl.textContent = text;
+  }
+
+  function render() {
+    if (!resultsEl) return;
+    if (loadFailed) {
+      if (errorEl) errorEl.hidden = false;
+      if (emptyEl) emptyEl.hidden = true;
+      resultReset();
+      setStatus(L(`索引載入失敗。`, `索引加载失败。`));
+      return;
+    }
+    if (!loaded) return;
+
+    const rawQuery = (input?.value ?? '').trim();
+    const tokens = rawQuery.split(/\s+/).filter(Boolean);
+    let list: { row: Row; score: number }[];
+    if (tokens.length === 0) {
+      list = rows
+        .filter((r) => statusFilter === 'all' || r[8] === statusFilter)
+        .slice()
+        .sort((a, b) => b[9] - a[9])
+        .slice(0, 12)
+        .map((row) => ({ row, score: 0 }));
+      setStatus(L(`熱門作品（${list.length} 部）— 輸入關鍵字即時搜尋`, `热门作品（${list.length} 部）— 输入关键字即时搜索`));
+    } else {
+      list = rows
+        .filter((r) => statusFilter === 'all' || r[8] === statusFilter)
+        .map((row) => ({ row, score: scoreRow(row, tokens) }))
+        .filter((x) => x.score >= 0)
+        .sort((a, b) => b.score - a.score || b.row[9] - a.row[9]);
+      const n = list.length;
+      setStatus(
+        n > 0
+          ? L(`找到 ${n} 部與「${rawQuery}」相關的作品`, `找到 ${n} 部与「${rawQuery}」相关的作品`)
+          : L(`找不到與「${rawQuery}」相關的作品`, `找不到与「${rawQuery}」相关的作品`),
+      );
+    }
+
+    const shown = list.slice(0, 48);
+    resultsEl.innerHTML = shown.map((x) => cardHtml(x.row)).join('');
+    if (emptyEl) emptyEl.hidden = !(tokens.length > 0 && list.length === 0);
+    if (errorEl) errorEl.hidden = true;
+  }
+
+  function resultReset() {
+    if (resultsEl) resultsEl.innerHTML = '';
+    if (emptyEl) emptyEl.hidden = true;
+  }
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    updateUrl((input?.value ?? '').trim());
+    render();
+  });
+
+  input?.addEventListener('input', () => {
+    window.clearTimeout(debounce);
+    debounce = window.setTimeout(() => {
+      updateUrl((input?.value ?? '').trim());
+      render();
+    }, 220);
+  });
+
+  chipsEl?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-status]');
+    if (!btn) return;
+    statusFilter = btn.dataset.status ?? 'all';
+    chipsEl.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c === btn));
+    render();
+  });
+
+  window.addEventListener('popstate', () => {
+    const q = new URLSearchParams(location.search).get('q') ?? '';
+    if (input) input.value = q;
+    render();
+  });
+
+  window.addEventListener('jgb:lang', (e) => {
+    lang = (e as CustomEvent<{ lang: 'tw' | 'cn' }>).detail.lang;
+    render();
+  });
+
+  async function boot() {
+    try {
+      await initOpenCC();
+    } catch (err) {
+      console.warn('[search] OpenCC failed', err);
+    }
+    const initialQ = new URLSearchParams(location.search).get('q') ?? '';
+    if (input) input.value = initialQ;
+    await loadIndex();
+    render();
+  }
+  void boot();
+</script>

@@ -1,0 +1,47 @@
+---
+import Cover from './Cover.astro';
+import { statusLabel, statusLabelHans } from '../lib/format';
+import type { Title } from '../data/types';
+
+export interface Props {
+  title: Title;
+  rank?: number;
+  showStatus?: boolean;
+  showLatest?: boolean;
+}
+
+const { title, rank, showStatus = true, showLatest = true } = Astro.props;
+const latest = title.chapters.length > 0 ? title.chapters[title.chapters.length - 1] : null;
+const href = `/manga/${title.slug}`;
+---
+
+<article class="card">
+  <a class="card-cover" href={href} aria-label={`${title.title} 詳情`}>
+    <Cover title={title.title} titleHans={title.titleHans} coverUrl={title.coverUrl} />
+    {rank ? <span class="card-rank" aria-label={`第 ${rank} 名`}>{rank}</span> : null}
+    {showStatus && (
+      <span class:list={['pill card-badge', `pill-${title.status}`]} data-no-i18n>
+        <span class="hant-only">{statusLabel(title.status)}</span>
+        <span class="hans-only">{statusLabelHans(title.status)}</span>
+      </span>
+    )}
+  </a>
+  <a class="card-title" href={href} data-no-i18n>
+    <span class="hant-only">{title.title}</span>
+    <span class="hans-only">{title.titleHans}</span>
+  </a>
+  <div class="card-sub" data-no-i18n>
+    {title.author || (
+      <>
+        <span class="hant-only">作者不詳</span>
+        <span class="hans-only">作者不详</span>
+      </>
+    )}
+  </div>
+  {showLatest && latest && (
+    <div class="card-latest" data-no-i18n>
+      <span class="hant-only">{latest.title}</span>
+      <span class="hans-only">{latest.titleHans}</span>
+    </div>
+  )}
+</article>

@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="版權投訴 / DMCA" description="九格半版權投訴與下架流程：收到通知後 48 小時內處理，支援 L0 完全移除。" noindex>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="麵包屑"><a href="/">首頁</a><span>/</span><span aria-current="page">版權投訴 / DMCA</span></nav>
+    <article class="prose">
+      <h1 style="font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0 8px">版權投訴 / DMCA</h1>
+      <p>
+        九格半（jiugeban.com）尊重創作者與版權方。本站以「索引 + 連結」為主（L1）；部分熱門作品會經圖片代理暫存於快取（L2），方便讀者更快看到。
+        如果你是版權持有人或授權代表，認為本站收錄的作品、封面或章節索引侵犯你的權利，請電郵至
+        <a href="mailto:dmca@jiugeban.com">dmca@jiugeban.com</a>，我們會於 <b>48 小時內</b>處理。
+      </p>
+
+      <h2>投訴請提供以下資料</h2>
+      <ol>
+        <li><b>權利人／授權代表</b>：姓名或公司名、職銜、聯絡電郵（如需回覆）。</li>
+        <li><b>受保護作品</b>：作品名稱（中文／原文）、作者、出版社，以及你擁有版權或獨家授權的證明（例如出版合約、授權書、官方作品頁）。</li>
+        <li><b>侵權位置</b>：九格半上的作品連結（例如 <code>https://jiugeban.com/manga/…</code>）；章節、頁數或截圖更好。</li>
+        <li><b>要求行動</b>：只移除站內快取／改回連結（L1），還是要完全下架（L0，作品頁 410、搜尋不再顯示）。你有權要求 L0。</li>
+        <li><b>聲明</b>：你善意相信該使用未經授權；資料正確；你有權代表權利人行事。<b>簽名</b>（打字姓名可）。</li>
+      </ol>
+
+      <h2>我們會如何處理</h2>
+      <ul>
+        <li><b>48 小時內</b>完成 L0 下架：作品頁、章節索引、搜尋結果與 sitemap 移除；快取圖片（R2）與邊緣快取會一併清除。</li>
+        <li>回覆一封簡短確認電郵，附上「已下架」的連結或截圖，不作法律論述。</li>
+        <li>每宗投訴會記錄於內部 <code>takedown</code> 紀錄（日期、權利人、作品、要求、處理時間）。</li>
+        <li>同一權利人第二次來信，會將該出版社相關作品全部轉 L0，並覆核全站。</li>
+      </ul>
+
+      <h2>電郵範本</h2>
+      <blockquote>
+        To: dmca@jiugeban.com<br />
+        Subject: Takedown Request – [作品名] / [權利人名稱]<br /><br />
+        1. Claimant: [姓名／公司、身份、電郵]<br />
+        2. Work: [作品原名稱、作者、出版社]<br />
+        3. URLs on jiugeban.com: [貼上連結]<br />
+        4. Action requested: ☐ L0 完全下架　☐ L1 移除快取／改回原站連結<br />
+        5. Good-faith statement &amp; authority: [簡短聲明]<br />
+        6. Signature: [簽名]
+      </blockquote>
+
+      <h2>備註</h2>
+      <ul>
+        <li>建議以書面電郵提出，方便雙方記錄；電話或社交媒體訊息可能延遲處理。</li>
+        <li>本站不會自動提出反通知（counter-notice）；如有爭議，會先通知權利人。</li>
+        <li>如果你只想更新作品資料或換圖，歡迎直接聯絡 <a href="mailto:hello@jiugeban.com">hello@jiugeban.com</a>。</li>
+      </ul>
+    </article>
+  </div>
+</Base>

@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import MangaCard from '../components/MangaCard.astro';
+import { titles, absoluteUrl } from '../data/library';
+import { SITE } from '../lib/site';
+
+const ranked = titles.slice(0, 60);
+const top10 = ranked.slice(0, 10);
+const rest = ranked.slice(10);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '九格半人氣漫畫排行',
+  url: absoluteUrl('/rank'),
+  numberOfItems: ranked.length,
+  itemListElement: ranked.slice(0, 20).map((t, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: absoluteUrl(`/manga/${t.slug}`),
+    name: t.title,
+  })),
+};
+---
+
+<Base title="人氣排行" description="九格半人氣漫畫排行：按討論熱度與更新活躍度排序，支援繁體與簡體。">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <div class="container">
+    <header class="page-head">
+      <h1>人氣排行</h1>
+      <p>按討論熱度與更新活躍度排序。開站初期先採用來源站的熱度數據；有真實閱讀數據之後會加入每週閱讀榜。</p>
+    </header>
+
+    {top10.length > 0 ? (
+      <div class="rail" aria-label="前十名">
+        {top10.map((t, i) => <MangaCard title={t} rank={i + 1} />)}
+      </div>
+    ) : (
+      <div class="empty-state"><b>暫時未有排行</b>跑一次 sync 就會有作品。</div>
+    )}
+
+    {rest.length > 0 && (
+      <section class="section" aria-labelledby="restTitle">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="restTitle">第 11 名之後</h2>
+            <p class="section-sub">其餘收錄作品，按熱度排序</p>
+          </div>
+          <span class="muted small">共 {ranked.length} 部</span>
+        </div>
+        <div class="grid">
+          {rest.map((t, i) => <MangaCard title={t} rank={i + 11} showStatus={false} />)}
+        </div>
+      </section>
+    )}
+
+    <p class="muted small" style="margin:30px 0 10px">
+      排行榜只反映站內收錄作品的相對熱度，不代表作品實際銷量或官方排名。資料來源：再漫畫（{SITE.name} 只作索引）。
+    </p>
+  </div>
+</Base>
