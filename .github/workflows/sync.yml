@@ -36,6 +36,8 @@ jobs:
         run: node scripts/sync-copymanga.mjs --limit=${{ github.event.inputs.limit_copy || '60' }} --pages-titles=6 --chapters-per-title=2
       - name: Sync mangabz (L1)
         run: node scripts/sync-mangabz.mjs --limit=40 --pages=5
+      - name: Sync 8comic (L1)
+        run: node scripts/sync-8comic.mjs --limit=36 --pages=2
       - name: Merge + search index + smoke test
         run: npm run library && npm run index && npm run test:smoke
       - name: Upload L2 page lists to R2 (optional — needs Cloudflare secrets)

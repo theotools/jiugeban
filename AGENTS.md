@@ -8,30 +8,32 @@
 
 ## ⭐ 接手狀態（handoff 時睇呢段先）
 
-**更新日期：2026-12-27（第二 slice：多源深度完成，已部署試用：https://jiugeban.pages.dev）**
+**更新日期：2026-12-28（第三 slice：加入 8comic L1；已部署試用：https://jiugeban.pages.dev）**
 
 已建立／已設定：Cloudflare Pages project `jiugeban`；D1 `jiugeban`（id `79af4ec7-25c1-4350-bed5-b6252d238760`，APAC，已 `migrations apply --remote`）；R2 `jiugeban-images`（lifecycle `img7d`：`img/` 7 日過期）。
 **R2 內容：** 559 張 L2 圖已預熱（再漫畫 51 + 拷貝 508）；拷貝 12 個章節 page list 已上傳 `pages/copymanga/...`。
-**未做：** `jiugeban.com` 未註冊（build 用 `PUBLIC_SITE=https://jiugeban.pages.dev`）；Cloudflare Access 未設；D1 runtime 未接；GitHub remote 未推；manhuagui 未接。
+**未做：** `jiugeban.com` 未註冊（build 用 `PUBLIC_SITE=https://jiugeban.pages.dev`）；Cloudflare Access 未設；D1 runtime 未接；GitHub remote 未推；manhuagui 未接（我們網絡 timeout）。
 
 ```text
 npm run check       → 0 errors / 0 warnings / 1 hint
-npm run build       → 153 pages（約 4.1s；prebuild = build-library + build-index）
-npm run test:smoke  → 9 項通過（125 部 canonical、22,214 章節 id、366 個 alt 線路、20 個站內版本）
+npm run build       → 188 pages（約 5.0s；prebuild = build-library + build-index）
+npm run test:smoke  → 9 項通過（160 部 canonical、27,553 章節 id、455 個 alt 線路、20 個站內版本）
 production 實測      → /api/health 200；zaimanhua /i/ 200；copymanga /i/ 200（R2 page list → CDN；MISS 1.2–2s、HIT ~1s）
 ```
 
-**真實資料（3 個來源）：**
-- **拷貝漫畫**（API v3，total 57,095）：60 部、10,854 話；6 部 12 話 L2（魔都精兵的奴隸／我獨自升級／桃子冰糕／電鋸人／迷宮幹／鬼畜英雄）；主頁、排行榜、搜尋、詳情、章節、AES 內頁全通。
-- **Mangabz**（繁中 L1）：40 部、9,928 話；全部章節外連原站。
+**真實資料（4 個來源）：**
+- **拷貝漫畫**（API v3，total 57,095）：60 部、10,854 話；6 部 12 話 L2；主頁、排行榜、搜尋、詳情、章節、AES 內頁全通。
+- **Mangabz**（繁中 L1）：40 部、9,928 話；章節外連 `mangabz.com/m{id}/`。
+- **8comic 無限動漫**（繁中 L1）：36 部、5,339 話；章節外連 `articles.onemoreplace.tw/online/new-{comicId}.html?ch={ch}`。
 - **再漫畫**（API，已接）：28 部、1,434 話；4 部 8 話 L2。
-- `build-library.mjs` 保守合併 → 125 部 canonical；3 部跨源合併：一拳超人、古見同學有交流障礙症、碧藍之海（拷貝 primary + Mangabz alt；366 個 alt 線路）。
+- `build-library.mjs` 保守合併 → 160 部 canonical；4 部跨源合併：一拳超人、入間同學入魔了、古見同學有交流障礙症、碧藍之海（拷貝 primary + Mangabz／8comic alt；455 個 alt 線路）。
 - `src/data/generated/sources/*.json` 係各 source 原始資料；`src/data/generated/library.json` 係合併後 canonical（兩者都 commit）。
 
 **已實測（唔使重做）：**
 - zaimanhua：`crawl-test` search / title / pages 全通。
 - copymanga：Node adapter 直打 API 成功（`getTitle('haizeiwang')` 407 話、`getPages` AES 解密）；production 瀏覽器閱讀器「魔都精兵的奴隸 第01話」61 頁正常載入、進度 p16/61、搜尋「我独自升级」→ 我獨自升級；「one punch man」→ 一拳超人（alias）。
-- 合併作品「一拳超人」production 標題頁：線路 pill（拷貝本站 + Mangabz ↗）、882 章節、198 個「2 線路」badge。
+- 合併作品「一拳超人」production 標題頁：線路 pill（拷貝本站 + Mangabz ↗）、882 章節、198 個「2 線路」badge；「入間同學入魔了」：拷貝＋8comic 線路、835 章節、89 個多線路 badge。
+- 8comic adapter：Node 實測 `listPopular(1)` 48 部、`getTitle('17810')` 94 話、作者／狀態／題材／簡介 parse 正常。
 - 繁簡切換、書架／進度 localStorage、`/me`、`/admin` 篩選（第一 slice 已驗）。
 
 **接落手最值得做（優先次序）：**
@@ -181,6 +183,7 @@ npx wrangler pages dev dist --port 8788   # 測 /i/ 同 /api/（先 build）
 - **合併器**：`build-library.mjs` 只會喺「標題/別名正規化相同 + 作者有重疊（或其中一邊冇作者）」先合；作者會拆 `、,，/&` 同空白。章節配對靠 `normChap`（正規化 + 數字去 leading zero）；配唔到就 append 去尾，所以合併作品章節可能多過 primary。`--dir=... --out=...` 可以攞 temp fixture 試合併，唔好喺 sources dir 入面放 output（會被當來源讀）。
 - **`SourceKey`** 要同 `ALLOWED_SOURCES`（smoke）、`SOURCE_PRIORITY`（build-library）、footer/about 文案同步；加新源時四處都要改。
 - **Mangabz**：詳情／封面 selector 見 `scripts/adapters/mangabz.mjs`；章節 `order` = m id；`/search?title=` 唔可靠（discovery 用 `/manga-list-pN/`）；全部 L1，冇 proxy。
+- **8comic**：詳情 selector 見 `adapters/8comic.mjs`；章節 `onclick="cview('{comicId}-{ch}.html',…)"`，L1 外連 `articles.onemoreplace.tw/online/new-{comicId}.html?ch={ch}`；全部 L1。
 - **Copymanga 封面**：直連 CDN（`sh.mangafunb.fun` 等）；如果之後搞封面鏡像，記得 cover URL 要換 R2/代理。
 - **首頁「探索作品」**：最多顯示 60 部（titles sorted by hot）；拷貝熱度高，會佔據前排；如要「平衡各源」，要喺 index.astro 做 source quota。
 

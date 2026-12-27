@@ -126,6 +126,7 @@ await test('chapters：id 同 source context 一致、order 遞增、來源 URL 
       if (c.source === 'zaimanhua') assert.match(c.sourceUrl, /^https:\/\/www\.zaimanhua\.com\/view\//);
       else if (c.source === 'copymanga') assert.match(c.sourceUrl, /^https:\/\/www\.mangacopy\.com\/comic\//);
       else if (c.source === 'mangabz') assert.match(c.sourceUrl, /^https:\/\/mangabz\.com\/m\d+\//);
+      else if (c.source === '8comic') assert.match(c.sourceUrl, /^https:\/\/articles\.onemoreplace\.tw\/online\/new-\d+\.html\?ch=\d+/);
       const checkPages = (v) => {
         if (Array.isArray(v.pages) && v.pages.length > 0) {
           internal += 1;
