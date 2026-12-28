@@ -1,5 +1,5 @@
 {
- "generatedAt": 1798432895,
+ "generatedAt": 1798436762,
  "source": "komiic",
  "titles": [
   {
@@ -34,8 +34,8 @@
    "descriptionHans": "《脑洞学生会》（日文原名：生徒会にも穴はある！）是由日本漫画家むちまろ（无知麻吕）创作的日常系浪漫喜剧漫画。故事围绕私立藤成学园的学生会展开，讲述高一文艺青年水之江梅因理科成绩不佳，面临留级危机，经导师建议加入学生会以提升评价。在这里，他遇到了个性鲜明的学生会成员，包括闷骚的学生会长古都吹寿子、清纯派会计照井有栖、嚣张可爱的男孩子尾鸟绽，以及娇小的庶务陆奥驹絽。故事以幽默风趣的方式描绘了他们在学生会中的日常生活和各种趣事。",
    "coverUrl": "https://public.komiic.com/comics/35fbab2fc9e60d03fcbaff0bade8d95a/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/1696",
-   "mode": "L1",
-   "hot": 77524,
+   "mode": "L2",
+   "hot": 77675,
    "lastUpdatedAt": 1798393382,
    "latestChapter": "特別篇 60：第60話番外",
    "chapters": [
@@ -47,7 +47,19 @@
      "titleHans": "第 00 话",
      "order": 1,
      "publishedAt": 1685351617,
-     "sourceUrl": "https://komiic.com/comic/1696/chapter/43706"
+     "sourceUrl": "https://komiic.com/comic/1696/chapter/43706",
+     "pages": [
+      {
+       "url": "https://komiic.com/api/image/e429ffc5-e4df-46ae-9a72-d737ca5f4028"
+      },
+      {
+       "url": "https://komiic.com/api/image/00541b35-2c4e-4301-a3eb-8fe848d702ba"
+      },
+      {
+       "url": "https://komiic.com/api/image/8203d2d6-cdea-4caf-b898-0e8eecde39e0"
+      }
+     ],
+     "expiresAt": null
     },
     {
      "id": "kmc-1696-40740",
@@ -2400,7 +2412,7 @@
      "sourceUrl": "https://komiic.com/comic/1696/chapter/282458"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-1069",
@@ -2432,8 +2444,8 @@
    "descriptionHans": "《鬼畜英雄》讲述主角高道转生至魔界，成为透过与女性发生性行为来提升力量的传说种族「淫魔（Incubus）」。在魔界无敌后，他为了获得更强大的技能，前往人间界，与药师精灵少女、SS级刺客等女性建立关系，展开充满刺激与冒险的旅程。",
    "coverUrl": "https://public.komiic.com/comics/1ef8f17cd4cb862b6dd70d6e568c5185/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/1069",
-   "mode": "L1",
-   "hot": 76117,
+   "mode": "L2",
+   "hot": 76249,
    "lastUpdatedAt": 1798404693,
    "latestChapter": "特別篇 16：第16話番外",
    "chapters": [
@@ -2445,7 +2457,160 @@
      "titleHans": "第 01 话",
      "order": 1,
      "publishedAt": 1662524061,
-     "sourceUrl": "https://komiic.com/comic/1069/chapter/19402"
+     "sourceUrl": "https://komiic.com/comic/1069/chapter/19402",
+     "pages": [
+      {
+       "url": "https://komiic.com/api/image/bb248caf-b3f4-482e-81ac-e484a9473c6e"
+      },
+      {
+       "url": "https://komiic.com/api/image/3b83a6d7-8e52-44da-a44c-4bca1550f921"
+      },
+      {
+       "url": "https://komiic.com/api/image/d072d1d6-1f9e-4fda-972f-5e0fdfeca2a4"
+      },
+      {
+       "url": "https://komiic.com/api/image/f29bc658-b991-41a8-8f5c-dbdc321a864b"
+      },
+      {
+       "url": "https://komiic.com/api/image/9f7156bc-7d6c-46a0-818a-f05c0b2c30f6"
+      },
+      {
+       "url": "https://komiic.com/api/image/c522cec4-64be-4c03-a246-5e6a71de9f34"
+      },
+      {
+       "url": "https://komiic.com/api/image/7c8d4f09-f7d2-4af4-a8e6-219f031fab86"
+      },
+      {
+       "url": "https://komiic.com/api/image/d465507c-4a09-4f59-bcaa-fa98e58e58a5"
+      },
+      {
+       "url": "https://komiic.com/api/image/a9a8e089-9518-4de6-b139-3855ac6ed071"
+      },
+      {
+       "url": "https://komiic.com/api/image/156fea67-ec87-4e37-8e2f-da2728241e40"
+      },
+      {
+       "url": "https://komiic.com/api/image/81604c46-9883-4c73-b66d-a3ccfb6e0246"
+      },
+      {
+       "url": "https://komiic.com/api/image/069c0ac9-163c-423d-9727-0135d045a383"
+      },
+      {
+       "url": "https://komiic.com/api/image/fa713d68-1352-4eef-8368-be55ad9f9a3d"
+      },
+      {
+       "url": "https://komiic.com/api/image/205156f7-f087-4e9c-9f30-9e48cb4d5557"
+      },
+      {
+       "url": "https://komiic.com/api/image/69055ccb-5536-4acb-8788-149da0ee5621"
+      },
+      {
+       "url": "https://komiic.com/api/image/9f234022-2893-44ac-99e8-3162b6c9cb5d"
+      },
+      {
+       "url": "https://komiic.com/api/image/8b42d586-89f7-48be-9ab8-2d56a981c81e"
+      },
+      {
+       "url": "https://komiic.com/api/image/9cb15c83-1cca-4c45-82c5-62e3d8ecb8cf"
+      },
+      {
+       "url": "https://komiic.com/api/image/14eba8b1-14bd-4a61-a276-316445483753"
+      },
+      {
+       "url": "https://komiic.com/api/image/3542e448-e51a-42cc-ba03-82995b3b7f89"
+      },
+      {
+       "url": "https://komiic.com/api/image/5e77937c-cdfc-4db7-abe1-998ff0a3f967"
+      },
+      {
+       "url": "https://komiic.com/api/image/dd7848e4-ed57-4e64-a81e-b9c2dc3f4363"
+      },
+      {
+       "url": "https://komiic.com/api/image/04a8224b-a8d7-439f-ab2b-8f0a312555ed"
+      },
+      {
+       "url": "https://komiic.com/api/image/d605efee-1e0f-4d0e-b86c-b7deabe2cbff"
+      },
+      {
+       "url": "https://komiic.com/api/image/5df56eed-69e4-4c89-92ec-5aada2e47863"
+      },
+      {
+       "url": "https://komiic.com/api/image/31e8218b-d686-4d47-b4eb-e199c64d7959"
+      },
+      {
+       "url": "https://komiic.com/api/image/1965712e-3819-4f4b-a183-ee201b39e98c"
+      },
+      {
+       "url": "https://komiic.com/api/image/ad514344-26cf-48b0-8f1c-dcdd96217dcc"
+      },
+      {
+       "url": "https://komiic.com/api/image/752aed7c-ec7a-45ad-a349-a9dc2a688b9d"
+      },
+      {
+       "url": "https://komiic.com/api/image/6d613d1f-769c-40f8-b885-66129438d7f8"
+      },
+      {
+       "url": "https://komiic.com/api/image/09d41388-c51f-451a-8215-b2bf32161fe0"
+      },
+      {
+       "url": "https://komiic.com/api/image/1778c4cc-714b-4352-9591-252ac5451f16"
+      },
+      {
+       "url": "https://komiic.com/api/image/fd3135de-439e-454d-9967-96cce2f42e6b"
+      },
+      {
+       "url": "https://komiic.com/api/image/d08f3963-623c-4e3b-984c-66a031508fb3"
+      },
+      {
+       "url": "https://komiic.com/api/image/651a1067-ce1e-4952-b24c-2e356ca7d551"
+      },
+      {
+       "url": "https://komiic.com/api/image/55b6d324-72ee-4b71-b7e6-c29d904324bc"
+      },
+      {
+       "url": "https://komiic.com/api/image/e0834f87-3dbb-4e73-b5b5-239dc349fa77"
+      },
+      {
+       "url": "https://komiic.com/api/image/bb9e7cd7-6d3c-4383-9f83-a20fecd8e579"
+      },
+      {
+       "url": "https://komiic.com/api/image/e6f6ac9d-aad8-4ee9-b798-ec3d2713b9a0"
+      },
+      {
+       "url": "https://komiic.com/api/image/64ee9256-01ec-40b7-a28d-d84373e94bbd"
+      },
+      {
+       "url": "https://komiic.com/api/image/1bed40a0-bff2-49cf-8708-40839b6c38ec"
+      },
+      {
+       "url": "https://komiic.com/api/image/9ce631e2-8e29-4771-afd6-f1ff2749b54d"
+      },
+      {
+       "url": "https://komiic.com/api/image/78ec75c6-1589-44f3-9464-a103ae19ac9b"
+      },
+      {
+       "url": "https://komiic.com/api/image/c8de7d05-758a-4dac-a597-8f2ff8e2ac84"
+      },
+      {
+       "url": "https://komiic.com/api/image/26b3397c-8e5b-48ae-b316-a6003866ef24"
+      },
+      {
+       "url": "https://komiic.com/api/image/791280ff-9629-4a07-ad95-e69bc9a7b5c4"
+      },
+      {
+       "url": "https://komiic.com/api/image/1f36fd4f-d67f-4ace-975f-978ebe52e0de"
+      },
+      {
+       "url": "https://komiic.com/api/image/c1f0c878-1d0e-41ae-a8db-41c1a30c3ffc"
+      },
+      {
+       "url": "https://komiic.com/api/image/8726da29-8917-4b36-9ba1-58b76a8486bd"
+      },
+      {
+       "url": "https://komiic.com/api/image/43b2e6dd-6093-438c-91a8-4d331da6034f"
+      }
+     ],
+     "expiresAt": null
     },
     {
      "id": "kmc-1069-20248",
@@ -2455,7 +2620,67 @@
      "titleHans": "第 02 话",
      "order": 2,
      "publishedAt": 1664767997,
-     "sourceUrl": "https://komiic.com/comic/1069/chapter/20248"
+     "sourceUrl": "https://komiic.com/comic/1069/chapter/20248",
+     "pages": [
+      {
+       "url": "https://komiic.com/api/image/3f213918-8f02-4c5f-bc16-46939d108524"
+      },
+      {
+       "url": "https://komiic.com/api/image/97b06bba-a82d-4d11-9947-c5dde2cbd81e"
+      },
+      {
+       "url": "https://komiic.com/api/image/a8ff6ea0-97f4-477e-96e2-fdba21d78a76"
+      },
+      {
+       "url": "https://komiic.com/api/image/27e28613-bd84-4762-ae8e-71b2d48bf028"
+      },
+      {
+       "url": "https://komiic.com/api/image/0121c4f8-a727-4f07-9a2e-183b08d6b8c4"
+      },
+      {
+       "url": "https://komiic.com/api/image/48be3ac6-d869-4f96-98bb-575db384c272"
+      },
+      {
+       "url": "https://komiic.com/api/image/94bfdb0a-dde3-4848-a79a-6ccd6845dec6"
+      },
+      {
+       "url": "https://komiic.com/api/image/5972f9ac-5119-4439-9d6c-033d24e55b1c"
+      },
+      {
+       "url": "https://komiic.com/api/image/975f8255-859c-40a2-a583-7e91286f6411"
+      },
+      {
+       "url": "https://komiic.com/api/image/68d3c1cb-5db5-44a6-ab2b-9cfe3846cb4a"
+      },
+      {
+       "url": "https://komiic.com/api/image/047f722a-c7da-4ba9-af28-514d7172d591"
+      },
+      {
+       "url": "https://komiic.com/api/image/40a151a5-6b13-48a0-a864-c581debe9d73"
+      },
+      {
+       "url": "https://komiic.com/api/image/d43e427e-d715-4f95-95c2-b2c512fb21c0"
+      },
+      {
+       "url": "https://komiic.com/api/image/d65de93e-2562-4625-bd97-fbb45fdfb81a"
+      },
+      {
+       "url": "https://komiic.com/api/image/810addb9-8547-4a27-9d39-d6f575a229aa"
+      },
+      {
+       "url": "https://komiic.com/api/image/0df2a12f-3b24-4938-b0b5-25873250f3be"
+      },
+      {
+       "url": "https://komiic.com/api/image/140d8a34-c1d7-4dc4-be37-170dc452a180"
+      },
+      {
+       "url": "https://komiic.com/api/image/e3c4b831-ae70-4e14-a542-4fef48b403fe"
+      },
+      {
+       "url": "https://komiic.com/api/image/c065eaff-3226-4f9b-8456-ee40c016129d"
+      }
+     ],
+     "expiresAt": null
     },
     {
      "id": "kmc-1069-20249",
@@ -3708,7 +3933,7 @@
      "sourceUrl": "https://komiic.com/comic/1069/chapter/283534"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-1050",
@@ -3744,7 +3969,7 @@
    "coverUrl": "https://public.komiic.com/comics/a49ef5aa7acfb2da2fde9e6796ccdb10/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/1050",
    "mode": "L1",
-   "hot": 74111,
+   "hot": 74270,
    "lastUpdatedAt": 1798405269,
    "latestChapter": "特別篇 00：屎作玩家的隻言片語",
    "chapters": [
@@ -6729,7 +6954,7 @@
      "sourceUrl": "https://komiic.com/comic/1050/chapter/283591"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-533",
@@ -6771,7 +6996,7 @@
    "coverUrl": "https://public.komiic.com/comics/ff82257e884f3d41fbad59af7c0b718f/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/533",
    "mode": "L1",
-   "hot": 69117,
+   "hot": 69272,
    "lastUpdatedAt": 1798411138,
    "latestChapter": "特別篇 19：第19卷增頁",
    "chapters": [
@@ -9066,7 +9291,7 @@
      "sourceUrl": "https://komiic.com/comic/533/chapter/284235"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-466",
@@ -9105,7 +9330,7 @@
    "coverUrl": "https://public.komiic.com/comics/0fd0b50c31b694d260ca47a846bfb809/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/466",
    "mode": "L1",
-   "hot": 53119,
+   "hot": 53179,
    "lastUpdatedAt": 1798411658,
    "latestChapter": "特別篇 03：特別插圖3",
    "chapters": [
@@ -12000,7 +12225,7 @@
      "sourceUrl": "https://komiic.com/comic/466/chapter/284310"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-115",
@@ -12037,7 +12262,7 @@
    "coverUrl": "https://public.komiic.com/comics/85859ad8241bcbe8c823330faa856026/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/115",
    "mode": "L1",
-   "hot": 49628,
+   "hot": 49671,
    "lastUpdatedAt": 1798416349,
    "latestChapter": "特別篇 21：番外21",
    "chapters": [
@@ -13442,7 +13667,7 @@
      "sourceUrl": "https://komiic.com/comic/115/chapter/284852"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-2861",
@@ -13479,7 +13704,7 @@
    "coverUrl": "https://public.komiic.com/comics/aa35596e5ae1235be2625627a8e9d386/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/2861",
    "mode": "L1",
-   "hot": 44476,
+   "hot": 44590,
    "lastUpdatedAt": 1798369338,
    "latestChapter": "特別篇 1000：1000話紀念番外篇",
    "chapters": [
@@ -16104,7 +16329,7 @@
      "sourceUrl": "https://komiic.com/comic/2861/chapter/279541"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-2959",
@@ -16142,7 +16367,7 @@
    "coverUrl": "https://public.komiic.com/comics/d12c7fdf1b5ecb3c54c4d770130fe063/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/2959",
    "mode": "L1",
-   "hot": 42412,
+   "hot": 42464,
    "lastUpdatedAt": 1798366790,
    "latestChapter": "特別篇 01：01卷附錄",
    "chapters": [
@@ -17387,7 +17612,7 @@
      "sourceUrl": "https://komiic.com/comic/2959/chapter/279279"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-4212",
@@ -17420,7 +17645,7 @@
    "coverUrl": "https://public.komiic.com/comics/20b7de27cc500278d4a55fcd07725bfa/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/4212",
    "mode": "L1",
-   "hot": 40486,
+   "hot": 40588,
    "lastUpdatedAt": 1793679407,
    "latestChapter": "第 774 話",
    "chapters": [
@@ -25155,7 +25380,7 @@
      "sourceUrl": "https://komiic.com/comic/4212/chapter/263307"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-2475",
@@ -25194,7 +25419,7 @@
    "coverUrl": "https://public.komiic.com/comics/efd0f21a335d9f3193a2b961dd514d33/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/2475",
    "mode": "L1",
-   "hot": 40190,
+   "hot": 40237,
    "lastUpdatedAt": 1796403429,
    "latestChapter": "第 61 話",
    "chapters": [
@@ -25849,7 +26074,7 @@
      "sourceUrl": "https://komiic.com/comic/2475/chapter/270995"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-956",
@@ -25886,7 +26111,7 @@
    "coverUrl": "https://public.komiic.com/comics/3d0b9713e0ea2a14800ed35cfda06d22/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/956",
    "mode": "L1",
-   "hot": 39544,
+   "hot": 39613,
    "lastUpdatedAt": 1798366393,
    "latestChapter": "特別篇 35：重製版35卷番外篇",
    "chapters": [
@@ -27891,7 +28116,7 @@
      "sourceUrl": "https://komiic.com/comic/956/chapter/279252"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-1063",
@@ -27930,7 +28155,7 @@
    "coverUrl": "https://public.komiic.com/comics/91be9bc0f374baf0c3f9c1cad5cf4d7f/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/1063",
    "mode": "L1",
-   "hot": 39384,
+   "hot": 39427,
    "lastUpdatedAt": 1797995046,
    "latestChapter": "第 47 話",
    "chapters": [
@@ -28495,7 +28720,7 @@
      "sourceUrl": "https://komiic.com/comic/1063/chapter/275740"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-1936",
@@ -28530,7 +28755,7 @@
    "coverUrl": "https://public.komiic.com/comics/cb26d25d637e46d738d533dbf7aba5ce/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/1936",
    "mode": "L1",
-   "hot": 35138,
+   "hot": 35151,
    "lastUpdatedAt": 1797341687,
    "latestChapter": "第 189 話",
    "chapters": [
@@ -30445,7 +30670,7 @@
      "sourceUrl": "https://komiic.com/comic/1936/chapter/273906"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-12187",
@@ -30476,7 +30701,7 @@
    "coverUrl": "https://public.komiic.com/comics/767fb45c43add274d5d9e5cb33cec30f/cover.webp",
    "sourceUrl": "https://komiic.com/comic/12187",
    "mode": "L1",
-   "hot": 31946,
+   "hot": 31966,
    "lastUpdatedAt": 1798037669,
    "latestChapter": "第 04 話",
    "chapters": [
@@ -30521,7 +30746,7 @@
      "sourceUrl": "https://komiic.com/comic/12187/chapter/275772"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-1263",
@@ -30558,7 +30783,7 @@
    "coverUrl": "https://public.komiic.com/comics/8a4685514c0b9d5559c81901c017f855/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/1263",
    "mode": "L1",
-   "hot": 30371,
+   "hot": 30415,
    "lastUpdatedAt": 1797000615,
    "latestChapter": "第 86.2 話",
    "chapters": [
@@ -31663,7 +31888,7 @@
      "sourceUrl": "https://komiic.com/comic/1263/chapter/272854"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-3781",
@@ -31702,7 +31927,7 @@
    "coverUrl": "https://public.komiic.com/comics/52af1769de47d574a0c9be2b9714254c/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/3781",
    "mode": "L1",
-   "hot": 28106,
+   "hot": 28228,
    "lastUpdatedAt": 1798352305,
    "latestChapter": "特別篇 03：番外3",
    "chapters": [
@@ -32437,7 +32662,7 @@
      "sourceUrl": "https://komiic.com/comic/3781/chapter/277861"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-4912",
@@ -32474,7 +32699,7 @@
    "coverUrl": "https://public.komiic.com/comics/329b0b30c5f596c45a9ccc854abc002f/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/4912",
    "mode": "L1",
-   "hot": 27666,
+   "hot": 27698,
    "lastUpdatedAt": 1798424239,
    "latestChapter": "特別篇 00：web加筆",
    "chapters": [
@@ -33069,7 +33294,7 @@
      "sourceUrl": "https://komiic.com/comic/4912/chapter/285644"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-3831",
@@ -33104,7 +33329,7 @@
    "coverUrl": "https://public.komiic.com/comics/1f13131a72ad015eeb16c6a60eb30e62/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/3831",
    "mode": "L1",
-   "hot": 26978,
+   "hot": 26994,
    "lastUpdatedAt": 1798364825,
    "latestChapter": "第 35 話",
    "chapters": [
@@ -33459,7 +33684,7 @@
      "sourceUrl": "https://komiic.com/comic/3831/chapter/279095"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-294",
@@ -33494,7 +33719,7 @@
    "coverUrl": "https://public.komiic.com/comics/b642705edeb74a585a69b36a09a0713d/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/294",
    "mode": "L1",
-   "hot": 26473,
+   "hot": 26523,
    "lastUpdatedAt": 1798413676,
    "latestChapter": "特別篇 09：第9卷附錄",
    "chapters": [
@@ -34749,379 +34974,7 @@
      "sourceUrl": "https://komiic.com/comic/294/chapter/284565"
     }
    ],
-   "syncedAt": 1798432895
-  },
-  {
-   "id": "kmc-2759",
-   "slug": "kmc-2759",
-   "source": "komiic",
-   "sourceName": "Komiic",
-   "externalId": "2759",
-   "externalKey": "2759",
-   "title": "澀澀姐姐推倒我",
-   "titleHans": "涩涩姐姐推倒我",
-   "aliases": [
-    "性感姐姐推倒我"
-   ],
-   "author": "須河篤志",
-   "authorHans": "须河笃志",
-   "status": "ongoing",
-   "statusLabel": "ONGOING",
-   "tags": [
-    "愛情",
-    "搞笑",
-    "生活",
-    "後宮",
-    "治癒"
-   ],
-   "tagsHans": [
-    "爱情",
-    "搞笑",
-    "生活",
-    "后宫",
-    "治愈"
-   ],
-   "description": "《澀澀姐姐推倒我》是須河篤志創作的漫畫，故事圍繞著一位年輕男子與他性感且主動的姐姐之間的關係展開。姐姐經常以挑逗的方式接近弟弟，導致他們之間產生了許多尷尬而有趣的情節。漫畫以輕鬆幽默的方式描繪了家庭關係中的曖昧互動，並探討了禁忌之愛的主題。讀者可以在其中感受到溫馨與搞笑並存的氛圍。",
-   "descriptionHans": "《涩涩姐姐推倒我》是须河笃志创作的漫画，故事围绕着一位年轻男子与他性感且主动的姐姐之间的关系展开。姐姐经常以挑逗的方式接近弟弟，导致他们之间产生了许多尴尬而有趣的情节。漫画以轻松幽默的方式描绘了家庭关系中的暧昧互动，并探讨了禁忌之爱的主题。读者可以在其中感受到温馨与搞笑并存的氛围。",
-   "coverUrl": "https://public.komiic.com/comics/7106cd814bce64496106bdd1d998d167/cover.jpg",
-   "sourceUrl": "https://komiic.com/comic/2759",
-   "mode": "L1",
-   "hot": 26286,
-   "lastUpdatedAt": 1796741933,
-   "latestChapter": "第 26.5 話",
-   "chapters": [
-    {
-     "id": "kmc-2759-86982",
-     "source": "komiic",
-     "sourceChapterId": "86982",
-     "title": "第 01 話",
-     "titleHans": "第 01 话",
-     "order": 1,
-     "publishedAt": 1715749524,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/86982"
-    },
-    {
-     "id": "kmc-2759-268325",
-     "source": "komiic",
-     "sourceChapterId": "268325",
-     "title": "第 01 話",
-     "titleHans": "第 01 话",
-     "order": 2,
-     "publishedAt": 1795484799,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/268325"
-    },
-    {
-     "id": "kmc-2759-91753",
-     "source": "komiic",
-     "sourceChapterId": "91753",
-     "title": "第 02 話",
-     "titleHans": "第 02 话",
-     "order": 3,
-     "publishedAt": 1719889728,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/91753"
-    },
-    {
-     "id": "kmc-2759-92096",
-     "source": "komiic",
-     "sourceChapterId": "92096",
-     "title": "第 03 話",
-     "titleHans": "第 03 话",
-     "order": 4,
-     "publishedAt": 1720351701,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/92096"
-    },
-    {
-     "id": "kmc-2759-96063",
-     "source": "komiic",
-     "sourceChapterId": "96063",
-     "title": "第 04 話",
-     "titleHans": "第 04 话",
-     "order": 5,
-     "publishedAt": 1723048423,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/96063"
-    },
-    {
-     "id": "kmc-2759-117899",
-     "source": "komiic",
-     "sourceChapterId": "117899",
-     "title": "第 4.5 話",
-     "titleHans": "第 4.5 话",
-     "order": 6,
-     "publishedAt": 1734537683,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/117899"
-    },
-    {
-     "id": "kmc-2759-99459",
-     "source": "komiic",
-     "sourceChapterId": "99459",
-     "title": "第 05 話",
-     "titleHans": "第 05 话",
-     "order": 7,
-     "publishedAt": 1725283901,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/99459"
-    },
-    {
-     "id": "kmc-2759-117900",
-     "source": "komiic",
-     "sourceChapterId": "117900",
-     "title": "第 5.5 話",
-     "titleHans": "第 5.5 话",
-     "order": 8,
-     "publishedAt": 1734537695,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/117900"
-    },
-    {
-     "id": "kmc-2759-117901",
-     "source": "komiic",
-     "sourceChapterId": "117901",
-     "title": "第 06 話",
-     "titleHans": "第 06 话",
-     "order": 9,
-     "publishedAt": 1734537709,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/117901"
-    },
-    {
-     "id": "kmc-2759-117902",
-     "source": "komiic",
-     "sourceChapterId": "117902",
-     "title": "第 07 話",
-     "titleHans": "第 07 话",
-     "order": 10,
-     "publishedAt": 1734537713,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/117902"
-    },
-    {
-     "id": "kmc-2759-121485",
-     "source": "komiic",
-     "sourceChapterId": "121485",
-     "title": "第 08 話",
-     "titleHans": "第 08 话",
-     "order": 11,
-     "publishedAt": 1737126013,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/121485"
-    },
-    {
-     "id": "kmc-2759-127153",
-     "source": "komiic",
-     "sourceChapterId": "127153",
-     "title": "第 09 話",
-     "titleHans": "第 09 话",
-     "order": 12,
-     "publishedAt": 1741276228,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/127153"
-    },
-    {
-     "id": "kmc-2759-131116",
-     "source": "komiic",
-     "sourceChapterId": "131116",
-     "title": "第 10 話",
-     "titleHans": "第 10 话",
-     "order": 13,
-     "publishedAt": 1744034633,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/131116"
-    },
-    {
-     "id": "kmc-2759-136644",
-     "source": "komiic",
-     "sourceChapterId": "136644",
-     "title": "第 11 話",
-     "titleHans": "第 11 话",
-     "order": 14,
-     "publishedAt": 1747296390,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/136644"
-    },
-    {
-     "id": "kmc-2759-139134",
-     "source": "komiic",
-     "sourceChapterId": "139134",
-     "title": "第 12 話",
-     "titleHans": "第 12 话",
-     "order": 15,
-     "publishedAt": 1749659330,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/139134"
-    },
-    {
-     "id": "kmc-2759-144176",
-     "source": "komiic",
-     "sourceChapterId": "144176",
-     "title": "第 13 話",
-     "titleHans": "第 13 话",
-     "order": 16,
-     "publishedAt": 1753796823,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/144176"
-    },
-    {
-     "id": "kmc-2759-149826",
-     "source": "komiic",
-     "sourceChapterId": "149826",
-     "title": "第 14 話",
-     "titleHans": "第 14 话",
-     "order": 17,
-     "publishedAt": 1756044560,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/149826"
-    },
-    {
-     "id": "kmc-2759-159256",
-     "source": "komiic",
-     "sourceChapterId": "159256",
-     "title": "第 15 話",
-     "titleHans": "第 15 话",
-     "order": 18,
-     "publishedAt": 1759846146,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/159256"
-    },
-    {
-     "id": "kmc-2759-160417",
-     "source": "komiic",
-     "sourceChapterId": "160417",
-     "title": "第 15.5 話",
-     "titleHans": "第 15.5 话",
-     "order": 19,
-     "publishedAt": 1760276264,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/160417"
-    },
-    {
-     "id": "kmc-2759-169432",
-     "source": "komiic",
-     "sourceChapterId": "169432",
-     "title": "第 16 話",
-     "titleHans": "第 16 话",
-     "order": 20,
-     "publishedAt": 1762272383,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/169432"
-    },
-    {
-     "id": "kmc-2759-181118",
-     "source": "komiic",
-     "sourceChapterId": "181118",
-     "title": "第 17 話",
-     "titleHans": "第 17 话",
-     "order": 21,
-     "publishedAt": 1765988180,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/181118"
-    },
-    {
-     "id": "kmc-2759-183034",
-     "source": "komiic",
-     "sourceChapterId": "183034",
-     "title": "第 17.5 話",
-     "titleHans": "第 17.5 话",
-     "order": 22,
-     "publishedAt": 1766505840,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/183034"
-    },
-    {
-     "id": "kmc-2759-188793",
-     "source": "komiic",
-     "sourceChapterId": "188793",
-     "title": "第 18 話",
-     "titleHans": "第 18 话",
-     "order": 23,
-     "publishedAt": 1768880107,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/188793"
-    },
-    {
-     "id": "kmc-2759-199948",
-     "source": "komiic",
-     "sourceChapterId": "199948",
-     "title": "第 19 話",
-     "titleHans": "第 19 话",
-     "order": 24,
-     "publishedAt": 1772943053,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/199948"
-    },
-    {
-     "id": "kmc-2759-207272",
-     "source": "komiic",
-     "sourceChapterId": "207272",
-     "title": "第 20 話",
-     "titleHans": "第 20 话",
-     "order": 25,
-     "publishedAt": 1775747045,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/207272"
-    },
-    {
-     "id": "kmc-2759-211389",
-     "source": "komiic",
-     "sourceChapterId": "211389",
-     "title": "第 20.5 話",
-     "titleHans": "第 20.5 话",
-     "order": 26,
-     "publishedAt": 1776958506,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/211389"
-    },
-    {
-     "id": "kmc-2759-220786",
-     "source": "komiic",
-     "sourceChapterId": "220786",
-     "title": "第 21 話",
-     "titleHans": "第 21 话",
-     "order": 27,
-     "publishedAt": 1779415307,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/220786"
-    },
-    {
-     "id": "kmc-2759-231024",
-     "source": "komiic",
-     "sourceChapterId": "231024",
-     "title": "第 22 話",
-     "titleHans": "第 22 话",
-     "order": 28,
-     "publishedAt": 1782489983,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/231024"
-    },
-    {
-     "id": "kmc-2759-235538",
-     "source": "komiic",
-     "sourceChapterId": "235538",
-     "title": "第 23 話",
-     "titleHans": "第 23 话",
-     "order": 29,
-     "publishedAt": 1784359358,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/235538"
-    },
-    {
-     "id": "kmc-2759-248572",
-     "source": "komiic",
-     "sourceChapterId": "248572",
-     "title": "第 24 話",
-     "titleHans": "第 24 话",
-     "order": 30,
-     "publishedAt": 1788704902,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/248572"
-    },
-    {
-     "id": "kmc-2759-254371",
-     "source": "komiic",
-     "sourceChapterId": "254371",
-     "title": "第 25 話",
-     "titleHans": "第 25 话",
-     "order": 31,
-     "publishedAt": 1790790319,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/254371"
-    },
-    {
-     "id": "kmc-2759-266453",
-     "source": "komiic",
-     "sourceChapterId": "266453",
-     "title": "第 26 話",
-     "titleHans": "第 26 话",
-     "order": 32,
-     "publishedAt": 1794633217,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/266453"
-    },
-    {
-     "id": "kmc-2759-272029",
-     "source": "komiic",
-     "sourceChapterId": "272029",
-     "title": "第 26.5 話",
-     "titleHans": "第 26.5 话",
-     "order": 33,
-     "publishedAt": 1796741933,
-     "sourceUrl": "https://komiic.com/comic/2759/chapter/272029"
-    }
-   ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-954",
@@ -35157,7 +35010,7 @@
    "coverUrl": "https://public.komiic.com/comics/665bdedc7e6451875147808ac084fcad/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/954",
    "mode": "L1",
-   "hot": 26207,
+   "hot": 26352,
    "lastUpdatedAt": 1798387529,
    "latestChapter": "特別篇 15：15卷附贈番外",
    "chapters": [
@@ -36552,7 +36405,379 @@
      "sourceUrl": "https://komiic.com/comic/954/chapter/281156"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
+  },
+  {
+   "id": "kmc-2759",
+   "slug": "kmc-2759",
+   "source": "komiic",
+   "sourceName": "Komiic",
+   "externalId": "2759",
+   "externalKey": "2759",
+   "title": "澀澀姐姐推倒我",
+   "titleHans": "涩涩姐姐推倒我",
+   "aliases": [
+    "性感姐姐推倒我"
+   ],
+   "author": "須河篤志",
+   "authorHans": "须河笃志",
+   "status": "ongoing",
+   "statusLabel": "ONGOING",
+   "tags": [
+    "愛情",
+    "搞笑",
+    "生活",
+    "後宮",
+    "治癒"
+   ],
+   "tagsHans": [
+    "爱情",
+    "搞笑",
+    "生活",
+    "后宫",
+    "治愈"
+   ],
+   "description": "《澀澀姐姐推倒我》是須河篤志創作的漫畫，故事圍繞著一位年輕男子與他性感且主動的姐姐之間的關係展開。姐姐經常以挑逗的方式接近弟弟，導致他們之間產生了許多尷尬而有趣的情節。漫畫以輕鬆幽默的方式描繪了家庭關係中的曖昧互動，並探討了禁忌之愛的主題。讀者可以在其中感受到溫馨與搞笑並存的氛圍。",
+   "descriptionHans": "《涩涩姐姐推倒我》是须河笃志创作的漫画，故事围绕着一位年轻男子与他性感且主动的姐姐之间的关系展开。姐姐经常以挑逗的方式接近弟弟，导致他们之间产生了许多尴尬而有趣的情节。漫画以轻松幽默的方式描绘了家庭关系中的暧昧互动，并探讨了禁忌之爱的主题。读者可以在其中感受到温馨与搞笑并存的氛围。",
+   "coverUrl": "https://public.komiic.com/comics/7106cd814bce64496106bdd1d998d167/cover.jpg",
+   "sourceUrl": "https://komiic.com/comic/2759",
+   "mode": "L1",
+   "hot": 26316,
+   "lastUpdatedAt": 1796741933,
+   "latestChapter": "第 26.5 話",
+   "chapters": [
+    {
+     "id": "kmc-2759-86982",
+     "source": "komiic",
+     "sourceChapterId": "86982",
+     "title": "第 01 話",
+     "titleHans": "第 01 话",
+     "order": 1,
+     "publishedAt": 1715749524,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/86982"
+    },
+    {
+     "id": "kmc-2759-268325",
+     "source": "komiic",
+     "sourceChapterId": "268325",
+     "title": "第 01 話",
+     "titleHans": "第 01 话",
+     "order": 2,
+     "publishedAt": 1795484799,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/268325"
+    },
+    {
+     "id": "kmc-2759-91753",
+     "source": "komiic",
+     "sourceChapterId": "91753",
+     "title": "第 02 話",
+     "titleHans": "第 02 话",
+     "order": 3,
+     "publishedAt": 1719889728,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/91753"
+    },
+    {
+     "id": "kmc-2759-92096",
+     "source": "komiic",
+     "sourceChapterId": "92096",
+     "title": "第 03 話",
+     "titleHans": "第 03 话",
+     "order": 4,
+     "publishedAt": 1720351701,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/92096"
+    },
+    {
+     "id": "kmc-2759-96063",
+     "source": "komiic",
+     "sourceChapterId": "96063",
+     "title": "第 04 話",
+     "titleHans": "第 04 话",
+     "order": 5,
+     "publishedAt": 1723048423,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/96063"
+    },
+    {
+     "id": "kmc-2759-117899",
+     "source": "komiic",
+     "sourceChapterId": "117899",
+     "title": "第 4.5 話",
+     "titleHans": "第 4.5 话",
+     "order": 6,
+     "publishedAt": 1734537683,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/117899"
+    },
+    {
+     "id": "kmc-2759-99459",
+     "source": "komiic",
+     "sourceChapterId": "99459",
+     "title": "第 05 話",
+     "titleHans": "第 05 话",
+     "order": 7,
+     "publishedAt": 1725283901,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/99459"
+    },
+    {
+     "id": "kmc-2759-117900",
+     "source": "komiic",
+     "sourceChapterId": "117900",
+     "title": "第 5.5 話",
+     "titleHans": "第 5.5 话",
+     "order": 8,
+     "publishedAt": 1734537695,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/117900"
+    },
+    {
+     "id": "kmc-2759-117901",
+     "source": "komiic",
+     "sourceChapterId": "117901",
+     "title": "第 06 話",
+     "titleHans": "第 06 话",
+     "order": 9,
+     "publishedAt": 1734537709,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/117901"
+    },
+    {
+     "id": "kmc-2759-117902",
+     "source": "komiic",
+     "sourceChapterId": "117902",
+     "title": "第 07 話",
+     "titleHans": "第 07 话",
+     "order": 10,
+     "publishedAt": 1734537713,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/117902"
+    },
+    {
+     "id": "kmc-2759-121485",
+     "source": "komiic",
+     "sourceChapterId": "121485",
+     "title": "第 08 話",
+     "titleHans": "第 08 话",
+     "order": 11,
+     "publishedAt": 1737126013,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/121485"
+    },
+    {
+     "id": "kmc-2759-127153",
+     "source": "komiic",
+     "sourceChapterId": "127153",
+     "title": "第 09 話",
+     "titleHans": "第 09 话",
+     "order": 12,
+     "publishedAt": 1741276228,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/127153"
+    },
+    {
+     "id": "kmc-2759-131116",
+     "source": "komiic",
+     "sourceChapterId": "131116",
+     "title": "第 10 話",
+     "titleHans": "第 10 话",
+     "order": 13,
+     "publishedAt": 1744034633,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/131116"
+    },
+    {
+     "id": "kmc-2759-136644",
+     "source": "komiic",
+     "sourceChapterId": "136644",
+     "title": "第 11 話",
+     "titleHans": "第 11 话",
+     "order": 14,
+     "publishedAt": 1747296390,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/136644"
+    },
+    {
+     "id": "kmc-2759-139134",
+     "source": "komiic",
+     "sourceChapterId": "139134",
+     "title": "第 12 話",
+     "titleHans": "第 12 话",
+     "order": 15,
+     "publishedAt": 1749659330,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/139134"
+    },
+    {
+     "id": "kmc-2759-144176",
+     "source": "komiic",
+     "sourceChapterId": "144176",
+     "title": "第 13 話",
+     "titleHans": "第 13 话",
+     "order": 16,
+     "publishedAt": 1753796823,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/144176"
+    },
+    {
+     "id": "kmc-2759-149826",
+     "source": "komiic",
+     "sourceChapterId": "149826",
+     "title": "第 14 話",
+     "titleHans": "第 14 话",
+     "order": 17,
+     "publishedAt": 1756044560,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/149826"
+    },
+    {
+     "id": "kmc-2759-159256",
+     "source": "komiic",
+     "sourceChapterId": "159256",
+     "title": "第 15 話",
+     "titleHans": "第 15 话",
+     "order": 18,
+     "publishedAt": 1759846146,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/159256"
+    },
+    {
+     "id": "kmc-2759-160417",
+     "source": "komiic",
+     "sourceChapterId": "160417",
+     "title": "第 15.5 話",
+     "titleHans": "第 15.5 话",
+     "order": 19,
+     "publishedAt": 1760276264,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/160417"
+    },
+    {
+     "id": "kmc-2759-169432",
+     "source": "komiic",
+     "sourceChapterId": "169432",
+     "title": "第 16 話",
+     "titleHans": "第 16 话",
+     "order": 20,
+     "publishedAt": 1762272383,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/169432"
+    },
+    {
+     "id": "kmc-2759-181118",
+     "source": "komiic",
+     "sourceChapterId": "181118",
+     "title": "第 17 話",
+     "titleHans": "第 17 话",
+     "order": 21,
+     "publishedAt": 1765988180,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/181118"
+    },
+    {
+     "id": "kmc-2759-183034",
+     "source": "komiic",
+     "sourceChapterId": "183034",
+     "title": "第 17.5 話",
+     "titleHans": "第 17.5 话",
+     "order": 22,
+     "publishedAt": 1766505840,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/183034"
+    },
+    {
+     "id": "kmc-2759-188793",
+     "source": "komiic",
+     "sourceChapterId": "188793",
+     "title": "第 18 話",
+     "titleHans": "第 18 话",
+     "order": 23,
+     "publishedAt": 1768880107,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/188793"
+    },
+    {
+     "id": "kmc-2759-199948",
+     "source": "komiic",
+     "sourceChapterId": "199948",
+     "title": "第 19 話",
+     "titleHans": "第 19 话",
+     "order": 24,
+     "publishedAt": 1772943053,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/199948"
+    },
+    {
+     "id": "kmc-2759-207272",
+     "source": "komiic",
+     "sourceChapterId": "207272",
+     "title": "第 20 話",
+     "titleHans": "第 20 话",
+     "order": 25,
+     "publishedAt": 1775747045,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/207272"
+    },
+    {
+     "id": "kmc-2759-211389",
+     "source": "komiic",
+     "sourceChapterId": "211389",
+     "title": "第 20.5 話",
+     "titleHans": "第 20.5 话",
+     "order": 26,
+     "publishedAt": 1776958506,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/211389"
+    },
+    {
+     "id": "kmc-2759-220786",
+     "source": "komiic",
+     "sourceChapterId": "220786",
+     "title": "第 21 話",
+     "titleHans": "第 21 话",
+     "order": 27,
+     "publishedAt": 1779415307,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/220786"
+    },
+    {
+     "id": "kmc-2759-231024",
+     "source": "komiic",
+     "sourceChapterId": "231024",
+     "title": "第 22 話",
+     "titleHans": "第 22 话",
+     "order": 28,
+     "publishedAt": 1782489983,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/231024"
+    },
+    {
+     "id": "kmc-2759-235538",
+     "source": "komiic",
+     "sourceChapterId": "235538",
+     "title": "第 23 話",
+     "titleHans": "第 23 话",
+     "order": 29,
+     "publishedAt": 1784359358,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/235538"
+    },
+    {
+     "id": "kmc-2759-248572",
+     "source": "komiic",
+     "sourceChapterId": "248572",
+     "title": "第 24 話",
+     "titleHans": "第 24 话",
+     "order": 30,
+     "publishedAt": 1788704902,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/248572"
+    },
+    {
+     "id": "kmc-2759-254371",
+     "source": "komiic",
+     "sourceChapterId": "254371",
+     "title": "第 25 話",
+     "titleHans": "第 25 话",
+     "order": 31,
+     "publishedAt": 1790790319,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/254371"
+    },
+    {
+     "id": "kmc-2759-266453",
+     "source": "komiic",
+     "sourceChapterId": "266453",
+     "title": "第 26 話",
+     "titleHans": "第 26 话",
+     "order": 32,
+     "publishedAt": 1794633217,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/266453"
+    },
+    {
+     "id": "kmc-2759-272029",
+     "source": "komiic",
+     "sourceChapterId": "272029",
+     "title": "第 26.5 話",
+     "titleHans": "第 26.5 话",
+     "order": 33,
+     "publishedAt": 1796741933,
+     "sourceUrl": "https://komiic.com/comic/2759/chapter/272029"
+    }
+   ],
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-4631",
@@ -36587,7 +36812,7 @@
    "coverUrl": "https://public.komiic.com/comics/d34266d85caaafbb05ea0572e9e52a59/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/4631",
    "mode": "L1",
-   "hot": 25937,
+   "hot": 25969,
    "lastUpdatedAt": 1798210952,
    "latestChapter": "第 53 話",
    "chapters": [
@@ -37122,7 +37347,7 @@
      "sourceUrl": "https://komiic.com/comic/4631/chapter/276231"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-1315",
@@ -37157,7 +37382,7 @@
    "coverUrl": "https://public.komiic.com/comics/99601bc45f5fdcab7fdb801262e02fad/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/1315",
    "mode": "L1",
-   "hot": 25116,
+   "hot": 25134,
    "lastUpdatedAt": 1798401465,
    "latestChapter": "特別篇 00：動畫化",
    "chapters": [
@@ -39432,7 +39657,7 @@
      "sourceUrl": "https://komiic.com/comic/1315/chapter/283206"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   },
   {
    "id": "kmc-1414",
@@ -39469,7 +39694,7 @@
    "coverUrl": "https://public.komiic.com/comics/889e4a2674563552cdcc19348599b1bd/cover.jpg",
    "sourceUrl": "https://komiic.com/comic/1414",
    "mode": "L1",
-   "hot": 24934,
+   "hot": 24952,
    "lastUpdatedAt": 1798400549,
    "latestChapter": "特別篇 19：番外篇19",
    "chapters": [
@@ -41494,7 +41719,7 @@
      "sourceUrl": "https://komiic.com/comic/1414/chapter/283123"
     }
    ],
-   "syncedAt": 1798432895
+   "syncedAt": 1798436762
   }
  ]
 }

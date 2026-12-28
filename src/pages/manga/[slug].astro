@@ -99,22 +99,17 @@ const jsonLd = {
             <span class="hans-only">{statusLabelHans(title.status)}</span>
           </span>
           <span>作者：<b>{title.author || '不詳'}</b></span>
-          <span>來源：<a class="accent" href={title.sourceUrl} target="_blank" rel="noopener">{title.sourceName}</a></span>
+          <span>九格半書庫：<b>{lines.length > 1 ? `${lines.length} 源已整合` : '已收錄'}</b></span>
           <span>更新：<b>{relativeTime(title.lastUpdatedAt)}</b></span>
           <span>章節：<b>{title.chapters.length}</b></span>
           {hasReader && <span>站內閱讀：<b>{internalCount} 話 / {totalPages} 頁</b></span>}
         </div>
 
-        {lines.length > 0 && (
-          <div class="line-list" aria-label="來源線路">
-            <span class="muted small">線路：</span>
-            {lines.map((line, i) =>
-              line.isPrimary ? (
-                <span class="pill pill-acc">線路 {i + 1} · {line.sourceName}（本站）</span>
-              ) : (
-                <a class="pill" href={line.sourceUrl} target="_blank" rel="noopener">線路 {i + 1} · {line.sourceName} ↗</a>
-              ),
-            )}
+        {lines.length > 1 && (
+          <div class="line-list" aria-label="來源整合">
+            <span class="muted small">跨源整合：</span>
+            <span class="pill pill-acc">{lines.length} 個來源已合併</span>
+            <span class="pill">章節自動互補</span>
           </div>
         )}
 
@@ -155,9 +150,9 @@ const jsonLd = {
           >
             <span data-book-label>加入書架</span>
           </button>
-          <a class="btn btn-soft" href={title.sourceUrl} target="_blank" rel="noopener">
-            原站頁面 ↗
-          </a>
+          <button class="btn btn-soft" type="button" data-share-btn>
+            分享作品
+          </button>
         </div>
       </div>
     </section>
@@ -168,8 +163,8 @@ const jsonLd = {
       </svg>
       <span>
         {hasReader
-          ? `《${title.title}》有 ${internalCount} 話提供站內閱讀（經圖片代理載入）；其餘章節暫為原站連結，點擊會跳轉至該章節的來源站。`
-          : `《${title.title}》暫為 L1 索引模式：只收錄作品資料與章節索引，點擊章節會跳轉至來源站（${title.sourceName}）閱讀。`}
+          ? `《${title.title}》已整合 ${internalCount} 話站內閱讀（已為你準備圖片，唔使跳去其他網站）；其餘章節正在整理，點擊可查看進度。`
+          : `《${title.title}》已完整收錄 ${title.chapters.length} 話章節目錄，圖片內容正在整理；點擊章節可查看整理進度。`}
       </span>
     </div>
 
@@ -192,19 +187,14 @@ const jsonLd = {
             const internal = isReadable(best);
             const variantCount = chapterVariants(c).length;
             return (
-              <a
-                class="chapter-item"
-                href={internal ? `/read/${best.id}` : c.sourceUrl}
-                target={internal ? undefined : '_blank'}
-                rel={internal ? undefined : 'noopener'}
-              >
+              <a class="chapter-item" href={`/read/${best.id}`}>
                 <span class="ch-title" data-no-i18n>
                   <span class="hant-only">{c.title}</span>
                   <span class="hans-only">{c.titleHans}</span>
                 </span>
                 <span class="ch-side">
-                  {internal ? <span class="badge">站內</span> : <span class="badge ext">原站 ↗</span>}
-                  {variantCount > 1 && <span class="badge">{variantCount} 線路</span>}
+                  {internal ? <span class="badge">站內</span> : <span class="badge ext">整理中</span>}
+                  {variantCount > 1 && <span class="badge">{variantCount} 源整合</span>}
                   <time datetime={c.publishedAt ? new Date(c.publishedAt * 1000).toISOString() : undefined}>{formatDate(c.publishedAt)}</time>
                 </span>
               </a>
@@ -248,4 +238,18 @@ const jsonLd = {
       list.appendChild(frag);
     });
   }
+  document.querySelector<HTMLButtonElement>('[data-share-btn]')?.addEventListener('click', async () => {
+    const title = document.title;
+    const url = location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title, url });
+      } else {
+        await navigator.clipboard.writeText(url);
+        window.dispatchEvent(new CustomEvent('jgb:toast', { detail: '已複製作品連結' }));
+      }
+    } catch {
+      /* user cancelled share */
+    }
+  });
 </script>

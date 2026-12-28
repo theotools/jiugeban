@@ -4,9 +4,10 @@ export interface Props {
   label?: string;
   minHeight?: number;
 }
-const { name, label = '廣告位', minHeight = 90 } = Astro.props;
+const { name, minHeight = 90 } = Astro.props;
 ---
 
-<aside class="ad-slot" data-ad-slot={name} style={`min-height:${minHeight}px`} aria-label={label}>
-  <span data-no-i18n>{label} · {name}</span>
+<aside class="ad-slot" data-ad-slot={name} style={`min-height:${minHeight}px`} aria-label="贊助">
+  <span class="ad-pill">贊助</span>
+  <strong>支持九格半 · 廣告位招商中</strong>
 </aside>

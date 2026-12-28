@@ -116,6 +116,16 @@ export function parseKomiicChapters(list, comicId) {
   });
 }
 
+/** GraphQL imagesByChapterId 陣列 → page list（圖片經 komiic.com/api/image/{kid}） */
+export function parseKomiicPages(images) {
+  if (!Array.isArray(images)) throw new SourceError('PARSE_ERROR', 'komiic: images not array', { source: KOMIIC.key });
+  const pages = images
+    .filter((img) => img && typeof img.kid === 'string' && img.kid)
+    .map((img) => ({ url: `https://komiic.com/api/image/${img.kid}` }));
+  if (pages.length === 0) throw new SourceError('PARSE_ERROR', 'komiic: no page images', { source: KOMIIC.key });
+  return pages;
+}
+
 /**
  * @param {{ http?: ReturnType<typeof createHttpClient>, log?: (m: string) => void }} [opts]
  */
@@ -211,6 +221,29 @@ export function createKomiicAdapter(opts = {}) {
     };
   }
 
+  /**
+   * 章節內頁（imagesByChapterId → komiic.com/api/image/{kid}）
+   * @param {{ externalId: string | number }} comic
+   * @param {{ sourceChapterId: string | number }} chapter
+   */
+  async function getPages(comic, chapter) {
+    const comicId = clean(comic.externalId);
+    const chapterId = clean(chapter.sourceChapterId);
+    const data = await gql(
+      `query imagesByChapterId($chapterId: ID!) {
+        imagesByChapterId(chapterId: $chapterId) { id kid height width }
+      }`,
+      { chapterId },
+    );
+    const pages = parseKomiicPages(data.imagesByChapterId);
+    return {
+      pages,
+      expiresAt: null,
+      refreshStrategy: 'refetch-chapter',
+      sourceUrl: `${KOMIIC.home}comic/${comicId}/chapter/${chapterId}`,
+    };
+  }
+
   async function healthCheck() {
     const start = Date.now();
     try {
@@ -232,6 +265,7 @@ export function createKomiicAdapter(opts = {}) {
     search,
     getTitle,
     getChapters: async (id) => (await getTitle(id)).chapters,
+    getPages,
     healthCheck,
   };
 }

@@ -30,7 +30,6 @@ const MIN_DELAY = Number(args['min-delay'] ?? 1200);
 const toHant = OpenCC.Converter({ from: 'cn', to: 'tw' });
 const toHans = OpenCC.Converter({ from: 'tw', to: 'cn' });
 const toHantFromHant = (s) => toHant(toHans(s));
-const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 const log = (m) => console.log(`[sync:mbz] ${m}`);
 
 function mapStatus(label) {

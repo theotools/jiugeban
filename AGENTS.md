@@ -8,11 +8,10 @@
 
 ## ⭐ 接手狀態（handoff 時睇呢段先）
 
-**更新日期：2026-12-28（第四 slice：8 源 L1＋D1 runtime/admin／L0＋Playwright／監控；本機實測，未 deploy）**
+**更新日期：2026-12-28（第五 slice：自有產品化＋L2 63 話＋新手／每日 9½；已部署 https://jiugeban.pages.dev）**
 
-已建立／已設定：Cloudflare Pages project `jiugeban`；D1 `jiugeban`（id `79af4ec7-25c1-4350-bed5-b6252d238760`，APAC，remote 只跑咗 `0001_init.sql`；`0002_d1_runtime.sql` 已本機 migrate，remote 未 apply）；R2 `jiugeban-images`（lifecycle `img7d`：`img/` 7 日過期）。
-**R2 內容（production 仍然係上一 slice）：** 559 張 L2 圖已預熱（再漫畫 51 + 拷貝 508）；拷貝 12 個章節 page list 已上傳 `pages/copymanga/...`。
-**未做／未 deploy：** `jiugeban.com` 未註冊；Cloudflare Access 未設（`ACCESS_TEAM`／`ALLOW_EMAILS` 空）；GitHub remote 未推；今個 slice 未 remote migrate／未 `sync-d1 --remote`／未 deploy（live 仍係 160 部／27,098 話／188 頁舊版）。
+已建立／已設定：Cloudflare Pages project `jiugeban`；D1 `jiugeban`（remote apply 0001＋0002＋sync-d1，210 部／51,734 章）；R2 `jiugeban-images`（`pages/` 69 個 L2 page list；Komiic 72 張圖預熱）。Admin 用 Pages secret `ADMIN_TOKEN`（token 文件喺 repo 外 `ADMIN_TOKEN.txt`）；Cloudflare Access 未設。
+**第五 slice 已 deploy：** 主流程移除所有原站外連；未整理章節顯示站內「整理中」頁；包子／漫畫人／Komiic L2 已完成；Komiic 用 GraphQL `imagesByChapterId`＋`getImageTicket`（Worker `/api/image` 會 402）／小章節預熱 R2；新手引導、每日簽到老虎機、金幣／等級、Plus 預告；281 pages；E2E 8 項。
 
 ```text
 npm run check       → 0 errors / 0 warnings / 1 hint

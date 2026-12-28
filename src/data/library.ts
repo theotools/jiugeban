@@ -38,9 +38,9 @@ export function isReadable(c: ChapterBase | Chapter | undefined | null): boolean
   return Boolean(c && c.pages && c.pages.length > 0);
 }
 
-/** 只有已抓取內頁（pages.length > 0）嘅章節先有本站閱讀器 */
+/** 章節一律留喺本站 reader（未整理章節會顯示站內「整理中」頁，唔跳去來源站） */
 export function readerHref(chapter: ChapterBase): string {
-  return isReadable(chapter) ? `/read/${chapter.id}` : chapter.sourceUrl;
+  return `/read/${chapter.id}`;
 }
 
 /** 一章有多條線路時，揀第一條有內頁嘅（自己優先） */

@@ -3,33 +3,32 @@
 > **一頁九格半，故事看不完。**
 > Astro 5 靜態前台 + Cloudflare Pages Functions + D1 + R2 + GitHub Actions，按 JUHUI（劇匯）嘅零伺服器模式重寫；目標：一個人、每月 ≤ US$50、香港／台灣／內地同步。
 
-**🌐 試用網址（production 仍係 2026-12-28 第三 slice 版本）：<https://jiugeban.pages.dev>**
-免費 Cloudflare Pages 試用；`jiugeban.com` 未註冊。已建 D1 `jiugeban`（APAC；remote 只跑咗 `0001_init.sql`，`0002_d1_runtime.sql` 已本地 migrate，未上 remote）、R2 `jiugeban-images`（7 日 lifecycle；再漫畫 51 張 + 拷貝漫畫 508 張 L2 圖已預熱入 R2；拷貝 12 個章節嘅 page list 亦已上傳 R2）。
-**第四 slice 已喺本機完成、未 deploy：** 8 個來源（210 部 canonical、51,727 話正本＋4,032 alt）、D1 runtime／admin API／真 L0 下架、Playwright E2E、監控／Telegram 通知。
+**🌐 網址（2026-12-28 第五 slice 已部署）：<https://jiugeban.pages.dev>**
+免費 Cloudflare Pages 試用；`jiugeban.com` 未註冊。D1 `jiugeban`（remote 已 apply 0001＋0002＋sync-d1）、R2 `jiugeban-images`（`pages/` 已上傳 69 個 L2 page list；Komiic 小章節 72 張圖已預熱）。
+**第五 slice：** 站內閱讀擴至 63 話（含包子／漫畫人／Komiic L1→L2）；主流程唔再跳來源站；新增新手引導、每日簽到抽獎、Plus 預告；production `/i/` 五源全 200。Admin 以 `ADMIN_TOKEN` secret 保護（token 存喺 repo 外 `ADMIN_TOKEN.txt`，未設 Cloudflare Access）。
 
 ---
 
-## 而家做到咩（2026-12-28 第四 slice：8 個來源＋D1 runtime；本機實測，未 deploy）
+## 而家做到咩（2026-12-28 第五 slice：自有產品化＋站內閱讀擴充＋新手／遊戲化）
 
 | 功能 | 狀態 |
 |---|---|
-| 來源 | ✅ **8 個**：拷貝漫畫（60）、Mangabz（40 L1）、8comic（36 L1）、再漫畫（28）、看漫畫 Manhuagui（12 L1）、包子漫畫 Baozimh（14 L1）、漫畫人 Manhuaren（24 L1）、Komiic（24 L1）→ 238 部來源作品 → **210 部 canonical**（19 部多線路） |
-| 章節深度 | ✅ **51,727 話**正本章節（4,032 個跨源 alt → 55,759 個章節 id）；**20 話可站內閱讀**（再漫畫 8＋拷貝 12）；新四源暫時 L1 |
-| 新來源 adapters | ✅ Manhuagui（HTML／本地用 translate.goog proxy）、Baozimh（HTML JSON-LD＋GoDa API）、Manhuaren（App API RSA＋gsn md5 匿名 token）、Komiic（GraphQL）；全部有 parser fixtures |
-| 拷貝漫畫 adapter | ✅ API v3（total 57,095）＋章節頁 AES-128-CBC 解密；L2 圖片代理 production 實測 MISS→HIT |
-| 多源資料模型 | ✅ canonical `Title.lines[]`＋章節 `alt[]`；19 部多線路（例：一拳超人 5 線路、香格里拉 3 線路、呪術廻戦／入間 3 線路） |
-| 首頁／作品頁／閱讀器 | ✅ 靜態前台；作品頁／閱讀器經 Functions D1 gate：L0/hidden → 410、reader 注入 epoch `?v=` |
-| 搜尋 `/search` | ✅ 靜態分塊索引（210 部）＋runtime `/lib/idx/*` D1 過濾隱藏作品、OpenCC 繁簡互通 |
-| 後台 `/admin` | ✅ **D1 接線**：`GET/PATCH /api/admin/titles`、`POST /api/admin/takedown`（hidden＋epoch bump＋R2 prefix delete＋驗證＋可選 CF purge）、takedown/audit log、CSV；API 未配置 fallback localStorage |
-| D1 schema／runtime | ✅ `migrations/0001＋0002`、`scripts/sync-d1.mjs`（保留 admin 的 mode/hidden/epoch）、Access JWT／`ADMIN_TOKEN` auth、本機 dev fallback |
-| 測試／CI／監控 | ✅ `npm run test:smoke` 15 項（8 源 parser fixtures）；Playwright E2E 4 項通過；workflows 已備（CI＋local D1＋E2E、deploy 自動 remote migrate＋sync-d1、sync、monitor）；`scripts/monitor.mjs` 圖片 403 率／health + Telegram |
-| 圖片代理 `/i/...` | ✅ Pages Function：`zaimanhua` + `copymanga` 白名單、R2 快取、copymanga 先讀 R2 page list 再抓 CDN 圖 |
+| 自有產品化 | ✅ 主流程移除原站／線路外部連結；所有章節點擊留喺站內 `/read/{id}`（未整理章節顯示品牌「章節整理中」頁）；作品頁只顯示「N 源已整合」唔列來源連結；新增「分享作品」 |
+| 站內閱讀 L2 | ✅ **63 話**可站內閱讀：拷貝 24（12 部）、再看 8、包子 12（6 部）、漫畫人 16（8 部）、Komiic 3（2 部，小章節已預熱 R2） |
+| Komiic 免登入 | ✅ Worker 用公開 GraphQL `imagesByChapterId`＋`getImageTicket`（img.komiic.com＋X-Image-Ticket）避開 `/api/image` 402；小章節 72 張圖已預熱 R2；其餘 Komiic 章節留站內「整理中」唔跳登入頁 |
+| 圖片代理 `/i/` | ✅ 新增 `baozimh`（GoDa 解碼）、`manhuaren`（R2 page list，Referer dm5api）、`komiic`（GraphQL ticket／R2 預熱）；全部 production 實測 200 HIT |
+| 新手引導 | ✅ 首次到訪 3 步 modal：選題材 → 個人推薦 → 入作品；可略過、完成後 localStorage 不再彈 |
+| 每日 9½／遊戲化 | ✅ 每日簽到＋老虎機抽獎（金幣／免廣告券／書籤皮膚／稀有徽章）、連續日數、閱讀等級；首次開章 +5 金幣、讀完提示；`/me` 顯示每日卡＋Plus 預告 |
+| 視覺系統 | ✅ Hero 九宮格品牌動態、value strip、每日卡、Plus 卡、新手 modal、AdSlot 贊助樣式；loading/empty/error 沿用品牌 tokens |
+| 來源 | ✅ **8 個**：拷貝漫畫（60）、Mangabz（40 L1）、8comic（36 L1）、再漫畫（28）、看漫畫 Manhuagui（12 L1）、包子漫畫 Baozimh（14）、漫畫人 Manhuaren（24）、Komiic（24）→ 238 來源作品 → **210 部 canonical**（19 部多線路）；51,734 話正本／55,767 章節 id（4,033 alt） |
+| 後台／D1 | ✅ 原有 D1 runtime／admin／L0／takedown／Access JWT＋ADMIN_TOKEN 保護繼續運作；281 pages build |
+| 測試 | ✅ `check` 0 errors/0 warnings/0 hints；`test:smoke` 15 項；`test:e2e` **8 項**（新增 pending 頁、新源 L2、新手引導、每日抽獎）；production 5 源 `/i/` 全 200 HIT |
 
 **下一 slice 優先次序：**
-1. Remote 上線第四 slice：remote migrate 0002＋`node scripts/sync-d1.mjs`＋build＋deploy；設 Cloudflare Access（`ACCESS_TEAM`／`ALLOW_EMAILS`／`ACCESS_AUD`）。
-2. 為新來源做 L2（Baozimh 已有 GoDa 解碼參考；Manhuaren getRead；Komiic imagesByChapterId）；再做漫蛙（韓漫）／DM5／其他。
-3. 推 GitHub 後實跑 CI／E2E／sync／monitor workflows，設定 `PUBLIC_SITE`、Cloudflare、Telegram secrets。
-4. 增長：買 `jiugeban.com`、sitemap 分片、IndexNow、Telegram 新話通知、分享、精選書單。
+1. 擴大 L2 覆蓋：熱門作品章節批量抓內頁（背景 queue）；Komiic 大章節可用 Node 預熱或分日 quota。
+2. 手機 App MVP（Expo RN）＋會員 Plus／AdMob／離線下載／帳號同步。
+3. Cloudflare Access、GitHub remote＋CI、正式域名 `jiugeban.com`。
+4. 更多遊戲化：好友書架、排行榜、角色卡碎片、簽到日曆。
 
 ---
 
@@ -52,7 +51,8 @@ npm run sync:mhr -- --limit=24 --pages=2                                  # 漫�
 npm run sync:kmc -- --limit=24 --pages=1                                  # Komiic L1（約 50 秒）
 npm run library                # sources/*.json → library.json（跨源合併）
 npm run index                  # library.json → public/lib/idx（predev / prebuild 會自動跑）
-npm run pages:upload           # 將拷貝 L2 章節 page list 上傳 R2（要 wrangler login；production Proxy 必需）
+npm run pages:upload           # 將所有 L2 章節 page list 上傳 R2（預設 --source=all）
+npm run warm:images -- --source=komiic --chapters=...  # Komiic 圖片 bytes 預熱 R2（繞 Worker quota）
 npm run sync:d1 -- --local     # library.json → 本機 D1（remote 省略 --local）
 # 或者一次過：npm run sync   （8 源 + library + index；pages:upload／sync:d1 另外跑）
 

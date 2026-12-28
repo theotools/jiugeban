@@ -15,8 +15,8 @@ import { parseCopymangaChapter } from './adapters/copymanga.mjs';
 import { parse8comicDetail, parse8comicList } from './adapters/8comic.mjs';
 import { parseMangabzDetail } from './adapters/mangabz.mjs';
 import { parseBaozimhList, parseBaozimhDetail, parseBaozimhChapters } from './adapters/baozimh.mjs';
-import { parseManhuarenDetail } from './adapters/manhuaren.mjs';
-import { parseKomiicComic, parseKomiicChapters } from './adapters/komiic.mjs';
+import { parseManhuarenDetail, parseManhuarenPages } from './adapters/manhuaren.mjs';
+import { parseKomiicComic, parseKomiicChapters, parseKomiicPages } from './adapters/komiic.mjs';
 import { parseManhuaguiList, parseManhuaguiDetail } from './adapters/manhuagui.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -171,6 +171,13 @@ await test('manhuaren parser：詳情／章節排序（正篇先、番外後）'
   assert.deepEqual(d.chapters.map((c) => c.sourceChapterId), ['11', '12']);
   assert.match(d.chapters[0].sourceUrl, /manhuaren\.com\/m11\/$/);
   assert.match(d.chapters[1].title, /^\[番外\]/);
+  const pages = parseManhuarenPages({
+    hostList: ['http://img.cdndm5.com'],
+    mangaSectionImages: ['/1/2/3.jpg', '/1/2/4.jpg'],
+    query: '?key=abc',
+  });
+  assert.equal(pages.length, 2);
+  assert.equal(pages[0].url, 'https://img.cdndm5.com/1/2/3.jpg?key=abc');
 });
 
 await test('komiic parser：GraphQL comic／chapters（特別篇排尾）', () => {
@@ -197,6 +204,9 @@ await test('komiic parser：GraphQL comic／chapters（特別篇排尾）', () =
   );
   assert.deepEqual(chapters.map((x) => x.sourceChapterId), ['6', '7', '9']);
   assert.match(chapters[0].sourceUrl, /komiic\.com\/comic\/1696\/chapter\/6$/);
+  const pages = parseKomiicPages([{ id: '1', kid: 'abc-1' }, { id: '2', kid: 'def-2' }]);
+  assert.equal(pages[0].url, 'https://komiic.com/api/image/abc-1');
+  assert.equal(pages.length, 2);
 });
 
 await test('manhuagui parser：列表 bcover、詳情 metadata、chapter-list 章節', () => {

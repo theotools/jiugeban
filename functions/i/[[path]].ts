@@ -24,6 +24,10 @@ const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const ZMH_HOME = 'https://www.zaimanhua.com/';
 const COPY_HOME = 'https://www.mangacopy.com/';
+const BAOZI_HOME = 'https://baozimh.org/';
+const KOMIIC_HOME = 'https://komiic.com/';
+const KOMIIC_API = 'https://komiic.com/api/query';
+const BAOZI_API = 'https://api-get-v3.mgsearcher.com';
 const MAX_BYTES = 15 * 1024 * 1024;
 const CACHE_OK = 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400';
 // R2 物件 7 日 lifecycle 喺 bucket 設定；cache header 七日。
@@ -39,6 +43,54 @@ const COPY_HOST_SUFFIXES = [
   'copymanga.site',
   'mangacopy.cn',
 ];
+
+/** 包子 CDN（只准 6wm.top 子域） */
+const BAOZI_HOST_SUFFIXES = ['6wm.top'];
+/** 漫畫人 CDN（cdndm5.com 子域） */
+const MHR_HOST_SUFFIXES = ['cdndm5.com'];
+/** Komiic 圖片 CDN（komiic.com / public.komiic.com） */
+const KOMIIC_HOST_SUFFIXES = ['komiic.com'];
+
+function decodeBaozimhImages(input: string): { url: string; order?: number }[] {
+  const PREFIX = 'J7r';
+  const MARKER1 = 'kD';
+  const MARKER2 = 'W4s';
+  const SUFFIX = 'nQ';
+  const GROUP = 7;
+  const STD = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  const CUSTOM = '_-9876543210abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const table = new Map([...CUSTOM].map((ch, i) => [ch, STD[i]]));
+  if (!input.startsWith(PREFIX) || !input.endsWith(SUFFIX)) throw new Error('baozimh: unknown image format');
+  const body = input.slice(PREFIX.length, input.length - SUFFIX.length);
+  const payloadLen = body.length - MARKER1.length - MARKER2.length;
+  const aLen = Math.floor(payloadLen / 3);
+  const bLen = Math.floor((payloadLen - aLen) / 2);
+  const cLen = payloadLen - aLen - bLen;
+  const part1 = body.slice(0, bLen);
+  const marker1 = body.slice(bLen, bLen + MARKER1.length);
+  const part2 = body.slice(bLen + MARKER1.length, bLen + MARKER1.length + cLen);
+  const marker2 = body.slice(bLen + MARKER1.length + cLen, bLen + MARKER1.length + cLen + MARKER2.length);
+  const part3 = body.slice(bLen + MARKER1.length + cLen + MARKER2.length);
+  if (marker1 !== MARKER1 || marker2 !== MARKER2) throw new Error('baozimh: bad image markers');
+  const reordered = part3 + part1 + part2;
+  let unzig = '';
+  for (let i = 0, block = 0; i < reordered.length; i += GROUP, block++) {
+    const chunk = reordered.slice(i, i + GROUP);
+    unzig += block % 2 === 1 ? [...chunk].reverse().join('') : chunk;
+  }
+  let mapped = '';
+  for (const ch of unzig) {
+    const m = table.get(ch);
+    if (!m) throw new Error('baozimh: bad image char');
+    mapped += m;
+  }
+  const b64 = mapped.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (mapped.length % 4)) % 4);
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const arr = JSON.parse(new TextDecoder().decode(bytes)) as unknown;
+  return Array.isArray(arr) ? (arr as { url: string; order?: number }[]) : [];
+}
 
 function textResponse(message: string, status: number, extra: Record<string, string> = {}): Response {
   return new Response(message, {
@@ -104,6 +156,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
   /** @type {() => Promise<string[]>} */
   let resolvePages: () => Promise<string[]>;
   let imgReferer = ZMH_HOME;
+  const komiicTickets = new Map<string, string>();
 
   if (source === 'zaimanhua') {
     if (!/^[a-zA-Z0-9_-]{1,80}$/.test(key)) return textResponse('Bad key', 400);
@@ -137,6 +190,62 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
         throw new Error(`${err instanceof Error ? err.message : String(err)} | len=${html.length} | ${html.replace(/\s+/g, ' ').slice(0, 180)}`);
       }
     };
+  } else if (source === 'baozimh') {
+    imgReferer = BAOZI_HOME;
+    if (!/^[a-z0-9-]{1,160}$/.test(key)) return textResponse('Bad key', 400);
+    if (!/^\d{1,12}$/.test(comicId) || !/^\d{1,12}$/.test(chapterId)) return textResponse('Bad id', 400);
+    resolvePages = async () => {
+      const url = `${BAOZI_API}/api/v2/chapter/getinfo?m=${comicId}&c=${chapterId}`;
+      const res = await fetchWithTimeout(url, {
+        headers: { 'User-Agent': UA, Accept: 'application/json', Referer: BAOZI_HOME, 'Accept-Language': 'zh-TW,zh;q=0.9' },
+      });
+      if (!res.ok) throw new Error(`origin chapter ${res.status}`);
+      const data = (await res.json()) as { data?: { info?: { images?: { images?: string } } } };
+      const encoded = data?.data?.info?.images?.images;
+      if (!encoded) throw new Error('baozimh images missing');
+      return decodeBaozimhImages(encoded)
+        .filter((it) => it && typeof it.url === 'string')
+        .sort((a, b) => Number(a.order ?? 0) - Number(b.order ?? 0))
+        .map((it) => (it.url.startsWith('http') ? it.url : `https://c-nd2-1.6wm.top${it.url.startsWith('/') ? '' : '/'}${it.url}`));
+    };
+  } else if (source === 'manhuaren') {
+    imgReferer = 'https://www.dm5.com/dm5api/';
+    if (!/^\d{1,12}$/.test(key)) return textResponse('Bad key', 400);
+    if (!/^\d{1,12}$/.test(comicId) || !/^\d{1,12}$/.test(chapterId)) return textResponse('Bad id', 400);
+    resolvePages = async () => {
+      // 漫畫人 App API 需要 RSA＋gsn 簽名；Worker 先讀 R2 page list，冇就用預備 page list 缺漏回 502
+      throw new Error('manhuaren page list missing in R2');
+    };
+  } else if (source === 'komiic') {
+    imgReferer = `${KOMIIC_HOME}comic/${comicId}/chapter/${chapterId}`;
+    if (!/^\d{1,12}$/.test(key)) return textResponse('Bad key', 400);
+    if (!/^\d{1,12}$/.test(comicId) || !/^\d{1,12}$/.test(chapterId)) return textResponse('Bad id', 400);
+    resolvePages = async () => {
+      // imagesByChapterId 只需 kid 清單；實際圖片用 getImageTicket(kid) 即取短效 URL+ticket
+      // （唔用 imageTicketsByChapterId 一次攞全部，避免 200 頁 chapter 即爆每日 300 張 quota）
+      const res = await fetchWithTimeout(KOMIIC_API, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'User-Agent': UA,
+          Origin: KOMIIC_HOME.replace(/\/$/, ''),
+          Referer: `${KOMIIC_HOME}comic/${comicId}/chapter/${chapterId}`,
+        },
+        body: JSON.stringify({
+          query: 'query imagesByChapterId($chapterId: ID!) { imagesByChapterId(chapterId: $chapterId) { id kid } }',
+          variables: { chapterId },
+        }),
+      });
+      if (!res.ok) throw new Error(`komiic images ${res.status}`);
+      const data = (await res.json()) as {
+        errors?: Array<{ message?: string }>;
+        data?: { imagesByChapterId?: Array<{ kid?: string }> };
+      };
+      if (data.errors?.length) throw new Error(`komiic images: ${data.errors[0]?.message ?? 'error'}`);
+      const kids = (data?.data?.imagesByChapterId ?? []).map((it) => it.kid).filter((k): k is string => typeof k === 'string' && !!k);
+      if (kids.length === 0) throw new Error('komiic images empty');
+      return kids.map((kid) => `${KOMIIC_HOME}api/image/${kid}`);
+    };
   } else {
     return textResponse('Unknown source', 404);
   }
@@ -154,7 +263,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
         obj.writeHttpMetadata(headers);
         headers.set('Cache-Control', CACHE_OK);
         headers.set('X-JGB-Cache', 'HIT');
-        headers.set('Content-Type', headers.get('Content-Type') || 'image/jpeg');
+        const storedType = headers.get('Content-Type') || '';
+        headers.set('Content-Type', /^image\//i.test(storedType) ? storedType : 'image/jpeg');
         return new Response(obj.body, { headers });
       }
     } catch (err) {
@@ -163,9 +273,10 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
   }
 
   // 2. Resolve page URLs:
-  //    copymanga 先試 R2 預先上傳嘅 page list（Worker 直接 fetch 漫畫站會收到 "error" 5 bytes），冇先回源
+  //    copymanga / baozimh / manhuaren 先讀 R2 預先上傳嘅 page list；
+  //    （copymanga Worker 直接 fetch 漫畫站會收到 "error" 5 bytes；manhuaren 要簽名；baozimh 可直接解碼但讀 R2 更快）
   let pageUrls: string[] | undefined;
-  if (source === 'copymanga' && bucket) {
+  if (bucket && ['copymanga', 'baozimh', 'manhuaren'].includes(source)) {
     try {
       const meta = await bucket.get(`pages/${source}/${key}/${comicId}/${chapterId}.json`);
       if (meta) {
@@ -190,7 +301,38 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
   }
 
   if (idx >= pageUrls.length) return textResponse('page out of range', 404);
-  const target = pageUrls[idx]!;
+  let target = pageUrls[idx]!;
+  if (source === 'komiic') {
+    // target 係 https://komiic.com/api/image/{kid}；用 kid 換單張 ticket 再抓 img.komiic.com
+    const kid = target.split('/').pop() ?? '';
+    const res = await fetchWithTimeout(KOMIIC_API, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'User-Agent': UA,
+        Origin: KOMIIC_HOME.replace(/\/$/, ''),
+        Referer: imgReferer,
+      },
+      body: JSON.stringify({
+        query: 'query getImageTicket($kid: String!) { getImageTicket(kid: $kid) { url ticket kid } }',
+        variables: { kid },
+      }),
+    });
+    const data = (await res.json().catch(() => null)) as {
+      errors?: Array<{ message?: string }>;
+      data?: { getImageTicket?: { url?: string; ticket?: string } };
+    };
+    const ticket = data?.data?.getImageTicket;
+    if (!ticket?.url || !ticket?.ticket) {
+      const msg = data?.errors?.[0]?.message ?? 'ticket missing';
+      if (new URL(request.url).searchParams.get('debug') === '1') {
+        return textResponse(`komiic ticket: ${msg}`, 502, { 'Retry-After': '15' });
+      }
+      return textResponse('origin unavailable', 502, { 'Retry-After': '15' });
+    }
+    target = ticket.url;
+    komiicTickets.set(target, ticket.ticket);
+  }
   let targetHost = '';
   try {
     targetHost = new URL(target).hostname;
@@ -200,10 +342,17 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
   const allowed =
     source === 'zaimanhua'
       ? hostMatches(targetHost, 'zaimanhua.com')
-      : COPY_HOST_SUFFIXES.some((s) => hostMatches(targetHost, s));
+      : source === 'baozimh'
+        ? BAOZI_HOST_SUFFIXES.some((s) => hostMatches(targetHost, s))
+        : source === 'manhuaren'
+          ? MHR_HOST_SUFFIXES.some((s) => hostMatches(targetHost, s))
+          : source === 'komiic'
+            ? KOMIIC_HOST_SUFFIXES.some((s) => hostMatches(targetHost, s))
+            : COPY_HOST_SUFFIXES.some((s) => hostMatches(targetHost, s));
   if (!allowed) return textResponse('origin host not allowed', 502);
 
   // 3. Fetch image from origin
+  const ticket = source === 'komiic' ? komiicTickets.get(target) : undefined;
   let imgRes: Response;
   try {
     imgRes = await fetchWithTimeout(target, {
@@ -212,6 +361,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
         Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
         'Accept-Language': 'zh-TW,zh;q=0.9',
         Referer: imgReferer,
+        ...(ticket ? { 'X-Image-Ticket': ticket } : {}),
       },
     });
   } catch (err) {

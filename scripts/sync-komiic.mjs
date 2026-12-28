@@ -4,7 +4,8 @@
  * 用法：node scripts/sync-komiic.mjs --limit=24 --pages=1
  */
 
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as OpenCC from 'opencc-js';
@@ -25,12 +26,33 @@ const args = Object.fromEntries(
 );
 const LIMIT = Number(args.limit ?? 24);
 const LIST_PAGES = Number(args.pages ?? 1);
+const PAGES_TITLES = Number(args['pages-titles'] ?? 6);
+const CHAPTERS_PER_TITLE = Number(args['chapters-per-title'] ?? 2);
 const MIN_DELAY = Number(args['min-delay'] ?? 1000);
 
 const toHant = OpenCC.Converter({ from: 'cn', to: 'tw' });
 const toHans = OpenCC.Converter({ from: 'tw', to: 'cn' });
 const toHantFromHant = (s) => toHant(toHans(s));
 const log = (m) => console.log(`[sync:komiic] ${m}`);
+
+async function readExistingPages() {
+  /** @type {Map<string, { pages: { url: string }[], expiresAt: number | null }>} */
+  const map = new Map();
+  if (!existsSync(OUT)) return map;
+  try {
+    const old = JSON.parse(await readFile(OUT, 'utf8'));
+    for (const t of old.titles ?? []) {
+      for (const ch of t.chapters ?? []) {
+        if (Array.isArray(ch.pages) && ch.pages.length > 0) {
+          map.set(`${t.externalKey}:${ch.sourceChapterId}`, { pages: ch.pages, expiresAt: ch.expiresAt ?? null });
+        }
+      }
+    }
+  } catch {
+    /* ignore */
+  }
+  return map;
+}
 
 async function main() {
   const t0 = Date.now();
@@ -55,8 +77,10 @@ async function main() {
   log(`發現 ${ordered.length} 部，準備抓詳情（最多 ${LIMIT} 部）`);
 
   const nowSec = Math.floor(Date.now() / 1000);
+  const existingPages = await readExistingPages();
   /** @type {any[]} */
   const titles = [];
+  const previews = [];
   let tried = 0;
   for (const c of ordered) {
     if (titles.length >= LIMIT) break;
@@ -78,18 +102,29 @@ async function main() {
     const titleHans = toHans(raw.title);
     const tags = [...new Set((raw.tags ?? []).map(toHantFromHant).filter(Boolean))];
     const tagsHans = [...new Set(tags.map(toHans).filter(Boolean))];
-    const chapters = raw.chapters.map((ch) => ({
-      id: `${titleId}-${ch.sourceChapterId}`,
-      source: 'komiic',
-      sourceChapterId: ch.sourceChapterId,
-      title: toHantFromHant(ch.title),
-      titleHans: toHans(ch.title),
-      order: ch.order,
-      publishedAt: ch.publishedAt ?? null,
-      sourceUrl: ch.sourceUrl,
-    }));
+    const pairs = raw.chapters.map((ch) => {
+      const key = `${raw.externalKey}:${ch.sourceChapterId}`;
+      const cached = existingPages.get(key);
+      /** @type {any} */
+      const out = {
+        id: `${titleId}-${ch.sourceChapterId}`,
+        source: 'komiic',
+        sourceChapterId: ch.sourceChapterId,
+        title: toHantFromHant(ch.title),
+        titleHans: toHans(ch.title),
+        order: ch.order,
+        publishedAt: ch.publishedAt ?? null,
+        sourceUrl: ch.sourceUrl,
+      };
+      if (cached?.pages?.length) {
+        out.pages = cached.pages;
+        out.expiresAt = cached.expiresAt;
+      }
+      return { out, raw: ch };
+    });
+    const chapters = pairs.map((p) => p.out);
     const last = chapters[chapters.length - 1];
-    titles.push({
+    const meta = {
       id: titleId,
       slug: `kmc-${raw.externalId}`,
       source: 'komiic',
@@ -115,12 +150,46 @@ async function main() {
       latestChapter: last ? last.title : null,
       chapters,
       syncedAt: nowSec,
-    });
+    };
+    titles.push(meta);
+    previews.push({ title: meta, pairs });
     log(`  ✓ ${titleHant}（${chapters.length} 話 / ${raw.statusLabel || '?'}）`);
   }
+
+  // ---------- L2：頭幾個作品抓頭幾話內頁 ----------
+  let pagesFetched = 0;
+  for (const { title, pairs } of previews) {
+    if (pagesFetched >= PAGES_TITLES) break;
+    let ok = 0;
+    for (const pair of pairs.slice(0, CHAPTERS_PER_TITLE)) {
+      if (pair.out.pages?.length) {
+        ok += 1;
+        continue;
+      }
+      try {
+        const res = await adapter.getPages(
+          { externalId: title.externalId, externalKey: title.externalKey },
+          { sourceChapterId: pair.out.sourceChapterId },
+        );
+        pair.out.pages = res.pages;
+        pair.out.expiresAt = res.expiresAt;
+        ok += 1;
+        log(`  ↳ ${title.title} · ${pair.out.title}：${res.pages.length} 頁`);
+      } catch (err) {
+        const msg = err instanceof SourceError ? `${err.code} ${err.message}` : String(err);
+        log(`  ✗ 內頁失敗 ${title.title} · ${pair.out.title}: ${msg}`);
+      }
+    }
+    if (ok > 0) {
+      title.mode = 'L2';
+      pagesFetched += 1;
+    }
+  }
+
   await mkdir(path.dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify({ generatedAt: nowSec, source: 'komiic', titles }, null, 1) + '\n', 'utf8');
-  log(`完成：${titles.length}/${tried} 部、${titles.reduce((n, t) => n + t.chapters.length, 0)} 話`);
+  const l2Chapters = titles.reduce((n, t) => n + t.chapters.filter((c) => c.pages?.length).length, 0);
+  log(`完成：${titles.length}/${tried} 部、${titles.reduce((n, t) => n + t.chapters.length, 0)} 話（${l2Chapters} 話有內頁可站內閱讀）`);
   log(`HTTP stats: ${JSON.stringify(http.stats)}`);
   log(`耗時 ${((Date.now() - t0) / 1000).toFixed(1)}s → ${path.relative(ROOT, OUT)}`);
 }

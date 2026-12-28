@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import MangaCard from '../components/MangaCard.astro';
 import Cover from '../components/Cover.astro';
 import AdSlot from '../components/AdSlot.astro';
+import DailyReward from '../components/DailyReward.astro';
+import Onboarding from '../components/Onboarding.astro';
 import { titles, latestChapters, allTags, usingRealData, internalChapterCount, bestReaderChapter, isReadable } from '../data/library';
 import { SITE } from '../lib/site';
 import { statusLabel, statusLabelHans, relativeTime } from '../lib/format';
@@ -18,8 +20,19 @@ const latest = latestChapters(12);
 const tags = allTags().slice(0, 14);
 const totalChapters = titles.reduce((n, t) => n + t.chapters.length, 0);
 const l2Chapters = titles.reduce((n, t) => n + internalChapterCount(t), 0);
-const sourceNames = [...new Set(titles.map((t) => t.sourceName))];
+const sourceCount = new Set(titles.flatMap((t) => (t.lines ?? []).map((l) => l.source))).size;
 const browse = titles.slice(0, 60);
+const onboardTags = tags.map((t) => t.name).slice(0, 10);
+const onboardTitles = top.slice(0, 12).map((t) => ({
+  slug: t.slug,
+  title: t.title,
+  titleHans: t.titleHans,
+  author: t.author,
+  coverUrl: t.coverUrl,
+  tags: t.tags.slice(0, 4),
+  readable: internalChapterCount(t) > 0,
+  chapterCount: t.chapters.length,
+}));
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -80,14 +93,8 @@ const jsonLd = {
                 <span class="hant-only">{statusLabel(hero.status)}</span>
                 <span class="hans-only">{statusLabelHans(hero.status)}</span>
               </span>
-              <span>
-                <span class="muted">作者</span>
-                {hero.author || '不詳'}
-              </span>
-              <span>
-                <span class="muted">來源</span>
-                {hero.sourceName}
-              </span>
+              <span>作者：<b>{hero.author || '不詳'}</b></span>
+              <span><b>九格半書庫</b>{hero.lines && hero.lines.length > 1 ? ` · 已整合 ${hero.lines.length} 源` : ''}</span>
               {hero.latestChapter && (
                 <span class="muted">最新：{hero.latestChapter}</span>
               )}
@@ -116,8 +123,20 @@ const jsonLd = {
             </div>
           </div>
         </div>
+        <div class="hero-grid" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="half"></span>
+        </div>
       </section>
     )}
+
+    <section class="value-strip" aria-label="九格半特點">
+      <div><b>多源整合</b><span>同一部作品自動合併，章節缺漏由其他來源補齊</span></div>
+      <div><b>站內直讀</b><span>免登入、唔跳站；圖片由九格半代理與快取</span></div>
+      <div><b>免登入書架</b><span>收藏與進度即刻記住，跨裝置同步準備中</span></div>
+      <div><b>每日 9½</b><span>簽到、抽獎、閱讀成就；養成每日追更習慣</span></div>
+    </section>
+
+    <DailyReward />
 
     <section class="section" id="continueSection" hidden aria-labelledby="continueTitle">
       <div class="section-head">
@@ -133,8 +152,8 @@ const jsonLd = {
     <section class="stats-strip" aria-label="站點數據">
       <div class="stat"><b>{titles.length.toLocaleString()}</b><span>收錄作品</span></div>
       <div class="stat"><b>{totalChapters.toLocaleString()}</b><span>章節索引</span></div>
-      <div class="stat"><b>{l2Chapters.toLocaleString()}</b><span>可站內直接閱讀</span></div>
-      <div class="stat"><b data-no-i18n><span class="hant-only">繁 ⇄ 簡</span><span class="hans-only">繁 ⇄ 简</span></b><span>一鍵切換、搜尋互通</span></div>
+      <div class="stat"><b data-no-i18n>{sourceCount.toLocaleString()}</b><span>跨源整合</span></div>
+      <div class="stat"><b>{l2Chapters.toLocaleString()}</b><span>站內已整理</span></div>
     </section>
 
     <section class="section" aria-labelledby="rankTitle">
@@ -158,7 +177,7 @@ const jsonLd = {
       <div class="section-head">
         <div>
           <h2 class="section-title" id="latestTitle">最新更新</h2>
-          <p class="section-sub">同步自{sourceNames.join('、') || '多個來源'}；有「站內」標記的章節可以直接閱讀</p>
+          <p class="section-sub">同步更新 · 全部留在九格半書庫，點擊即睇</p>
         </div>
       </div>
       {latest.length > 0 ? (
@@ -166,15 +185,14 @@ const jsonLd = {
           {latest.map(({ title: t, chapter: c }) => {
             const best = bestReaderChapter(c);
             const internal = isReadable(best);
-            const href = internal ? `/read/${best.id}` : c.sourceUrl;
             return (
-              <a class="update-item" href={href} target={internal ? undefined : '_blank'} rel={internal ? undefined : 'noopener'}>
+              <a class="update-item" href={`/read/${best.id}`}>
                 <Cover title={t.title} coverUrl={t.coverUrl} />
                 <div class="update-info" data-no-i18n>
                   <b><span class="hant-only">{t.title}</span><span class="hans-only">{t.titleHans}</span></b>
                   <span><span class="hant-only">{c.title}</span><span class="hans-only">{c.titleHans}</span></span>
                 </div>
-                <span class="update-time">{relativeTime(c.publishedAt)}</span>
+                <span class="update-time">{internal ? '站內' : '整理中'} · {relativeTime(c.publishedAt)}</span>
               </a>
             );
           })}
@@ -190,7 +208,7 @@ const jsonLd = {
       <div class="section-head">
         <div>
           <h2 class="section-title" id="browseTitle">探索作品</h2>
-          <p class="section-sub">按題材篩選；搜尋支援繁簡、別名與作者</p>
+          <p class="section-sub">九格半書庫 · 按題材篩選；搜尋支援繁簡、別名與作者</p>
         </div>
         <span class="muted small" id="browseCount">{browse.length} 部</span>
       </div>
@@ -211,6 +229,8 @@ const jsonLd = {
       </div>
     </section>
   </div>
+
+  <Onboarding tags={onboardTags} titles={onboardTitles} />
 </Base>
 
 <script>

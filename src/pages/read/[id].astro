@@ -67,19 +67,19 @@ const readerData = {
       </h1>
       <p>
         <span data-no-i18n><span class="hant-only">{chapter.title}</span><span class="hans-only">{chapter.titleHans}</span></span>
-        · {formatDate(chapter.publishedAt, true)} · 共 {pages.length} 頁 · 來源：{chapter.sourceName}
+        · {formatDate(chapter.publishedAt, true)} · 共 {pages.length} 頁 · 九格半書庫
       </p>
       {variants.length > 1 && (
         <div class="line-switch" aria-label="線路切換">
-          <span class="muted small">線路：</span>
+          <span class="muted small">版本：</span>
           {variants.map((v, i) => {
             const active = v.id === chapter.id;
             const readable = isReadable(v);
             return active ? (
-              <span class="chip on">線路 {i + 1} · {v.sourceName}（本站）</span>
+              <span class="chip on">版本 {i + 1} · 本站</span>
             ) : (
-              <a class="chip" href={readable ? `/read/${v.id}` : v.sourceUrl} target={readable ? undefined : '_blank'} rel={readable ? undefined : 'noopener'}>
-                線路 {i + 1} · {v.sourceName}{readable ? '' : ' ↗'}
+              <a class="chip" href={`/read/${v.id}`}>
+                版本 {i + 1}{readable ? '' : ' · 整理中'}
               </a>
             );
           })}
@@ -134,7 +134,7 @@ const readerData = {
 
     <div class="reader-foot">
       <span>圖片載入失敗會自動重試；如果持續失敗，可以</span>
-      <a href={chapter.sourceUrl} target="_blank" rel="noopener">前往原站閱讀這一話 ↗</a>
+      <a href={`/manga/${title.slug}#chapters`}>返回作品目錄</a>
       <span>· 鍵盤 ← → 可切換上一話／下一話</span>
     </div>
   </article>
@@ -150,6 +150,7 @@ const readerData = {
     toggleBook,
     readHistory,
   } from '../../lib/store';
+  import { rewardChapter } from '../../lib/gamify';
 
   interface ReaderData {
     id: string;
@@ -183,6 +184,12 @@ const readerData = {
       page: previous ? Math.max(1, previous.page) : 1,
       total: data.total,
     });
+    const reward = rewardChapter(data.chapterId);
+    if (reward.awarded) {
+      window.setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('jgb:toast', { detail: `首次開啟本章 +${reward.coins} 金幣` }));
+      }, 900);
+    }
 
     // 收藏
     const bookBtn = document.getElementById('readerBookBtn');
@@ -265,8 +272,8 @@ const readerData = {
     }
     onScroll();
 
-    // 圖片失敗：自動重試一次，再失敗顯示重試／原站
-    const sourceUrl = location.href;
+    // 圖片失敗：自動重試一次，再失敗顯示重試／返回目錄
+    const sourceUrl = data.slug ? `/manga/${encodeURIComponent(data.slug)}#chapters` : '/';
     imgs.forEach((img, idx) => {
       const figure = img.closest('figure');
       if (!figure) return;
@@ -275,7 +282,7 @@ const readerData = {
         if (figure.querySelector('.reader-page-err')) return;
         const box = document.createElement('div');
         box.className = 'reader-page-err';
-        box.innerHTML = `<span>第 ${idx + 1} 頁載入失敗</span><span style="display:flex;gap:8px"><button type="button" class="btn btn-sm btn-soft" data-retry>重試</button><a class="btn btn-sm btn-ghost" href="${sourceUrl}" target="_blank" rel="noopener">去原站</a></span>`;
+        box.innerHTML = `<span>第 ${idx + 1} 頁載入失敗</span><span style="display:flex;gap:8px"><button type="button" class="btn btn-sm btn-soft" data-retry>重試</button><a class="btn btn-sm btn-ghost" href="${sourceUrl}">返回目錄</a></span>`;
         figure.appendChild(box);
         box.querySelector<HTMLButtonElement>('[data-retry]')?.addEventListener('click', () => {
           box.remove();
@@ -302,6 +309,19 @@ const readerData = {
         figure.querySelector('.reader-page-err')?.remove();
       });
     });
+
+    // 讀到最後一頁：顯示完成提示（同一章只提示一次）
+    let finished = false;
+    const markFinished = () => {
+      if (finished) return;
+      finished = true;
+      window.dispatchEvent(new CustomEvent('jgb:toast', { detail: '本章讀完 · 繼續下一話？' }));
+    };
+    window.addEventListener('scroll', () => {
+      if (finished) return;
+      const doc = document.documentElement;
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 160) markFinished();
+    }, { passive: true });
 
     // 鍵盤 ← → 轉章
     document.addEventListener('keydown', (e) => {

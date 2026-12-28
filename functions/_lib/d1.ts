@@ -45,6 +45,10 @@ export interface ChapterStateRow {
   chapter_id: string;
   title_id: string;
   slug: string;
+  title_hant: string;
+  title_hans: string;
+  chapter_title_hant: string;
+  chapter_title_hans: string;
   source: string;
   external_key: string;
   hidden: number;
@@ -56,14 +60,23 @@ export async function getChapterTitleState(db: D1Database, chapterId: string): P
   return (
     (await db
       .prepare(
-        `SELECT c.id AS chapter_id, t.id AS title_id, t.slug AS slug, t.source AS source,
-                t.external_key AS external_key, t.hidden AS hidden, t.mode AS mode, t.epoch AS epoch
+        `SELECT c.id AS chapter_id, t.id AS title_id, t.slug AS slug, t.title_hant AS title_hant, t.title_hans AS title_hans,
+                c.title_hant AS chapter_title_hant, c.title_hans AS chapter_title_hans,
+                t.source AS source, t.external_key AS external_key, t.hidden AS hidden, t.mode AS mode, t.epoch AS epoch
          FROM chapter c JOIN title t ON t.id = c.title_id
          WHERE c.id = ? LIMIT 1`,
       )
       .bind(chapterId)
       .first<ChapterStateRow>()) ?? null
   );
+}
+
+export async function firstReadableChapterId(db: D1Database, titleId: string): Promise<string | null> {
+  const row = await db
+    .prepare('SELECT id FROM chapter WHERE title_id = ? AND has_pages = 1 ORDER BY ord ASC LIMIT 1')
+    .bind(titleId)
+    .first<{ id: string }>();
+  return row?.id ?? null;
 }
 
 /** hidden=1 或 mode='L0' 都當下架（搜尋、runtime gate 用） */

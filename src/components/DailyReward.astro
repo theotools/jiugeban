@@ -1,0 +1,122 @@
+---
+/**
+ * 每日簽到＋九格半老虎機（localStorage）
+ * 用嚟養成每日返嚟習慣：streak、金幣、抽獎、章節獎勵。
+ */
+---
+
+<section class="daily-card" id="dailyCard" aria-label="每日九格半">
+  <div class="daily-glow" aria-hidden="true"></div>
+  <div class="daily-info">
+    <div class="daily-kicker">每日 9½ · 養成追更習慣</div>
+    <h2 class="daily-title">
+      <span class="hant-only">今日簽到</span>
+      <span class="hans-only">今日签到</span>
+    </h2>
+    <p class="daily-sub">
+      <span class="hant-only">連續簽到會加金幣；每日可轉一次九格半老虎機，抽金幣、免廣告券、書籤皮膚。</span>
+      <span class="hans-only">连续签到会加金币；每日可转一次九格半老虎机，抽金币、免广告券、书签皮肤。</span>
+    </p>
+    <div class="daily-stats">
+      <div><b id="dailyStreak">0</b><span>連續日數</span></div>
+      <div><b id="dailyCoins">0</b><span>金幣</span></div>
+      <div><b id="dailyLevel">Lv.1</b><span>閱讀等級</span></div>
+    </div>
+    <div class="daily-actions">
+      <button class="btn btn-primary btn-sm" type="button" id="dailySpinBtn">簽到・轉一次</button>
+      <span class="daily-hint" id="dailyHint">今日未抽</span>
+    </div>
+  </div>
+  <div class="slot-wrap" aria-live="polite">
+    <div class="slot-machine" id="slotMachine">
+      <div class="slot-reel" id="reel0">🎫</div>
+      <div class="slot-reel" id="reel1">🪙</div>
+      <div class="slot-reel" id="reel2">🎨</div>
+    </div>
+    <div class="slot-result" id="slotResult">今日轉一次，好運由呢度開始</div>
+  </div>
+</section>
+
+<script>
+  import { getDaily, dailySummary, checkInDaily, spinDaily } from '../lib/gamify';
+
+  const card = document.getElementById('dailyCard');
+  const streakEl = document.getElementById('dailyStreak');
+  const coinsEl = document.getElementById('dailyCoins');
+  const levelEl = document.getElementById('dailyLevel');
+  const hintEl = document.getElementById('dailyHint');
+  const btn = document.getElementById('dailySpinBtn') as HTMLButtonElement | null;
+  const machine = document.getElementById('slotMachine');
+  const reels = [0, 1, 2].map((i) => document.getElementById(`reel${i}`));
+  const resultEl = document.getElementById('slotResult');
+  const POOL = ['🪙', '💰', '🎫', '🎨', '💎', '🏆'];
+
+  function render() {
+    const s = dailySummary(getDaily());
+    if (streakEl) streakEl.textContent = String(s.state.streak);
+    if (coinsEl) coinsEl.textContent = String(s.state.coins);
+    if (levelEl) levelEl.textContent = `Lv.${s.level}`;
+    if (btn) {
+      btn.disabled = s.spunToday;
+      btn.textContent = s.spunToday ? '明日再嚟' : s.checkedToday ? '今日轉一次' : '簽到・轉一次';
+    }
+    if (hintEl) {
+      hintEl.textContent = s.spunToday
+        ? '已簽到・已抽獎'
+        : s.checkedToday
+          ? '已簽到，仲有一次抽獎'
+          : '簽到＋抽獎';
+    }
+    if (card) card.classList.toggle('is-done', s.spunToday);
+  }
+
+  function animate(icon: string, label: string) {
+    if (!machine || !resultEl) return;
+    machine.classList.add('spinning');
+    if (resultEl) resultEl.textContent = '轉動中…';
+    const timer = window.setInterval(() => {
+      reels.forEach((r) => {
+        if (r) r.textContent = POOL[Math.floor(Math.random() * POOL.length)]!;
+      });
+    }, 70);
+    window.setTimeout(() => {
+      window.clearInterval(timer);
+      reels.forEach((r) => {
+        if (r) r.textContent = icon;
+      });
+      machine.classList.remove('spinning');
+      machine.classList.add('win');
+      if (resultEl) resultEl.textContent = `中咗：${label}！`;
+      window.setTimeout(() => machine.classList.remove('win'), 1200);
+      render();
+    }, 720);
+  }
+
+  btn?.addEventListener('click', () => {
+    const check = checkInDaily();
+    if (check.already) {
+      const spin = spinDaily();
+      if (spin.already) return;
+      render();
+      animate(spin.reward!.icon, spin.reward!.label);
+      window.dispatchEvent(new CustomEvent('jgb:toast', { detail: `抽中：${spin.reward!.label}` }));
+      return;
+    }
+    const spin = spinDaily();
+    if (spin.already) {
+      render();
+      window.dispatchEvent(new CustomEvent('jgb:toast', { detail: `簽到成功：連續 ${check.streak} 日，+${check.reward} 金幣` }));
+      return;
+    }
+    render();
+    animate(spin.reward!.icon, spin.reward!.label);
+    window.dispatchEvent(
+      new CustomEvent('jgb:toast', {
+        detail: `簽到 +${check.reward} 金幣，抽中：${spin.reward!.label}`,
+      }),
+    );
+  });
+
+  window.addEventListener('jgb:daily', render);
+  render();
+</script>

@@ -6,7 +6,7 @@
  * Worker 解析唔到 cct/contentKey；所以 sync 時已知嘅頁面清單要預先放入 R2，
  * 圖片代理 cache miss 時先讀 R2 page list，再去 CDN 抓圖。
  *
- * 用法：node scripts/upload-pages.mjs [--source=copymanga]
+ * 用法：node scripts/upload-pages.mjs [--source=copymanga|baozimh|manhuaren|all]
  * 需要本機 `wrangler login`（或 CLOUDFLARE_API_TOKEN）；預設上傳到 remote bucket。
  */
 
@@ -32,7 +32,7 @@ const args = Object.fromEntries(
       return [k, v ?? 'true'];
     }),
 );
-const SOURCE = String(args.source ?? 'copymanga');
+const SOURCE = String(args.source ?? 'all');
 
 async function main() {
   if (!existsSync(LIB)) {
@@ -45,7 +45,7 @@ async function main() {
   for (const t of lib.titles) {
     for (const c of t.chapters) {
       for (const v of [c, ...(c.alt ?? [])]) {
-        if (v.source !== SOURCE) continue;
+        if (SOURCE !== 'all' && v.source !== SOURCE) continue;
         if (!Array.isArray(v.pages) || v.pages.length === 0) continue;
         const key = `pages/${v.source}/${v.sourceExternalKey}/${v.sourceExternalId}/${v.sourceChapterId}.json`;
         jobs.push({

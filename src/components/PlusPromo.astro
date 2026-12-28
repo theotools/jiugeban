@@ -1,0 +1,28 @@
+---
+/** Plus 會員預告（未有付款系統前先展示權益；App 推出後接 IAP） */
+const perks = [
+  ['無廣告', '閱讀更順，唔使等廣告'],
+  ['高清原圖', '更大更清晰嘅頁面'],
+  ['離線下載', '搭車、離線都睇得'],
+  ['跨裝置同步', '書架與進度跟住你'],
+];
+---
+
+<section class="plus-card" aria-label="九格半 Plus 會員">
+  <div class="plus-head">
+    <span class="plus-badge">9½ PLUS</span>
+    <h2>
+      <span class="hant-only">九格半 Plus · 即將推出</span>
+      <span class="hans-only">九格半 Plus · 即将推出</span>
+    </h2>
+    <p>
+      <span class="hant-only">免費版已經可以睇；Plus 會員會帶嚟更順、更高清、可離線嘅體驗。</span>
+      <span class="hans-only">免费版已经可以看；Plus 会员会带来更顺、更高清、可离线的体验。</span>
+    </p>
+  </div>
+  <ul class="plus-perks">
+    {perks.map(([title, desc]) => (
+      <li><b>{title}</b><span>{desc}</span></li>
+    ))}
+  </ul>
+</section>

@@ -1,5 +1,5 @@
 {
- "generatedAt": 1798302333,
+ "generatedAt": 1798436623,
  "source": "copymanga",
  "titles": [
   {
@@ -31,9 +31,9 @@
    "coverUrl": "https://sm.mangafunb.fun/m/modujingbingdenuli/cover/1684896820.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/modujingbingdenuli",
    "mode": "L2",
-   "hot": 80112772,
-   "lastUpdatedAt": 1797552000,
-   "latestChapter": "第189話",
+   "hot": 80137142,
+   "lastUpdatedAt": 1798416000,
+   "latestChapter": "第190話",
    "chapters": [
     {
      "id": "copy-155edbf2-10a4-11e9-828f-00163e0ca5bd-52615840-10a4-11e9-b68d-00163e0ca5bd",
@@ -2749,9 +2749,19 @@
      "order": 1890,
      "publishedAt": 1797552000,
      "sourceUrl": "https://www.mangacopy.com/comic/modujingbingdenuli/chapter/26d10c7d-faa8-11f1-8f8a-fa163e02432f"
+    },
+    {
+     "id": "copy-155edbf2-10a4-11e9-828f-00163e0ca5bd-03384840-027d-11f2-88ef-fa163e02432f",
+     "source": "copymanga",
+     "sourceChapterId": "03384840-027d-11f2-88ef-fa163e02432f",
+     "title": "第190話",
+     "titleHans": "第190话",
+     "order": 1900,
+     "publishedAt": 1798416000,
+     "sourceUrl": "https://www.mangacopy.com/comic/modujingbingdenuli/chapter/03384840-027d-11f2-88ef-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-3b65f136-a419-11eb-a88c-024352452ce0",
@@ -2785,7 +2795,7 @@
    "coverUrl": "https://sw.mangafunb.fun/w/woduzishenji/cover/1651527590.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/woduzishenji",
    "mode": "L2",
-   "hot": 78255715,
+   "hot": 78268411,
    "lastUpdatedAt": 1696982400,
    "latestChapter": "番外21",
    "chapters": [
@@ -5226,7 +5236,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/woduzishenji/chapter/f1bbfdc2-682a-11ee-8053-55b00c27fb36"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-10454458-67f8-11ed-a66e-024352452ce0",
@@ -5255,7 +5265,7 @@
    "coverUrl": "https://st.mangafunb.fun/t/taozibingao/cover/1675423741.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/taozibingao",
    "mode": "L2",
-   "hot": 61189796,
+   "hot": 61210312,
    "lastUpdatedAt": 1722988800,
    "latestChapter": "第78話",
    "chapters": [
@@ -6251,7 +6261,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/taozibingao/chapter/316b096a-5491-11ef-a4f3-3f487b7d9a9a"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-259e688c-f526-11e8-b542-00163e0ca5bd",
@@ -6287,7 +6297,7 @@
    "coverUrl": "https://sd.mangafunb.fun/d/dianjuren/cover/1689304034.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/dianjuren",
    "mode": "L2",
-   "hot": 58544330,
+   "hot": 58561867,
    "lastUpdatedAt": 1774483200,
    "latestChapter": "第232話",
    "chapters": [
@@ -9735,7 +9745,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/dianjuren/chapter/5b5dcf9c-28c4-11f1-a384-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-d9516222-ebd3-11ee-8d06-55b00c27fb36",
@@ -9767,7 +9777,7 @@
    "coverUrl": "https://sx.mangafunb.fun/x/xsjzmwls/cover/1716519355.png.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/xsjzmwls",
    "mode": "L2",
-   "hot": 45920330,
+   "hot": 45935942,
    "lastUpdatedAt": 1719100800,
    "latestChapter": "後記",
    "chapters": [
@@ -11394,7 +11404,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/xsjzmwls/chapter/0b65bc28-310b-11ef-93a8-3f487b7d9a9a"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-06900470-4773-11ed-8240-024352452ce0",
@@ -11425,7 +11435,7 @@
    "coverUrl": "https://sg.mangafunb.fun/g/guichuyinxiong/cover/1710866376.png.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/guichuyinxiong",
    "mode": "L2",
-   "hot": 43853916,
+   "hot": 43885856,
    "lastUpdatedAt": 1798156800,
    "latestChapter": "16卷增頁",
    "chapters": [
@@ -12973,7 +12983,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/guichuyinxiong/chapter/b65e6eeb-ffbb-11f1-8810-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-8c633128-cb94-11eb-9506-00163e0ca5bd",
@@ -13005,8 +13015,8 @@
    "descriptionHans": "我的初恋女友，她有一位不得了的“朋友”—— 背德的色色的恋爱故事，开幕！",
    "coverUrl": "https://sn.mangafunb.fun/n/nvyoudepengyou/cover/1789451460.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/nvyoudepengyou",
-   "mode": "L1",
-   "hot": 41052035,
+   "mode": "L2",
+   "hot": 41071077,
    "lastUpdatedAt": 1795737600,
    "latestChapter": "第140話",
    "chapters": [
@@ -13068,7 +13078,40 @@
      "titleHans": "第01话",
      "order": 10,
      "publishedAt": 1623542400,
-     "sourceUrl": "https://www.mangacopy.com/comic/nvyoudepengyou/chapter/dc39ee96-cb97-11eb-bcbb-00163e0ca5bd"
+     "sourceUrl": "https://www.mangacopy.com/comic/nvyoudepengyou/chapter/dc39ee96-cb97-11eb-bcbb-00163e0ca5bd",
+     "pages": [
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/54319/16396383886004/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/54319/16396383913189/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/54319/16396383936777/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/54319/16396383959057/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/54319/16396383981363/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/54319/16396384003911/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/54319/16396384023639/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/54319/16396384038057/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/54319/16396384056815/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/54319/16396384079309/c1500x.jpg"
+      }
+     ],
+     "expiresAt": null
     },
     {
      "id": "copy-8c633128-cb94-11eb-9506-00163e0ca5bd-a8eaac96-cd0f-11eb-a8c4-00163e0ca5bd",
@@ -13078,7 +13121,37 @@
      "titleHans": "第02话",
      "order": 20,
      "publishedAt": 1623628800,
-     "sourceUrl": "https://www.mangacopy.com/comic/nvyoudepengyou/chapter/a8eaac96-cd0f-11eb-a8c4-00163e0ca5bd"
+     "sourceUrl": "https://www.mangacopy.com/comic/nvyoudepengyou/chapter/a8eaac96-cd0f-11eb-a8c4-00163e0ca5bd",
+     "pages": [
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/ce9a7/16396383284921/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/ce9a7/16396383317236/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/ce9a7/16396383346747/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/ce9a7/16396383378175/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/ce9a7/16396383408121/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/ce9a7/16396383437769/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/ce9a7/16396383467041/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/ce9a7/16396383497702/c1500x.jpg"
+      },
+      {
+       "url": "https://sn.mangafunb.fun/n/nvyoudepengyou/ce9a7/16396383526704/c1500x.jpg"
+      }
+     ],
+     "expiresAt": null
     },
     {
      "id": "copy-8c633128-cb94-11eb-9506-00163e0ca5bd-3b442aae-cf4f-11eb-81ec-024352452ce0",
@@ -14481,7 +14554,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/nvyoudepengyou/chapter/318253df-ea36-11f1-a22f-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-0d2da8ac-c76d-11ee-b609-55b00c27fb36",
@@ -14509,8 +14582,8 @@
    "descriptionHans": "「我若无法拥有你，那就只能毁掉你。",
    "coverUrl": "https://sb.mangafunb.fun/b/baoye/cover/1728196036.png.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/baoye",
-   "mode": "L1",
-   "hot": 38054608,
+   "mode": "L2",
+   "hot": 38076971,
    "lastUpdatedAt": 1773792000,
    "latestChapter": "外傳2",
    "chapters": [
@@ -14522,7 +14595,58 @@
      "titleHans": "第1话",
      "order": 10,
      "publishedAt": 1707523200,
-     "sourceUrl": "https://www.mangacopy.com/comic/baoye/chapter/10d06a94-c76d-11ee-b609-55b00c27fb36"
+     "sourceUrl": "https://www.mangacopy.com/comic/baoye/chapter/10d06a94-c76d-11ee-b609-55b00c27fb36",
+     "pages": [
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500141720016.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500151660014.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500162360013.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500173690004.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500185480009.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500193760011.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500202730010.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500215500006.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500229390007.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500235880002.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500242610008.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500253650001.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500264430005.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500273620015.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500283930012.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/f29c3/1707500292430003.jpg.c1500x.jpg"
+      }
+     ],
+     "expiresAt": null
     },
     {
      "id": "copy-0d2da8ac-c76d-11ee-b609-55b00c27fb36-b8e23fe6-cb46-11ee-b785-55b00c27fb36",
@@ -14532,7 +14656,46 @@
      "titleHans": "第2话",
      "order": 20,
      "publishedAt": 1707868800,
-     "sourceUrl": "https://www.mangacopy.com/comic/baoye/chapter/b8e23fe6-cb46-11ee-b785-55b00c27fb36"
+     "sourceUrl": "https://www.mangacopy.com/comic/baoye/chapter/b8e23fe6-cb46-11ee-b785-55b00c27fb36",
+     "pages": [
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/5bd21/1707921872670009.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/5bd21/1707921890170002.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/5bd21/1707921908310007.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/5bd21/1707921922680006.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/5bd21/1707921934050012.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/5bd21/1707921946000003.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/5bd21/1707921961400008.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/5bd21/1707921970620011.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/5bd21/1707921979940004.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/5bd21/1707921988190010.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/5bd21/1707922001560005.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sb.mangafunb.fun/b/baoye/5bd21/1707922012820001.jpg.c1500x.jpg"
+      }
+     ],
+     "expiresAt": null
     },
     {
      "id": "copy-0d2da8ac-c76d-11ee-b609-55b00c27fb36-f9e24d92-cb46-11ee-b785-55b00c27fb36",
@@ -15495,7 +15658,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/baoye/chapter/bbbdd900-228c-11f1-927c-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-7ac16926-8f6a-11ed-8ca4-024352452ce0",
@@ -15525,8 +15688,8 @@
    "descriptionHans": "面对糟糕的人生，金义贤生无可恋，打算放弃一切，抱着孩子奔向大海，却被泰俊一把拉回来。 泰株对只剩下债务的义贤说可以以身抵债，会给他钱，房子，工作...",
    "coverUrl": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/cover/1673192300.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/HAIBIANZHIYE",
-   "mode": "L1",
-   "hot": 37427558,
+   "mode": "L2",
+   "hot": 37432792,
    "lastUpdatedAt": 1728864000,
    "latestChapter": "外傳",
    "chapters": [
@@ -15538,7 +15701,127 @@
      "titleHans": "第01话",
      "order": 10,
      "publishedAt": 1673136000,
-     "sourceUrl": "https://www.mangacopy.com/comic/HAIBIANZHIYE/chapter/a65853ec-8f6a-11ed-8ca4-024352452ce0"
+     "sourceUrl": "https://www.mangacopy.com/comic/HAIBIANZHIYE/chapter/a65853ec-8f6a-11ed-8ca4-024352452ce0",
+     "pages": [
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192664740022.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192667050037.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192668940027.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192671840026.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192673790007.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192675610015.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192676540013.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192679690021.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192681880034.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192684730023.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192685940038.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192687330009.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192689640025.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192691360002.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192692880020.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192696200039.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192698640006.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192700610028.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192703020017.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192704520001.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192707430008.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192709900024.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192711900010.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192714070003.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192715860029.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192717450031.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192719000011.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192720470032.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192722630033.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192724370005.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192726670012.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192729000036.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192730300035.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192732220018.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192734060016.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192735360014.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192737050030.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192739410019.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/4351d/1673192740550004.jpg.c1500x.jpg"
+      }
+     ],
+     "expiresAt": null
     },
     {
      "id": "copy-7ac16926-8f6a-11ed-8ca4-024352452ce0-b5633907-8f6a-11ed-8ca4-024352452ce0",
@@ -15548,7 +15831,196 @@
      "titleHans": "第02话",
      "order": 20,
      "publishedAt": 1673136000,
-     "sourceUrl": "https://www.mangacopy.com/comic/HAIBIANZHIYE/chapter/b5633907-8f6a-11ed-8ca4-024352452ce0"
+     "sourceUrl": "https://www.mangacopy.com/comic/HAIBIANZHIYE/chapter/b5633907-8f6a-11ed-8ca4-024352452ce0",
+     "pages": [
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192496420007.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192499680016.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192501770062.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192504780039.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192505090055.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192507890019.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192508370008.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192511330034.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192511490021.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192514660011.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192516180052.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192519200028.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192520200004.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192523140013.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192523550046.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192526760049.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192527910037.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192530370051.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192533710006.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192534010060.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192537000010.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192538020057.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192541290020.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192542250056.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192545300059.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192546600012.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192550100027.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192550420022.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192553220029.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192556730041.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192558470035.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192561630023.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192561900045.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192564800031.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192566440032.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192568810040.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192571740054.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192573030015.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192575940014.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192576100042.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192578750047.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192581720050.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192584600053.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192587670003.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192588250044.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192591130033.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192592760005.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192595390018.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192599430038.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192599990009.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192602870025.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192604580002.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192607930030.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192609050036.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192611900001.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192613090061.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192616020017.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192619020043.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192621690026.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192624560058.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192626270024.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sh.mangafunb.fun/h/HAIBIANZHIYE/320d6/1673192629320048.jpg.c1500x.jpg"
+      }
+     ],
+     "expiresAt": null
     },
     {
      "id": "copy-7ac16926-8f6a-11ed-8ca4-024352452ce0-b9c6e952-8f6a-11ed-8ca4-024352452ce0",
@@ -16561,7 +17033,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/HAIBIANZHIYE/chapter/4761b3a0-89d8-11ef-be43-3f487b7d9a9a"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-2a6c51a1-7496-11ed-b74c-024352452ce0",
@@ -16593,8 +17065,8 @@
    "descriptionHans": "美惠是一个好奇心十足的恋爱菜鸟。母胎单身的她，唯一的梦想就是和男人激情一次。30岁生日的那天，美惠许下了一个特别的愿望，并吹熄了蛋糕上的蜡烛。突然，身材高挑的眼镜男出现在美惠的面前，并托她签署一份魔女契约……？！",
    "coverUrl": "https://sm.mangafunb.fun/m/monv30sui/cover/1670242382.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/monv30sui",
-   "mode": "L1",
-   "hot": 36599784,
+   "mode": "L2",
+   "hot": 36606086,
    "lastUpdatedAt": 1712880000,
    "latestChapter": "第150話",
    "chapters": [
@@ -16606,7 +17078,97 @@
      "titleHans": "第01话",
      "order": 10,
      "publishedAt": 1670198400,
-     "sourceUrl": "https://www.mangacopy.com/comic/monv30sui/chapter/2f0777d0-7496-11ed-b74c-024352452ce0"
+     "sourceUrl": "https://www.mangacopy.com/comic/monv30sui/chapter/2f0777d0-7496-11ed-b74c-024352452ce0",
+     "pages": [
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242453810028.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242455860027.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242458380003.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242460960019.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242463570002.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242466030025.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242468460005.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242470620010.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242472940024.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242475490012.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242477880001.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242480250009.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242482810021.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242485060006.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242487450016.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242490000029.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242492550004.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242494940011.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242497290018.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242499820007.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242501940013.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242504380015.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242506850020.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242509290023.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242511930022.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242514430014.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242516370008.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242518140026.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/ae1cb/1670242519030017.png.c1500x.jpg"
+      }
+     ],
+     "expiresAt": null
     },
     {
      "id": "copy-2a6c51a1-7496-11ed-b74c-024352452ce0-33c7ef3e-7496-11ed-b74d-024352452ce0",
@@ -16616,7 +17178,115 @@
      "titleHans": "第02话",
      "order": 20,
      "publishedAt": 1670198400,
-     "sourceUrl": "https://www.mangacopy.com/comic/monv30sui/chapter/33c7ef3e-7496-11ed-b74d-024352452ce0"
+     "sourceUrl": "https://www.mangacopy.com/comic/monv30sui/chapter/33c7ef3e-7496-11ed-b74d-024352452ce0",
+     "pages": [
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242460590032.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242462700017.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242465530007.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242467250016.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242469740010.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242471700013.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242474200014.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242476860001.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242479630012.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242482260009.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242484640027.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242487150035.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242489680011.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242492350025.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242494820018.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242497360019.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242499910033.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242502080034.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242504230024.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242506500020.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242508890008.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242511260002.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242513820006.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242516430015.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242519080028.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242521370026.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242523650003.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242526110023.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242528090004.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242530410031.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242532550030.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242534980022.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242537550005.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242539650021.png.c1500x.jpg"
+      },
+      {
+       "url": "https://sm.mangafunb.fun/m/monv30sui/75d09/1670242541890029.png.c1500x.jpg"
+      }
+     ],
+     "expiresAt": null
     },
     {
      "id": "copy-2a6c51a1-7496-11ed-b74c-024352452ce0-3a5673e9-7496-11ed-b74d-024352452ce0",
@@ -18409,7 +19079,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/monv30sui/chapter/9759ff70-f86a-11ee-9379-69ffca9e099a"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-c6990d6a-c9cc-11ea-b667-00163e0ca5bd",
@@ -18441,8 +19111,8 @@
    "descriptionHans": "「您收到了主线任务。」 长着角的妖怪，熟悉的人物登场…… 太扯了...这是我所读过的小说剧情！",
    "coverUrl": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/cover/1668303887.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/quanzhiduzheshijiao",
-   "mode": "L1",
-   "hot": 35908122,
+   "mode": "L2",
+   "hot": 35932479,
    "lastUpdatedAt": 1797292800,
    "latestChapter": "第319話",
    "chapters": [
@@ -18454,7 +19124,64 @@
      "titleHans": "第00话",
      "order": 5,
      "publishedAt": 1595116800,
-     "sourceUrl": "https://www.mangacopy.com/comic/quanzhiduzheshijiao/chapter/e9420c90-c9cc-11ea-b667-00163e0ca5bd"
+     "sourceUrl": "https://www.mangacopy.com/comic/quanzhiduzheshijiao/chapter/e9420c90-c9cc-11ea-b667-00163e0ca5bd",
+     "pages": [
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364080001.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364110002.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364130003.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364210004.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364270005.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364290006.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364310007.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364320008.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364340009.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364360010.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364380011.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364400012.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364420013.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364440014.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364480015.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364550016.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364620017.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/b5d10/1652130364690018.jpg.c1500x.jpg"
+      }
+     ],
+     "expiresAt": null
     },
     {
      "id": "copy-c6990d6a-c9cc-11ea-b667-00163e0ca5bd-e942516e-c9cc-11ea-b667-00163e0ca5bd",
@@ -18464,7 +19191,151 @@
      "titleHans": "第01话",
      "order": 10,
      "publishedAt": 1595116800,
-     "sourceUrl": "https://www.mangacopy.com/comic/quanzhiduzheshijiao/chapter/e942516e-c9cc-11ea-b667-00163e0ca5bd"
+     "sourceUrl": "https://www.mangacopy.com/comic/quanzhiduzheshijiao/chapter/e942516e-c9cc-11ea-b667-00163e0ca5bd",
+     "pages": [
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388020001.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388040002.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388060003.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388090004.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388110005.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388130006.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388200007.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388270008.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388340009.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388420010.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388480011.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388560012.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388630013.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388700014.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388770015.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388830016.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388890017.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130388960018.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389020019.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389080020.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389140021.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389210022.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389270023.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389330024.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389390025.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389440026.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389450027.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389470028.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389530029.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389590030.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389650031.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389710032.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389780033.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389840034.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389900035.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130389970036.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130390030037.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130390090038.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130390160039.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130390190040.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130390210041.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130390250042.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130390310043.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130390380044.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130390450045.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130390510046.jpg.c1500x.jpg"
+      },
+      {
+       "url": "https://sq.mangafunb.fun/q/quanzhiduzheshijiao/0fd21/1652130390580047.jpg.c1500x.jpg"
+      }
+     ],
+     "expiresAt": null
     },
     {
      "id": "copy-c6990d6a-c9cc-11ea-b667-00163e0ca5bd-e94290ca-c9cc-11ea-b667-00163e0ca5bd",
@@ -21647,7 +22518,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/quanzhiduzheshijiao/chapter/da3f713b-f85e-11f1-ad5a-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-0106a2f2-cbce-11ea-afaa-00163e0ca5bd",
@@ -21679,8 +22550,8 @@
    "descriptionHans": "BUG使人获得锻炼，延迟使人心胸变得宽广，换而言之，屎作能使人变强",
    "coverUrl": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/cover/1657687797.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/xianggelilafulongtiyashizuolierenxiangshenzuofaqit",
-   "mode": "L1",
-   "hot": 33124594,
+   "mode": "L2",
+   "hot": 33140314,
    "lastUpdatedAt": 1798156800,
    "latestChapter": "第291話試看",
    "chapters": [
@@ -21692,7 +22563,214 @@
      "titleHans": "第01话",
      "order": 10,
      "publishedAt": 1595376000,
-     "sourceUrl": "https://www.mangacopy.com/comic/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/chapter/c7647d0c-cbce-11ea-84f4-00163e0ca5bd"
+     "sourceUrl": "https://www.mangacopy.com/comic/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/chapter/c7647d0c-cbce-11ea-84f4-00163e0ca5bd",
+     "pages": [
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128474955/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128508640/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128547626/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128576344/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128606296/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128633096/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128656835/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128691266/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128719848/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128747981/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128776582/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128800998/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128827188/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128856130/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128884629/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128913262/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128941209/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128968832/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404128993899/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129018060/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129043075/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129065354/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129090779/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129114864/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129141920/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129172801/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129203078/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129227233/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129254868/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129281124/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129310094/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129336616/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129363715/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129392934/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129421914/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129450865/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129485641/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129513735/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129542896/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129578608/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129614156/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129648544/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129679556/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129709236/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129737157/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129764467/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129788402/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129821821/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129851551/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129879666/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129908167/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129937967/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129969704/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404129998165/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404130026945/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404130055679/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404130083579/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404130106829/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404130135811/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404130163621/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404130194032/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404130219298/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404130249166/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404130278595/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404130308010/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404130337521/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404130365795/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/2b480/16404130394832/c1500x.jpg"
+      }
+     ],
+     "expiresAt": null
     },
     {
      "id": "copy-0106a2f2-cbce-11ea-afaa-00163e0ca5bd-89a55a0e-dec0-11ea-b4b0-00163e0ca5bd",
@@ -21712,7 +22790,178 @@
      "titleHans": "第02话",
      "order": 20,
      "publishedAt": 1596585600,
-     "sourceUrl": "https://www.mangacopy.com/comic/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/chapter/69f46a9a-d67a-11ea-879e-00163e0ca5bd"
+     "sourceUrl": "https://www.mangacopy.com/comic/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/chapter/69f46a9a-d67a-11ea-879e-00163e0ca5bd",
+     "pages": [
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128114497/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128151016/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128185058/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128220965/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128257758/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128290442/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128324219/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128359719/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128395549/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128430453/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128463257/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128498396/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128532306/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128564796/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128597245/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128627164/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128659158/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128690869/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128721584/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128753015/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128786331/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128817318/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128847835/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128878519/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128911061/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404128954425/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129006386/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129041117/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129074848/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129110002/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129142094/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129172153/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129201972/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129232815/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129267821/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129300491/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129335855/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129367494/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129399139/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129430739/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129461382/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129491024/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129523352/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129558763/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129594731/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129631084/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129663027/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129704639/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129733128/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129764752/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129798022/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129827767/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129873824/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129904451/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129937609/c1500x.jpg"
+      },
+      {
+       "url": "https://sx.mangafunb.fun/x/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/1f28a/16404129980359/c1500x.jpg"
+      }
+     ],
+     "expiresAt": null
     },
     {
      "id": "copy-0106a2f2-cbce-11ea-afaa-00163e0ca5bd-bfaf0f84-d743-11ea-9508-00163e0ca5bd",
@@ -24615,7 +25864,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/xianggelilafulongtiyashizuolierenxiangshenzuofaqit/chapter/42669c34-000a-11f2-b453-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-4caadd62-4efd-11e9-8b1c-024352452ce0",
@@ -24650,7 +25899,7 @@
    "coverUrl": "https://sy.mangafunb.fun/y/yiquanchaoren/cover/1651425894.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/yiquanchaoren",
    "mode": "L1",
-   "hot": 31914532,
+   "hot": 31928788,
    "lastUpdatedAt": 1797465600,
    "latestChapter": "第291話",
    "chapters": [
@@ -29615,7 +30864,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/yiquanchaoren/chapter/ab77d1da-f9ea-11f1-ad3c-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-00629908-dae0-11e9-9470-024352452ce0",
@@ -29648,7 +30897,7 @@
    "coverUrl": "https://sr.mangafunb.fun/r/rujiantongxuerumole/cover/1690507344.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/rujiantongxuerumole",
    "mode": "L1",
-   "hot": 30808725,
+   "hot": 30815992,
    "lastUpdatedAt": 1788566400,
    "latestChapter": "第455話",
    "chapters": [
@@ -34233,7 +35482,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/rujiantongxuerumole/chapter/3100e985-a887-11f1-8102-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-049e4994-62fb-11ed-a0d5-024352452ce0",
@@ -34263,7 +35512,7 @@
    "coverUrl": "https://sj.mangafunb.fun/j/jijiezijiao/cover/1694777422.png.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/jijiezijiao",
    "mode": "L1",
-   "hot": 30267687,
+   "hot": 30274605,
    "lastUpdatedAt": 1773792000,
    "latestChapter": "外傳18",
    "chapters": [
@@ -35178,7 +36427,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/jijiezijiao/chapter/07b328b8-2290-11f1-978e-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-925879aa-895d-11ea-93fb-00163e0ca5bd",
@@ -35211,7 +36460,7 @@
    "coverUrl": "https://sz.mangafunb.fun/z/zangsongdefulilian/cover/1655271863.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/zangsongdefulilian",
    "mode": "L1",
-   "hot": 28947268,
+   "hot": 28954731,
    "lastUpdatedAt": 1798156800,
    "latestChapter": "2026聖誕賀圖",
    "chapters": [
@@ -36756,7 +38005,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/zangsongdefulilian/chapter/71e140b6-ffb7-11f1-b7f2-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-e8e3ed84-c868-11e8-8866-024352452ce0",
@@ -36788,7 +38037,7 @@
    "coverUrl": "https://sg.mangafunb.fun/g/gujiantongxueyoujiaoliuzhangaizheng/cover/1651423072.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/gujiantongxueyoujiaoliuzhangaizheng",
    "mode": "L1",
-   "hot": 28919620,
+   "hot": 28943382,
    "lastUpdatedAt": 1782000000,
    "latestChapter": "第501話",
    "chapters": [
@@ -41783,7 +43032,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/gujiantongxueyoujiaoliuzhangaizheng/chapter/e22887b0-6d39-11f1-b263-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-d70ee434-7766-11ea-8010-00163e0ca5bd",
@@ -41814,7 +43063,7 @@
    "coverUrl": "https://sw.mangafunb.fun/w/wodantuidenvhai/cover/1684308575.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/wodantuidenvhai",
    "mode": "L1",
-   "hot": 28819582,
+   "hot": 28822623,
    "lastUpdatedAt": 1798156800,
    "latestChapter": "2026聖誕賀圖",
    "chapters": [
@@ -43779,7 +45028,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/wodantuidenvhai/chapter/81deb2d4-ffb9-11f1-aac8-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-867c99ee-8f69-11ed-8ca3-024352452ce0",
@@ -43809,7 +45058,7 @@
    "coverUrl": "https://sm.mangafunb.fun/m/mozhou/cover/1673191890.jfif.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/mozhou",
    "mode": "L1",
-   "hot": 28504525,
+   "hot": 28511581,
    "lastUpdatedAt": 1773878400,
    "latestChapter": "第94話",
    "chapters": [
@@ -44784,7 +46033,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/mozhou/chapter/8804e555-2338-11f1-a6b5-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-afcab004-bb61-11e9-9069-024352452ce0",
@@ -44815,7 +46064,7 @@
    "coverUrl": "https://sz.mangafunb.fun/z/zhoushuhuizhan/cover/1689576888.png.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/zhoushuhuizhan",
    "mode": "L1",
-   "hot": 27863303,
+   "hot": 27886305,
    "lastUpdatedAt": 1736380800,
    "latestChapter": "尾聲",
    "chapters": [
@@ -47900,7 +49149,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/zhoushuhuizhan/chapter/bc38b742-ce33-11ef-a58e-3f487b7d9a9a"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-31f6dfa3-c5f1-11e8-8798-024352452ce0",
@@ -47944,7 +49193,7 @@
    "coverUrl": "https://sz.mangafunb.fun/z/zaiyishijiemigongkaihougong/cover/1651422659.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/zaiyishijiemigongkaihougong",
    "mode": "L1",
-   "hot": 27209474,
+   "hot": 27221983,
    "lastUpdatedAt": 1795996800,
    "latestChapter": "第110話",
    "chapters": [
@@ -49539,7 +50788,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/zaiyishijiemigongkaihougong/chapter/e7b3d6b7-ec24-11f1-bd42-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-38409a5a-c70e-11e8-87ea-024352452ce0",
@@ -49570,7 +50819,7 @@
    "coverUrl": "https://sp.mangafunb.fun/p/pingxingtiantang/cover/1735534203.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/pingxingtiantang",
    "mode": "L1",
-   "hot": 27196032,
+   "hot": 27201778,
    "lastUpdatedAt": 1795737600,
    "latestChapter": "第347話",
    "chapters": [
@@ -53235,7 +54484,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/pingxingtiantang/chapter/595eec11-ea36-11f1-bb4a-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-e87fa026-9b76-11ea-ae10-00163e0ca5bd",
@@ -53267,7 +54516,7 @@
    "coverUrl": "https://se.mangafunb.fun/e/eyizhiyousiwangjieju/cover/1651390475.webp.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/eyizhiyousiwangjieju",
    "mode": "L1",
-   "hot": 26572833,
+   "hot": 26581855,
    "lastUpdatedAt": 1785024000,
    "latestChapter": "第214話",
    "chapters": [
@@ -55582,7 +56831,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/eyizhiyousiwangjieju/chapter/6ffb6eda-88fa-11f1-9b75-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-ff6c6574-523b-11e9-bc73-00163e0ca5bd",
@@ -55613,7 +56862,7 @@
    "coverUrl": "https://sj.mangafunb.fun/j/jiandieguojiajia/cover/1773712124.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/jiandieguojiajia",
    "mode": "L1",
-   "hot": 26080284,
+   "hot": 26087324,
    "lastUpdatedAt": 1797984000,
    "latestChapter": "第146話",
    "chapters": [
@@ -57658,7 +58907,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/jiandieguojiajia/chapter/1e9ad610-fe93-11f1-a8aa-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-3a597fb0-a4c1-11ed-9af4-024352452ce0",
@@ -57687,7 +58936,7 @@
    "coverUrl": "https://sn.mangafunb.fun/n/nannvbiyibisanshijiudepingxingshijie/cover/1735531364.png.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/nannvbiyibisanshijiudepingxingshijie",
    "mode": "L1",
-   "hot": 25959862,
+   "hot": 25973404,
    "lastUpdatedAt": 1797033600,
    "latestChapter": "第308話",
    "chapters": [
@@ -60942,7 +62191,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/nannvbiyibisanshijiudepingxingshijie/chapter/ce40d84a-f5ea-11f1-9886-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-2219e338-86b8-11ef-bcef-3f487b7d9a9a",
@@ -60971,7 +62220,7 @@
    "coverUrl": "https://sw.mangafunb.fun/w/wbtywdnrkzl/cover/1731200939.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/wbtywdnrkzl",
    "mode": "L1",
-   "hot": 25718181,
+   "hot": 25729462,
    "lastUpdatedAt": 1770336000,
    "latestChapter": "後記",
    "chapters": [
@@ -61596,7 +62845,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/wbtywdnrkzl/chapter/b6736b52-02fa-11f1-b38b-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-ab3414ca-52e1-11ed-8e25-024352452ce0",
@@ -61626,7 +62875,7 @@
    "coverUrl": "https://ss.mangafunb.fun/s/SIZHOULIANREN/cover/1666536521.jfif.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/SIZHOULIANREN",
    "mode": "L1",
-   "hot": 24997549,
+   "hot": 25002290,
    "lastUpdatedAt": 1718755200,
    "latestChapter": "第125話",
    "chapters": [
@@ -62931,7 +64180,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/SIZHOULIANREN/chapter/b6946488-2de0-11ef-92f6-3f487b7d9a9a"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-69b67d1c-9b85-11e8-a9d2-c8ff287e7c9d",
@@ -62964,7 +64213,7 @@
    "coverUrl": "https://sw.mangafunb.fun/w/woxinzhongdeyeshou/cover/1655718205.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/woxinzhongdeyeshou",
    "mode": "L1",
-   "hot": 24528696,
+   "hot": 24532633,
    "lastUpdatedAt": 1789430400,
    "latestChapter": "第199話",
    "chapters": [
@@ -65519,7 +66768,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/woxinzhongdeyeshou/chapter/0da54962-b0d4-11f1-bbb3-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-e13eda66-96bb-11eb-8214-00163e0ca5bd",
@@ -65556,7 +66805,7 @@
    "coverUrl": "https://sc.mangafunb.fun/c/chaoziranwuzhuangdangdadang/cover/1773712184.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/chaoziranwuzhuangdangdadang",
    "mode": "L1",
-   "hot": 24211044,
+   "hot": 24218961,
    "lastUpdatedAt": 1798156800,
    "latestChapter": "第256話",
    "chapters": [
@@ -68451,7 +69700,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/chaoziranwuzhuangdangdadang/chapter/f0bdd43c-0007-11f2-8b04-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-07547880-58c6-11ea-ba16-00163e0ca5bd",
@@ -68482,7 +69731,7 @@
    "coverUrl": "https://ss.mangafunb.fun/s/shaoniandeshenyuan/cover/1694086183.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/shaoniandeshenyuan",
    "mode": "L1",
-   "hot": 23263591,
+   "hot": 23269765,
    "lastUpdatedAt": 1721952000,
    "latestChapter": "第183話",
    "chapters": [
@@ -70517,7 +71766,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/shaoniandeshenyuan/chapter/646e0ebc-4b62-11ef-9ff2-3f487b7d9a9a"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-d977aa56-c20b-11e8-b8b2-00163e0ca5bd",
@@ -70550,9 +71799,9 @@
    "coverUrl": "https://sy.mangafunb.fun/y/yishijieshushu/cover/1716882350.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/yishijieshushu",
    "mode": "L1",
-   "hot": 23065475,
-   "lastUpdatedAt": 1796601600,
-   "latestChapter": "第82話",
+   "hot": 23088587,
+   "lastUpdatedAt": 1798329600,
+   "latestChapter": "第83話",
    "chapters": [
     {
      "id": "copy-d977aa56-c20b-11e8-b8b2-00163e0ca5bd-6c5074f8-d282-11e8-be8e-00163e0ca5bd",
@@ -71963,9 +73212,19 @@
      "order": 820,
      "publishedAt": 1796601600,
      "sourceUrl": "https://www.mangacopy.com/comic/yishijieshushu/chapter/1c73e98a-f1ec-11f1-93a3-fa163e02432f"
+    },
+    {
+     "id": "copy-d977aa56-c20b-11e8-b8b2-00163e0ca5bd-aa23c8e4-01bf-11f2-89ad-fa163e02432f",
+     "source": "copymanga",
+     "sourceChapterId": "aa23c8e4-01bf-11f2-89ad-fa163e02432f",
+     "title": "第83話",
+     "titleHans": "第83话",
+     "order": 830,
+     "publishedAt": 1798329600,
+     "sourceUrl": "https://www.mangacopy.com/comic/yishijieshushu/chapter/aa23c8e4-01bf-11f2-89ad-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-b7e9a010-615e-11ec-b8c2-024352452ce0",
@@ -71996,7 +73255,7 @@
    "coverUrl": "https://sz.mangafunb.fun/z/zzwmqzxxemymdtjs/cover/1651556077.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/zzwmqzxxemymdtjs",
    "mode": "L1",
-   "hot": 22948983,
+   "hot": 22956070,
    "lastUpdatedAt": 1646092800,
    "latestChapter": "第7話",
    "chapters": [
@@ -72071,7 +73330,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/zzwmqzxxemymdtjs/chapter/b15c85ae-98af-11ec-83a2-024352452ce0"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-1e7dfd0a-08be-11e9-af3c-00163e0ca5bd",
@@ -72102,7 +73361,7 @@
    "coverUrl": "https://sx.mangafunb.fun/x/xiangyaochengweiyingzhishilizhe/cover/1655271488.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/xiangyaochengweiyingzhishilizhe",
    "mode": "L1",
-   "hot": 22902528,
+   "hot": 22908729,
    "lastUpdatedAt": 1796947200,
    "latestChapter": "第86.2話",
    "chapters": [
@@ -73217,7 +74476,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/xiangyaochengweiyingzhishilizhe/chapter/234a889e-f4b6-11f1-825f-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-07a82524-962a-11ef-8609-3f487b7d9a9a",
@@ -73249,9 +74508,9 @@
    "coverUrl": "https://sk.mangafunb.fun/k/kuweizhihuashangdeyanlei/cover/1730292268.png.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/kuweizhihuashangdeyanlei",
    "mode": "L1",
-   "hot": 22370254,
-   "lastUpdatedAt": 1797897600,
-   "latestChapter": "第95話",
+   "hot": 22388822,
+   "lastUpdatedAt": 1798416000,
+   "latestChapter": "第100話",
    "chapters": [
     {
      "id": "copy-07a82524-962a-11ef-8609-3f487b7d9a9a-feabba38-96bc-11ef-8643-3f487b7d9a9a",
@@ -74202,9 +75461,59 @@
      "order": 950,
      "publishedAt": 1797897600,
      "sourceUrl": "https://www.mangacopy.com/comic/kuweizhihuashangdeyanlei/chapter/adf75407-fdc6-11f1-a37d-fa163e02432f"
+    },
+    {
+     "id": "copy-07a82524-962a-11ef-8609-3f487b7d9a9a-2164888e-01b9-11f2-9b5f-fa163e02432f",
+     "source": "copymanga",
+     "sourceChapterId": "2164888e-01b9-11f2-9b5f-fa163e02432f",
+     "title": "第96話",
+     "titleHans": "第96话",
+     "order": 960,
+     "publishedAt": 1798329600,
+     "sourceUrl": "https://www.mangacopy.com/comic/kuweizhihuashangdeyanlei/chapter/2164888e-01b9-11f2-9b5f-fa163e02432f"
+    },
+    {
+     "id": "copy-07a82524-962a-11ef-8609-3f487b7d9a9a-5c9ee970-0260-11f2-a720-fa163e02432f",
+     "source": "copymanga",
+     "sourceChapterId": "5c9ee970-0260-11f2-a720-fa163e02432f",
+     "title": "第97話",
+     "titleHans": "第97话",
+     "order": 970,
+     "publishedAt": 1798416000,
+     "sourceUrl": "https://www.mangacopy.com/comic/kuweizhihuashangdeyanlei/chapter/5c9ee970-0260-11f2-a720-fa163e02432f"
+    },
+    {
+     "id": "copy-07a82524-962a-11ef-8609-3f487b7d9a9a-6076cc9b-0260-11f2-8788-fa163e02432f",
+     "source": "copymanga",
+     "sourceChapterId": "6076cc9b-0260-11f2-8788-fa163e02432f",
+     "title": "第98話",
+     "titleHans": "第98话",
+     "order": 980,
+     "publishedAt": 1798416000,
+     "sourceUrl": "https://www.mangacopy.com/comic/kuweizhihuashangdeyanlei/chapter/6076cc9b-0260-11f2-8788-fa163e02432f"
+    },
+    {
+     "id": "copy-07a82524-962a-11ef-8609-3f487b7d9a9a-6bcc5892-0260-11f2-a452-fa163e02432f",
+     "source": "copymanga",
+     "sourceChapterId": "6bcc5892-0260-11f2-a452-fa163e02432f",
+     "title": "第99話",
+     "titleHans": "第99话",
+     "order": 990,
+     "publishedAt": 1798416000,
+     "sourceUrl": "https://www.mangacopy.com/comic/kuweizhihuashangdeyanlei/chapter/6bcc5892-0260-11f2-a452-fa163e02432f"
+    },
+    {
+     "id": "copy-07a82524-962a-11ef-8609-3f487b7d9a9a-789bc473-0260-11f2-aa6e-fa163e02432f",
+     "source": "copymanga",
+     "sourceChapterId": "789bc473-0260-11f2-aa6e-fa163e02432f",
+     "title": "第100話",
+     "titleHans": "第100话",
+     "order": 1000,
+     "publishedAt": 1798416000,
+     "sourceUrl": "https://www.mangacopy.com/comic/kuweizhihuashangdeyanlei/chapter/789bc473-0260-11f2-aa6e-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-98c65154-55dd-11e9-bd20-00163e0ca5bd",
@@ -74235,7 +75544,7 @@
    "coverUrl": "https://sc.mangafunb.fun/c/chongjingchengweimofashaonv/cover/1743132040.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/chongjingchengweimofashaonv",
    "mode": "L1",
-   "hot": 22117083,
+   "hot": 22131708,
    "lastUpdatedAt": 1798243200,
    "latestChapter": "第69話",
    "chapters": [
@@ -75170,7 +76479,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/chongjingchengweimofashaonv/chapter/9a4310b3-0104-11f2-83b0-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-b58f15e6-c6e5-11e8-87e1-024352452ce0",
@@ -75205,7 +76514,7 @@
    "coverUrl": "https://sg.mangafunb.fun/g/grandblue/cover/1773281570.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/grandblue",
    "mode": "L1",
-   "hot": 21591529,
+   "hot": 21605198,
    "lastUpdatedAt": 1796947200,
    "latestChapter": "番外21",
    "chapters": [
@@ -76450,7 +77759,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/grandblue/chapter/44f70660-f572-11f1-b3df-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-4fe97cca-7aae-11eb-b7f8-00163e0ca5bd",
@@ -76481,7 +77790,7 @@
    "coverUrl": "https://sl.mangafunb.fun/l/luchudaoyan/cover/1735216214.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/luchudaoyan",
    "mode": "L1",
-   "hot": 21541307,
+   "hot": 21545288,
    "lastUpdatedAt": 1751155200,
    "latestChapter": "第81.2話",
    "chapters": [
@@ -77846,7 +79155,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/luchudaoyan/chapter/fd754f14-548a-11f0-bfcd-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-829f21fe-c386-11ea-b77d-00163e0ca5bd",
@@ -77877,7 +79186,7 @@
    "coverUrl": "https://sg.mangafunb.fun/g/guaishou8hao/cover/1651163222.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/guaishou8hao",
    "mode": "L1",
-   "hot": 21364069,
+   "hot": 21365999,
    "lastUpdatedAt": 1753488000,
    "latestChapter": "最終話",
    "chapters": [
@@ -79332,7 +80641,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/guaishou8hao/chapter/b0570e27-69fd-11f0-88b8-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-4b7d22a6-9b85-11e8-b9c1-c8ff287e7c9d",
@@ -79370,7 +80679,7 @@
    "coverUrl": "https://sh.mangafunb.fun/h/huifushushidechonglairensheng/cover/1716262867.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/huifushushidechonglairensheng",
    "mode": "L1",
-   "hot": 21303477,
+   "hot": 21308061,
    "lastUpdatedAt": 1795737600,
    "latestChapter": "第81.2話",
    "chapters": [
@@ -81195,7 +82504,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/huifushushidechonglairensheng/chapter/051f5f68-ea36-11f1-9cd2-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-56ad4466-89c3-11ee-9326-55b00c27fb36",
@@ -81228,7 +82537,7 @@
    "coverUrl": "https://sz.mangafunb.fun/z/zswcqjsddzboss/cover/1758090517.jpeg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/zswcqjsddzboss",
    "mode": "L1",
-   "hot": 21160480,
+   "hot": 21166515,
    "lastUpdatedAt": 1792713600,
    "latestChapter": "第33.5話",
    "chapters": [
@@ -83003,7 +84312,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/zswcqjsddzboss/chapter/dd362d52-ce86-11f1-bb0d-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-49826f44-91be-11ed-8e2f-024352452ce0",
@@ -83033,7 +84342,7 @@
    "coverUrl": "https://sw.mangafunb.fun/w/wugenzhishu/cover/1673448198.jfif.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/wugenzhishu",
    "mode": "L1",
-   "hot": 21058453,
+   "hot": 21066049,
    "lastUpdatedAt": 1796515200,
    "latestChapter": "第110話",
    "chapters": [
@@ -84188,7 +85497,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/wugenzhishu/chapter/dfc4ee8b-f0c6-11f1-a4e8-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-40ccd990-d2f8-11e8-98e8-00163e0ca5bd",
@@ -84219,7 +85528,7 @@
    "coverUrl": "https://sb.mangafunb.fun/b/beicandeqilingzhe/cover/1689905312.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/beicandeqilingzhe",
    "mode": "L1",
-   "hot": 20755990,
+   "hot": 20760872,
    "lastUpdatedAt": 1683936000,
    "latestChapter": "19卷番外篇",
    "chapters": [
@@ -86594,7 +87903,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/beicandeqilingzhe/chapter/45f57448-f0ef-11ed-a155-024352452ce0"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-505fa832-b910-11eb-b490-024352452ce0",
@@ -86627,7 +87936,7 @@
    "coverUrl": "https://sg.mangafunb.fun/g/gjdqywhq/cover/1651530106.webp.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/gjdqywhq",
    "mode": "L1",
-   "hot": 19903243,
+   "hot": 19907708,
    "lastUpdatedAt": 1622592000,
    "latestChapter": "番外11",
    "chapters": [
@@ -88222,7 +89531,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/gjdqywhq/chapter/a84ec7fc-c348-11eb-b9ed-024352452ce0"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-da90c8e6-c586-11ec-8361-024352452ce0",
@@ -88257,7 +89566,7 @@
    "coverUrl": "https://sn.mangafunb.fun/n/naoodngxueshenghui/cover/1795319255.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/naoodngxueshenghui",
    "mode": "L1",
-   "hot": 19353322,
+   "hot": 19443098,
    "lastUpdatedAt": 1798243200,
    "latestChapter": "第195話",
    "chapters": [
@@ -90692,7 +92001,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/naoodngxueshenghui/chapter/e4789ce7-0103-11f2-9215-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-fc0ff401-3f60-11f0-87ae-fa163e02432f",
@@ -90721,7 +92030,7 @@
    "coverUrl": "https://ss.mangafunb.fun/s/sqdcmnn/cover/1748834622.JPEG.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/sqdcmnn",
    "mode": "L1",
-   "hot": 19201495,
+   "hot": 19218743,
    "lastUpdatedAt": 1776211200,
    "latestChapter": "外傳第9話(完結)",
    "chapters": [
@@ -91316,7 +92625,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/sqdcmnn/chapter/0e907e94-386b-11f1-be4b-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-980c2fac-abbb-11e9-8ef8-024352452ce0",
@@ -91347,7 +92656,7 @@
    "coverUrl": "https://sg.mangafunb.fun/g/gengyinrenouzhuiruaihe/cover/1651430635.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/gengyinrenouzhuiruaihe",
    "mode": "L1",
-   "hot": 18731870,
+   "hot": 18737119,
    "lastUpdatedAt": 1752278400,
    "latestChapter": "番外篇",
    "chapters": [
@@ -92622,7 +93931,493 @@
      "sourceUrl": "https://www.mangacopy.com/comic/gengyinrenouzhuiruaihe/chapter/3253ad31-5ed2-11f0-b899-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
+  },
+  {
+   "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0",
+   "slug": "copy-shifubangwotiaolezhangfuhouxuanren",
+   "source": "copymanga",
+   "sourceName": "拷貝漫畫",
+   "externalId": "2871b48c-0429-11ec-a72f-024352452ce0",
+   "externalKey": "shifubangwotiaolezhangfuhouxuanren",
+   "title": "師父幫我挑了丈夫候選人",
+   "titleHans": "师父帮我挑了丈夫候选人",
+   "aliases": [
+    "師父幫我挑了丈夫候選人"
+   ],
+   "author": "두근",
+   "authorHans": "두근",
+   "status": "completed",
+   "statusLabel": "已完結",
+   "tags": [
+    "愛情",
+    "TL"
+   ],
+   "tagsHans": [
+    "爱情",
+    "TL"
+   ],
+   "description": "初次見到師父時，我還在襁褓之中。對出身孤兒院的我，師父說他與我的父母是舊友，因此收留了我。 在師父的愛與照護之下我逐漸長大，原本打算等到自己成年就和師父告白，馬上舉行結婚儀式…然而在我成人式那天師父卻消失了。 惶惶不安過了五年之後終於收到師父的來信，信上卻寫道： 「其實這五年來，我一直在挑選你的丈夫候選人。」 為了總有一天會回來的師父守著店門，沒想到先等來的卻是其他男人?! 師父，你快點回家吧！",
+   "descriptionHans": "初次见到师父时，我还在襁褓之中。对出身孤儿院的我，师父说他与我的父母是旧友，因此收留了我。 在师父的爱与照护之下我逐渐长大，原本打算等到自己成年就和师父告白，马上举行结婚仪式…然而在我成人式那天师父却消失了。 惶惶不安过了五年之后终于收到师父的来信，信上却写道： 「其实这五年来，我一直在挑选你的丈夫候选人。」 为了总有一天会回来的师父守着店门，没想到先等来的却是其他男人?! 师父，你快点回家吧！",
+   "coverUrl": "https://ss.mangafunb.fun/s/shifubangwotiaolezhangfuhouxuanren/cover/1652868963.jpg.328x422.jpg",
+   "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren",
+   "mode": "L1",
+   "hot": 18620054,
+   "lastUpdatedAt": 1758153600,
+   "latestChapter": "外傳05",
+   "chapters": [
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-359bf898-0429-11ec-a72f-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "359bf898-0429-11ec-a72f-024352452ce0",
+     "title": "序章",
+     "titleHans": "序章",
+     "order": 5,
+     "publishedAt": 1629676800,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/359bf898-0429-11ec-a72f-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-e6ff2be0-07fe-11ec-aa85-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "e6ff2be0-07fe-11ec-aa85-024352452ce0",
+     "title": "第01話",
+     "titleHans": "第01话",
+     "order": 10,
+     "publishedAt": 1630108800,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/e6ff2be0-07fe-11ec-aa85-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-f04eb706-07fe-11ec-aa85-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "f04eb706-07fe-11ec-aa85-024352452ce0",
+     "title": "第02話",
+     "titleHans": "第02话",
+     "order": 20,
+     "publishedAt": 1630108800,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/f04eb706-07fe-11ec-aa85-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-f8b0464e-07fe-11ec-aa85-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "f8b0464e-07fe-11ec-aa85-024352452ce0",
+     "title": "第03話",
+     "titleHans": "第03话",
+     "order": 30,
+     "publishedAt": 1630108800,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/f8b0464e-07fe-11ec-aa85-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-6926c850-0870-11ec-aac9-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "6926c850-0870-11ec-aac9-024352452ce0",
+     "title": "第04話",
+     "titleHans": "第04话",
+     "order": 41,
+     "publishedAt": 1630195200,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/6926c850-0870-11ec-aac9-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-cb67e91e-09f5-11ec-ac69-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "cb67e91e-09f5-11ec-ac69-024352452ce0",
+     "title": "第05話",
+     "titleHans": "第05话",
+     "order": 51,
+     "publishedAt": 1630368000,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/cb67e91e-09f5-11ec-ac69-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-d9c20256-09f5-11ec-ac69-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "d9c20256-09f5-11ec-ac69-024352452ce0",
+     "title": "第06話",
+     "titleHans": "第06话",
+     "order": 60,
+     "publishedAt": 1630368000,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/d9c20256-09f5-11ec-ac69-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-5c807676-0b7e-11ec-ada3-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "5c807676-0b7e-11ec-ada3-024352452ce0",
+     "title": "第07話",
+     "titleHans": "第07话",
+     "order": 70,
+     "publishedAt": 1630540800,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/5c807676-0b7e-11ec-ada3-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-f6a562c8-167f-11ec-b56a-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "f6a562c8-167f-11ec-b56a-024352452ce0",
+     "title": "第08話",
+     "titleHans": "第08话",
+     "order": 80,
+     "publishedAt": 1631750400,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/f6a562c8-167f-11ec-b56a-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-b05f2f60-2129-11ec-bf87-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "b05f2f60-2129-11ec-bf87-024352452ce0",
+     "title": "第09話",
+     "titleHans": "第09话",
+     "order": 90,
+     "publishedAt": 1632873600,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/b05f2f60-2129-11ec-bf87-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-ab842456-2966-11ec-84ff-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "ab842456-2966-11ec-84ff-024352452ce0",
+     "title": "第10話",
+     "titleHans": "第10话",
+     "order": 100,
+     "publishedAt": 1633824000,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/ab842456-2966-11ec-84ff-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-c9b87cec-3695-11ec-8dc0-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "c9b87cec-3695-11ec-8dc0-024352452ce0",
+     "title": "第11話",
+     "titleHans": "第11话",
+     "order": 110,
+     "publishedAt": 1635292800,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/c9b87cec-3695-11ec-8dc0-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-2bb6b30e-39b2-11ec-8fa6-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "2bb6b30e-39b2-11ec-8fa6-024352452ce0",
+     "title": "第12話",
+     "titleHans": "第12话",
+     "order": 120,
+     "publishedAt": 1635638400,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/2bb6b30e-39b2-11ec-8fa6-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-d160a080-5398-11ec-a532-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "d160a080-5398-11ec-a532-024352452ce0",
+     "title": "第13話",
+     "titleHans": "第13话",
+     "order": 130,
+     "publishedAt": 1638489600,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/d160a080-5398-11ec-a532-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-c9fefc84-7953-11ec-9e37-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "c9fefc84-7953-11ec-9e37-024352452ce0",
+     "title": "第14話",
+     "titleHans": "第14话",
+     "order": 140,
+     "publishedAt": 1642636800,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/c9fefc84-7953-11ec-9e37-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-b6f37384-b582-11ec-8f0c-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "b6f37384-b582-11ec-8f0c-024352452ce0",
+     "title": "第15話",
+     "titleHans": "第15话",
+     "order": 150,
+     "publishedAt": 1649203200,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/b6f37384-b582-11ec-8f0c-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-97c3fb6e-ba00-11ec-96f4-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "97c3fb6e-ba00-11ec-96f4-024352452ce0",
+     "title": "第16話",
+     "titleHans": "第16话",
+     "order": 160,
+     "publishedAt": 1649721600,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/97c3fb6e-ba00-11ec-96f4-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-94e04182-bc5d-11ec-99a7-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "94e04182-bc5d-11ec-99a7-024352452ce0",
+     "title": "第17話",
+     "titleHans": "第17话",
+     "order": 170,
+     "publishedAt": 1649980800,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/94e04182-bc5d-11ec-99a7-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-6c6dae26-beb3-11ec-9c89-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "6c6dae26-beb3-11ec-9c89-024352452ce0",
+     "title": "第18話",
+     "titleHans": "第18话",
+     "order": 180,
+     "publishedAt": 1650240000,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/6c6dae26-beb3-11ec-9c89-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-7275aa5e-c1d2-11ec-9f8a-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "7275aa5e-c1d2-11ec-9f8a-024352452ce0",
+     "title": "第19話",
+     "titleHans": "第19话",
+     "order": 190,
+     "publishedAt": 1650585600,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/7275aa5e-c1d2-11ec-9f8a-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-1fb25d1e-2382-11ed-a56f-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "1fb25d1e-2382-11ed-a56f-024352452ce0",
+     "title": "第20話",
+     "titleHans": "第20话",
+     "order": 200,
+     "publishedAt": 1661299200,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/1fb25d1e-2382-11ed-a56f-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-40539162-2a2d-11ed-aaf9-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "40539162-2a2d-11ed-aaf9-024352452ce0",
+     "title": "第21話",
+     "titleHans": "第21话",
+     "order": 210,
+     "publishedAt": 1662076800,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/40539162-2a2d-11ed-aaf9-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-e45db95e-2dd9-11ed-adef-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "e45db95e-2dd9-11ed-adef-024352452ce0",
+     "title": "第22話",
+     "titleHans": "第22话",
+     "order": 220,
+     "publishedAt": 1662422400,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/e45db95e-2dd9-11ed-adef-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-4b5f4c74-4e2a-11ed-894f-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "4b5f4c74-4e2a-11ed-894f-024352452ce0",
+     "title": "第23話",
+     "titleHans": "第23话",
+     "order": 230,
+     "publishedAt": 1665964800,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/4b5f4c74-4e2a-11ed-894f-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-512ec134-4e2a-11ed-894f-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "512ec134-4e2a-11ed-894f-024352452ce0",
+     "title": "第24話",
+     "titleHans": "第24话",
+     "order": 240,
+     "publishedAt": 1665964800,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/512ec134-4e2a-11ed-894f-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-53d4ecf4-545d-11ed-8f8c-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "53d4ecf4-545d-11ed-8f8c-024352452ce0",
+     "title": "第25話",
+     "titleHans": "第25话",
+     "order": 250,
+     "publishedAt": 1666656000,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/53d4ecf4-545d-11ed-8f8c-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-799d0efe-8585-11ed-85fe-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "799d0efe-8585-11ed-85fe-024352452ce0",
+     "title": "第26話",
+     "titleHans": "第26话",
+     "order": 260,
+     "publishedAt": 1672099200,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/799d0efe-8585-11ed-85fe-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-7e91acbc-8585-11ed-85fe-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "7e91acbc-8585-11ed-85fe-024352452ce0",
+     "title": "第27話",
+     "titleHans": "第27话",
+     "order": 270,
+     "publishedAt": 1672099200,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/7e91acbc-8585-11ed-85fe-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-8373870a-8585-11ed-85fe-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "8373870a-8585-11ed-85fe-024352452ce0",
+     "title": "第28話",
+     "titleHans": "第28话",
+     "order": 280,
+     "publishedAt": 1672099200,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/8373870a-8585-11ed-85fe-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-881c41ac-8585-11ed-85fe-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "881c41ac-8585-11ed-85fe-024352452ce0",
+     "title": "第29話",
+     "titleHans": "第29话",
+     "order": 290,
+     "publishedAt": 1672099200,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/881c41ac-8585-11ed-85fe-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-19df4ef6-b702-11ed-a710-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "19df4ef6-b702-11ed-a710-024352452ce0",
+     "title": "第30話",
+     "titleHans": "第30话",
+     "order": 300,
+     "publishedAt": 1677542400,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/19df4ef6-b702-11ed-a710-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-270d7b34-b702-11ed-a710-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "270d7b34-b702-11ed-a710-024352452ce0",
+     "title": "第31話",
+     "titleHans": "第31话",
+     "order": 310,
+     "publishedAt": 1677542400,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/270d7b34-b702-11ed-a710-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-2b18f406-b702-11ed-a710-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "2b18f406-b702-11ed-a710-024352452ce0",
+     "title": "第32話",
+     "titleHans": "第32话",
+     "order": 320,
+     "publishedAt": 1677542400,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/2b18f406-b702-11ed-a710-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-2f16d7da-b702-11ed-a710-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "2f16d7da-b702-11ed-a710-024352452ce0",
+     "title": "第33話",
+     "titleHans": "第33话",
+     "order": 330,
+     "publishedAt": 1677542400,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/2f16d7da-b702-11ed-a710-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-32f7b4dc-b702-11ed-a710-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "32f7b4dc-b702-11ed-a710-024352452ce0",
+     "title": "第34話",
+     "titleHans": "第34话",
+     "order": 340,
+     "publishedAt": 1677542400,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/32f7b4dc-b702-11ed-a710-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-377d2f78-b702-11ed-a710-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "377d2f78-b702-11ed-a710-024352452ce0",
+     "title": "第35話",
+     "titleHans": "第35话",
+     "order": 350,
+     "publishedAt": 1677542400,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/377d2f78-b702-11ed-a710-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-cfc5a2da-c137-11ed-abea-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "cfc5a2da-c137-11ed-abea-024352452ce0",
+     "title": "第36話",
+     "titleHans": "第36话",
+     "order": 360,
+     "publishedAt": 1678665600,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/cfc5a2da-c137-11ed-abea-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-d47a1b44-c137-11ed-abea-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "d47a1b44-c137-11ed-abea-024352452ce0",
+     "title": "第37話",
+     "titleHans": "第37话",
+     "order": 370,
+     "publishedAt": 1678665600,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/d47a1b44-c137-11ed-abea-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-da55f1be-c137-11ed-abea-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "da55f1be-c137-11ed-abea-024352452ce0",
+     "title": "第38話",
+     "titleHans": "第38话",
+     "order": 380,
+     "publishedAt": 1678665600,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/da55f1be-c137-11ed-abea-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-e02113c6-c137-11ed-abea-024352452ce0",
+     "source": "copymanga",
+     "sourceChapterId": "e02113c6-c137-11ed-abea-024352452ce0",
+     "title": "第39話",
+     "titleHans": "第39话",
+     "order": 390,
+     "publishedAt": 1678665600,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/e02113c6-c137-11ed-abea-024352452ce0"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-f8d04a5c-0090-11ee-a683-d3d228a76de6",
+     "source": "copymanga",
+     "sourceChapterId": "f8d04a5c-0090-11ee-a683-d3d228a76de6",
+     "title": "第40話",
+     "titleHans": "第40话",
+     "order": 400,
+     "publishedAt": 1685577600,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/f8d04a5c-0090-11ee-a683-d3d228a76de6"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-fe0ec746-0090-11ee-a683-d3d228a76de6",
+     "source": "copymanga",
+     "sourceChapterId": "fe0ec746-0090-11ee-a683-d3d228a76de6",
+     "title": "後記",
+     "titleHans": "后记",
+     "order": 410,
+     "publishedAt": 1685577600,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/fe0ec746-0090-11ee-a683-d3d228a76de6"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-e823913d-93e6-11f0-96d3-fa163e02432f",
+     "source": "copymanga",
+     "sourceChapterId": "e823913d-93e6-11f0-96d3-fa163e02432f",
+     "title": "外傳01",
+     "titleHans": "外传01",
+     "order": 411,
+     "publishedAt": 1758153600,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/e823913d-93e6-11f0-96d3-fa163e02432f"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-fcdfa69d-93e6-11f0-9c86-fa163e02432f",
+     "source": "copymanga",
+     "sourceChapterId": "fcdfa69d-93e6-11f0-9c86-fa163e02432f",
+     "title": "外傳02",
+     "titleHans": "外传02",
+     "order": 412,
+     "publishedAt": 1758153600,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/fcdfa69d-93e6-11f0-9c86-fa163e02432f"
+    },
+    {
+     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-0262b9e0-93e7-11f0-8317-fa163e02432f",
+     "source": "copymanga",
+     "sourceChapterId": "0262b9e0-93e7-11f0-8317-fa163e02432f",
+     "title": "外傳05",
+     "titleHans": "外传05",
+     "order": 415,
+     "publishedAt": 1758153600,
+     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/0262b9e0-93e7-11f0-8317-fa163e02432f"
+    }
+   ],
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-9437d9ee-e5d9-11eb-8f59-024352452ce0",
@@ -92655,7 +94450,7 @@
    "coverUrl": "https://sw.mangafunb.fun/w/wlxsdfz/cover/1651536205.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/wlxsdfz",
    "mode": "L1",
-   "hot": 18616446,
+   "hot": 18619732,
    "lastUpdatedAt": 1786492800,
    "latestChapter": "第279話",
    "chapters": [
@@ -95450,493 +97245,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/wlxsdfz/chapter/c9360a8c-95aa-11f1-bae6-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
-  },
-  {
-   "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0",
-   "slug": "copy-shifubangwotiaolezhangfuhouxuanren",
-   "source": "copymanga",
-   "sourceName": "拷貝漫畫",
-   "externalId": "2871b48c-0429-11ec-a72f-024352452ce0",
-   "externalKey": "shifubangwotiaolezhangfuhouxuanren",
-   "title": "師父幫我挑了丈夫候選人",
-   "titleHans": "师父帮我挑了丈夫候选人",
-   "aliases": [
-    "師父幫我挑了丈夫候選人"
-   ],
-   "author": "두근",
-   "authorHans": "두근",
-   "status": "completed",
-   "statusLabel": "已完結",
-   "tags": [
-    "愛情",
-    "TL"
-   ],
-   "tagsHans": [
-    "爱情",
-    "TL"
-   ],
-   "description": "初次見到師父時，我還在襁褓之中。對出身孤兒院的我，師父說他與我的父母是舊友，因此收留了我。 在師父的愛與照護之下我逐漸長大，原本打算等到自己成年就和師父告白，馬上舉行結婚儀式…然而在我成人式那天師父卻消失了。 惶惶不安過了五年之後終於收到師父的來信，信上卻寫道： 「其實這五年來，我一直在挑選你的丈夫候選人。」 為了總有一天會回來的師父守著店門，沒想到先等來的卻是其他男人?! 師父，你快點回家吧！",
-   "descriptionHans": "初次见到师父时，我还在襁褓之中。对出身孤儿院的我，师父说他与我的父母是旧友，因此收留了我。 在师父的爱与照护之下我逐渐长大，原本打算等到自己成年就和师父告白，马上举行结婚仪式…然而在我成人式那天师父却消失了。 惶惶不安过了五年之后终于收到师父的来信，信上却写道： 「其实这五年来，我一直在挑选你的丈夫候选人。」 为了总有一天会回来的师父守着店门，没想到先等来的却是其他男人?! 师父，你快点回家吧！",
-   "coverUrl": "https://ss.mangafunb.fun/s/shifubangwotiaolezhangfuhouxuanren/cover/1652868963.jpg.328x422.jpg",
-   "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren",
-   "mode": "L1",
-   "hot": 18615047,
-   "lastUpdatedAt": 1758153600,
-   "latestChapter": "外傳05",
-   "chapters": [
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-359bf898-0429-11ec-a72f-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "359bf898-0429-11ec-a72f-024352452ce0",
-     "title": "序章",
-     "titleHans": "序章",
-     "order": 5,
-     "publishedAt": 1629676800,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/359bf898-0429-11ec-a72f-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-e6ff2be0-07fe-11ec-aa85-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "e6ff2be0-07fe-11ec-aa85-024352452ce0",
-     "title": "第01話",
-     "titleHans": "第01话",
-     "order": 10,
-     "publishedAt": 1630108800,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/e6ff2be0-07fe-11ec-aa85-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-f04eb706-07fe-11ec-aa85-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "f04eb706-07fe-11ec-aa85-024352452ce0",
-     "title": "第02話",
-     "titleHans": "第02话",
-     "order": 20,
-     "publishedAt": 1630108800,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/f04eb706-07fe-11ec-aa85-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-f8b0464e-07fe-11ec-aa85-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "f8b0464e-07fe-11ec-aa85-024352452ce0",
-     "title": "第03話",
-     "titleHans": "第03话",
-     "order": 30,
-     "publishedAt": 1630108800,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/f8b0464e-07fe-11ec-aa85-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-6926c850-0870-11ec-aac9-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "6926c850-0870-11ec-aac9-024352452ce0",
-     "title": "第04話",
-     "titleHans": "第04话",
-     "order": 41,
-     "publishedAt": 1630195200,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/6926c850-0870-11ec-aac9-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-cb67e91e-09f5-11ec-ac69-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "cb67e91e-09f5-11ec-ac69-024352452ce0",
-     "title": "第05話",
-     "titleHans": "第05话",
-     "order": 51,
-     "publishedAt": 1630368000,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/cb67e91e-09f5-11ec-ac69-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-d9c20256-09f5-11ec-ac69-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "d9c20256-09f5-11ec-ac69-024352452ce0",
-     "title": "第06話",
-     "titleHans": "第06话",
-     "order": 60,
-     "publishedAt": 1630368000,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/d9c20256-09f5-11ec-ac69-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-5c807676-0b7e-11ec-ada3-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "5c807676-0b7e-11ec-ada3-024352452ce0",
-     "title": "第07話",
-     "titleHans": "第07话",
-     "order": 70,
-     "publishedAt": 1630540800,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/5c807676-0b7e-11ec-ada3-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-f6a562c8-167f-11ec-b56a-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "f6a562c8-167f-11ec-b56a-024352452ce0",
-     "title": "第08話",
-     "titleHans": "第08话",
-     "order": 80,
-     "publishedAt": 1631750400,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/f6a562c8-167f-11ec-b56a-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-b05f2f60-2129-11ec-bf87-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "b05f2f60-2129-11ec-bf87-024352452ce0",
-     "title": "第09話",
-     "titleHans": "第09话",
-     "order": 90,
-     "publishedAt": 1632873600,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/b05f2f60-2129-11ec-bf87-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-ab842456-2966-11ec-84ff-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "ab842456-2966-11ec-84ff-024352452ce0",
-     "title": "第10話",
-     "titleHans": "第10话",
-     "order": 100,
-     "publishedAt": 1633824000,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/ab842456-2966-11ec-84ff-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-c9b87cec-3695-11ec-8dc0-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "c9b87cec-3695-11ec-8dc0-024352452ce0",
-     "title": "第11話",
-     "titleHans": "第11话",
-     "order": 110,
-     "publishedAt": 1635292800,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/c9b87cec-3695-11ec-8dc0-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-2bb6b30e-39b2-11ec-8fa6-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "2bb6b30e-39b2-11ec-8fa6-024352452ce0",
-     "title": "第12話",
-     "titleHans": "第12话",
-     "order": 120,
-     "publishedAt": 1635638400,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/2bb6b30e-39b2-11ec-8fa6-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-d160a080-5398-11ec-a532-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "d160a080-5398-11ec-a532-024352452ce0",
-     "title": "第13話",
-     "titleHans": "第13话",
-     "order": 130,
-     "publishedAt": 1638489600,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/d160a080-5398-11ec-a532-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-c9fefc84-7953-11ec-9e37-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "c9fefc84-7953-11ec-9e37-024352452ce0",
-     "title": "第14話",
-     "titleHans": "第14话",
-     "order": 140,
-     "publishedAt": 1642636800,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/c9fefc84-7953-11ec-9e37-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-b6f37384-b582-11ec-8f0c-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "b6f37384-b582-11ec-8f0c-024352452ce0",
-     "title": "第15話",
-     "titleHans": "第15话",
-     "order": 150,
-     "publishedAt": 1649203200,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/b6f37384-b582-11ec-8f0c-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-97c3fb6e-ba00-11ec-96f4-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "97c3fb6e-ba00-11ec-96f4-024352452ce0",
-     "title": "第16話",
-     "titleHans": "第16话",
-     "order": 160,
-     "publishedAt": 1649721600,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/97c3fb6e-ba00-11ec-96f4-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-94e04182-bc5d-11ec-99a7-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "94e04182-bc5d-11ec-99a7-024352452ce0",
-     "title": "第17話",
-     "titleHans": "第17话",
-     "order": 170,
-     "publishedAt": 1649980800,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/94e04182-bc5d-11ec-99a7-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-6c6dae26-beb3-11ec-9c89-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "6c6dae26-beb3-11ec-9c89-024352452ce0",
-     "title": "第18話",
-     "titleHans": "第18话",
-     "order": 180,
-     "publishedAt": 1650240000,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/6c6dae26-beb3-11ec-9c89-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-7275aa5e-c1d2-11ec-9f8a-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "7275aa5e-c1d2-11ec-9f8a-024352452ce0",
-     "title": "第19話",
-     "titleHans": "第19话",
-     "order": 190,
-     "publishedAt": 1650585600,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/7275aa5e-c1d2-11ec-9f8a-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-1fb25d1e-2382-11ed-a56f-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "1fb25d1e-2382-11ed-a56f-024352452ce0",
-     "title": "第20話",
-     "titleHans": "第20话",
-     "order": 200,
-     "publishedAt": 1661299200,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/1fb25d1e-2382-11ed-a56f-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-40539162-2a2d-11ed-aaf9-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "40539162-2a2d-11ed-aaf9-024352452ce0",
-     "title": "第21話",
-     "titleHans": "第21话",
-     "order": 210,
-     "publishedAt": 1662076800,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/40539162-2a2d-11ed-aaf9-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-e45db95e-2dd9-11ed-adef-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "e45db95e-2dd9-11ed-adef-024352452ce0",
-     "title": "第22話",
-     "titleHans": "第22话",
-     "order": 220,
-     "publishedAt": 1662422400,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/e45db95e-2dd9-11ed-adef-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-4b5f4c74-4e2a-11ed-894f-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "4b5f4c74-4e2a-11ed-894f-024352452ce0",
-     "title": "第23話",
-     "titleHans": "第23话",
-     "order": 230,
-     "publishedAt": 1665964800,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/4b5f4c74-4e2a-11ed-894f-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-512ec134-4e2a-11ed-894f-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "512ec134-4e2a-11ed-894f-024352452ce0",
-     "title": "第24話",
-     "titleHans": "第24话",
-     "order": 240,
-     "publishedAt": 1665964800,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/512ec134-4e2a-11ed-894f-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-53d4ecf4-545d-11ed-8f8c-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "53d4ecf4-545d-11ed-8f8c-024352452ce0",
-     "title": "第25話",
-     "titleHans": "第25话",
-     "order": 250,
-     "publishedAt": 1666656000,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/53d4ecf4-545d-11ed-8f8c-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-799d0efe-8585-11ed-85fe-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "799d0efe-8585-11ed-85fe-024352452ce0",
-     "title": "第26話",
-     "titleHans": "第26话",
-     "order": 260,
-     "publishedAt": 1672099200,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/799d0efe-8585-11ed-85fe-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-7e91acbc-8585-11ed-85fe-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "7e91acbc-8585-11ed-85fe-024352452ce0",
-     "title": "第27話",
-     "titleHans": "第27话",
-     "order": 270,
-     "publishedAt": 1672099200,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/7e91acbc-8585-11ed-85fe-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-8373870a-8585-11ed-85fe-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "8373870a-8585-11ed-85fe-024352452ce0",
-     "title": "第28話",
-     "titleHans": "第28话",
-     "order": 280,
-     "publishedAt": 1672099200,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/8373870a-8585-11ed-85fe-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-881c41ac-8585-11ed-85fe-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "881c41ac-8585-11ed-85fe-024352452ce0",
-     "title": "第29話",
-     "titleHans": "第29话",
-     "order": 290,
-     "publishedAt": 1672099200,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/881c41ac-8585-11ed-85fe-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-19df4ef6-b702-11ed-a710-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "19df4ef6-b702-11ed-a710-024352452ce0",
-     "title": "第30話",
-     "titleHans": "第30话",
-     "order": 300,
-     "publishedAt": 1677542400,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/19df4ef6-b702-11ed-a710-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-270d7b34-b702-11ed-a710-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "270d7b34-b702-11ed-a710-024352452ce0",
-     "title": "第31話",
-     "titleHans": "第31话",
-     "order": 310,
-     "publishedAt": 1677542400,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/270d7b34-b702-11ed-a710-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-2b18f406-b702-11ed-a710-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "2b18f406-b702-11ed-a710-024352452ce0",
-     "title": "第32話",
-     "titleHans": "第32话",
-     "order": 320,
-     "publishedAt": 1677542400,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/2b18f406-b702-11ed-a710-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-2f16d7da-b702-11ed-a710-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "2f16d7da-b702-11ed-a710-024352452ce0",
-     "title": "第33話",
-     "titleHans": "第33话",
-     "order": 330,
-     "publishedAt": 1677542400,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/2f16d7da-b702-11ed-a710-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-32f7b4dc-b702-11ed-a710-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "32f7b4dc-b702-11ed-a710-024352452ce0",
-     "title": "第34話",
-     "titleHans": "第34话",
-     "order": 340,
-     "publishedAt": 1677542400,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/32f7b4dc-b702-11ed-a710-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-377d2f78-b702-11ed-a710-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "377d2f78-b702-11ed-a710-024352452ce0",
-     "title": "第35話",
-     "titleHans": "第35话",
-     "order": 350,
-     "publishedAt": 1677542400,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/377d2f78-b702-11ed-a710-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-cfc5a2da-c137-11ed-abea-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "cfc5a2da-c137-11ed-abea-024352452ce0",
-     "title": "第36話",
-     "titleHans": "第36话",
-     "order": 360,
-     "publishedAt": 1678665600,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/cfc5a2da-c137-11ed-abea-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-d47a1b44-c137-11ed-abea-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "d47a1b44-c137-11ed-abea-024352452ce0",
-     "title": "第37話",
-     "titleHans": "第37话",
-     "order": 370,
-     "publishedAt": 1678665600,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/d47a1b44-c137-11ed-abea-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-da55f1be-c137-11ed-abea-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "da55f1be-c137-11ed-abea-024352452ce0",
-     "title": "第38話",
-     "titleHans": "第38话",
-     "order": 380,
-     "publishedAt": 1678665600,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/da55f1be-c137-11ed-abea-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-e02113c6-c137-11ed-abea-024352452ce0",
-     "source": "copymanga",
-     "sourceChapterId": "e02113c6-c137-11ed-abea-024352452ce0",
-     "title": "第39話",
-     "titleHans": "第39话",
-     "order": 390,
-     "publishedAt": 1678665600,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/e02113c6-c137-11ed-abea-024352452ce0"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-f8d04a5c-0090-11ee-a683-d3d228a76de6",
-     "source": "copymanga",
-     "sourceChapterId": "f8d04a5c-0090-11ee-a683-d3d228a76de6",
-     "title": "第40話",
-     "titleHans": "第40话",
-     "order": 400,
-     "publishedAt": 1685577600,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/f8d04a5c-0090-11ee-a683-d3d228a76de6"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-fe0ec746-0090-11ee-a683-d3d228a76de6",
-     "source": "copymanga",
-     "sourceChapterId": "fe0ec746-0090-11ee-a683-d3d228a76de6",
-     "title": "後記",
-     "titleHans": "后记",
-     "order": 410,
-     "publishedAt": 1685577600,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/fe0ec746-0090-11ee-a683-d3d228a76de6"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-e823913d-93e6-11f0-96d3-fa163e02432f",
-     "source": "copymanga",
-     "sourceChapterId": "e823913d-93e6-11f0-96d3-fa163e02432f",
-     "title": "外傳01",
-     "titleHans": "外传01",
-     "order": 411,
-     "publishedAt": 1758153600,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/e823913d-93e6-11f0-96d3-fa163e02432f"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-fcdfa69d-93e6-11f0-9c86-fa163e02432f",
-     "source": "copymanga",
-     "sourceChapterId": "fcdfa69d-93e6-11f0-9c86-fa163e02432f",
-     "title": "外傳02",
-     "titleHans": "外传02",
-     "order": 412,
-     "publishedAt": 1758153600,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/fcdfa69d-93e6-11f0-9c86-fa163e02432f"
-    },
-    {
-     "id": "copy-2871b48c-0429-11ec-a72f-024352452ce0-0262b9e0-93e7-11f0-8317-fa163e02432f",
-     "source": "copymanga",
-     "sourceChapterId": "0262b9e0-93e7-11f0-8317-fa163e02432f",
-     "title": "外傳05",
-     "titleHans": "外传05",
-     "order": 415,
-     "publishedAt": 1758153600,
-     "sourceUrl": "https://www.mangacopy.com/comic/shifubangwotiaolezhangfuhouxuanren/chapter/0262b9e0-93e7-11f0-8317-fa163e02432f"
-    }
-   ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-ba35470a-5b85-11eb-8549-024352452ce0",
@@ -95967,9 +97276,9 @@
    "coverUrl": "https://sn.mangafunb.fun/n/nanguameiye/cover/1728957412.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/nanguameiye",
    "mode": "L1",
-   "hot": 18451492,
-   "lastUpdatedAt": 1797206400,
-   "latestChapter": "第164話",
+   "hot": 18455079,
+   "lastUpdatedAt": 1798416000,
+   "latestChapter": "第165話",
    "chapters": [
     {
      "id": "copy-ba35470a-5b85-11eb-8549-024352452ce0-c68e4c90-5b85-11eb-8549-024352452ce0",
@@ -97520,9 +98829,19 @@
      "order": 1640,
      "publishedAt": 1797206400,
      "sourceUrl": "https://www.mangacopy.com/comic/nanguameiye/chapter/6c5246f5-f733-11f1-af1a-fa163e02432f"
+    },
+    {
+     "id": "copy-ba35470a-5b85-11eb-8549-024352452ce0-c259da93-0216-11f2-a6f3-fa163e02432f",
+     "source": "copymanga",
+     "sourceChapterId": "c259da93-0216-11f2-a6f3-fa163e02432f",
+     "title": "第165話",
+     "titleHans": "第165话",
+     "order": 1650,
+     "publishedAt": 1798416000,
+     "sourceUrl": "https://www.mangacopy.com/comic/nanguameiye/chapter/c259da93-0216-11f2-a6f3-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-9d301b16-c77c-11e8-87ed-024352452ce0",
@@ -97555,7 +98874,7 @@
    "coverUrl": "https://sy.mangafunb.fun/y/yinyudao/cover/1792373880.webp.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/yinyudao",
    "mode": "L1",
-   "hot": 18348714,
+   "hot": 18350585,
    "lastUpdatedAt": 1795305600,
    "latestChapter": "單行本151話",
    "chapters": [
@@ -100650,7 +101969,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/yinyudao/chapter/131446d7-e673-11f1-9f21-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-1129afd6-3218-11ee-bac4-d3d228a76de6",
@@ -100684,7 +102003,7 @@
    "coverUrl": "https://sd.mangafunb.fun/d/DarkFal/cover/1691079142.webp.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/darkfal",
    "mode": "L1",
-   "hot": 18329157,
+   "hot": 18334368,
    "lastUpdatedAt": 1774224000,
    "latestChapter": "外傳8",
    "chapters": [
@@ -101669,7 +102988,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/darkfal/chapter/8b9c67bb-26cc-11f1-8f09-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-b96f5aae-9df0-11ed-9501-024352452ce0",
@@ -101702,7 +103021,7 @@
    "coverUrl": "https://sb.mangafunb.fun/b/badthinkindiary/cover/1674789274.png.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/badthinkindiary",
    "mode": "L1",
-   "hot": 17817244,
+   "hot": 17823863,
    "lastUpdatedAt": 1700179200,
    "latestChapter": "後記",
    "chapters": [
@@ -102327,7 +103646,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/badthinkindiary/chapter/be873c88-854d-11ee-90bb-55b00c27fb36"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-92c15172-52e2-11ed-8e25-024352452ce0",
@@ -102356,7 +103675,7 @@
    "coverUrl": "https://ss.mangafunb.fun/s/SUMIAO/cover/1666536859.jfif.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/SUMIAO",
    "mode": "L1",
-   "hot": 17718252,
+   "hot": 17720969,
    "lastUpdatedAt": 1773964800,
    "latestChapter": "AU外傳 06",
    "chapters": [
@@ -103861,7 +105180,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/SUMIAO/chapter/f42091d6-2427-11f1-b3c1-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-fdfa590c-f69a-11eb-9a8a-024352452ce0",
@@ -103892,7 +105211,7 @@
    "coverUrl": "https://sx.mangafunb.fun/x/xianjin/cover/1667868150.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/xianjin",
    "mode": "L1",
-   "hot": 17343238,
+   "hot": 17351129,
    "lastUpdatedAt": 1721606400,
    "latestChapter": "後記",
    "chapters": [
@@ -105937,7 +107256,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/xianjin/chapter/405503de-47fa-11ef-9cb1-3f487b7d9a9a"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-6bfd4db8-7496-11ed-b74d-024352452ce0",
@@ -105966,7 +107285,7 @@
    "coverUrl": "https://sz.mangafunb.fun/z/zuijiashipu/cover/1692874597.JPG.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/zuijiashipu",
    "mode": "L1",
-   "hot": 17020921,
+   "hot": 17024945,
    "lastUpdatedAt": 1714176000,
    "latestChapter": "番外7",
    "chapters": [
@@ -106271,7 +107590,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/zuijiashipu/chapter/3d154710-0443-11ef-8427-3f487b7d9a9a"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-92dc8a74-e118-11eb-8cd1-024352452ce0",
@@ -106300,7 +107619,7 @@
    "coverUrl": "https://st.mangafunb.fun/t/tahetaheta/cover/1651535712.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/tahetaheta",
    "mode": "L1",
-   "hot": 17014591,
+   "hot": 17017966,
    "lastUpdatedAt": 1659830400,
    "latestChapter": "番外6",
    "chapters": [
@@ -106535,7 +107854,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/tahetaheta/chapter/4c33d7d8-1616-11ed-9a78-024352452ce0"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-4f32b1ee-09ff-11ec-ac72-024352452ce0",
@@ -106566,7 +107885,7 @@
    "coverUrl": "https://sy.mangafunb.fun/y/yehuaji/cover/1651541619.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/yehuaji",
    "mode": "L1",
-   "hot": 16642613,
+   "hot": 16644543,
    "lastUpdatedAt": 1657843200,
    "latestChapter": "第157話",
    "chapters": [
@@ -108141,7 +109460,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/yehuaji/chapter/4ece6bcc-0390-11ed-8764-024352452ce0"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-8ae87b2a-617f-11eb-87ea-024352452ce0",
@@ -108174,7 +109493,7 @@
    "coverUrl": "https://sy.mangafunb.fun/y/yiwenfengjian/cover/1651516897.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/yiwenfengjian",
    "mode": "L1",
-   "hot": 16487497,
+   "hot": 16490436,
    "lastUpdatedAt": 1757548800,
    "latestChapter": "第38話",
    "chapters": [
@@ -108559,7 +109878,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/yiwenfengjian/chapter/3f02e110-8eb4-11f0-9449-fa163e4baef8"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-c98b7f70-45de-11ea-b173-00163e0ca5bd",
@@ -108591,7 +109910,7 @@
    "coverUrl": "https://sc.mangafunb.fun/c/chaochaochaoxihuannideyibaigenvhaizi/cover/1796213446.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/chaochaochaoxihuannideyibaigenvhaizi",
    "mode": "L1",
-   "hot": 16318517,
+   "hot": 16324311,
    "lastUpdatedAt": 1797984000,
    "latestChapter": "番外14",
    "chapters": [
@@ -111816,7 +113135,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/chaochaochaoxihuannideyibaigenvhaizi/chapter/4cea937a-fe95-11f1-8f59-fa163e02432f"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   },
   {
    "id": "copy-7a63abd0-96ee-11ec-bed9-024352452ce0",
@@ -111848,7 +113167,7 @@
    "coverUrl": "https://st.mangafunb.fun/t/tmdmmzdtmxj/cover/1652869180.jpg.328x422.jpg",
    "sourceUrl": "https://www.mangacopy.com/comic/tmdmmzdtmxj",
    "mode": "L1",
-   "hot": 16265724,
+   "hot": 16269080,
    "lastUpdatedAt": 1680566400,
    "latestChapter": "第46話",
    "chapters": [
@@ -112323,7 +113642,7 @@
      "sourceUrl": "https://www.mangacopy.com/comic/tmdmmzdtmxj/chapter/5bade51b-d2de-11ed-a8a6-024352452ce0"
     }
    ],
-   "syncedAt": 1798302333
+   "syncedAt": 1798436623
   }
  ]
 }

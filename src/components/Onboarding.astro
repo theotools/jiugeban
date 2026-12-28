@@ -1,0 +1,152 @@
+---
+/**
+ * 首次到訪新手引導：選題材 → 為你推薦 → 一鍵開始。
+ * 只顯示一次（localStorage jgb_onboarded_v2），可 Skip。
+ */
+export interface OnboardTitle {
+  slug: string;
+  title: string;
+  titleHans: string;
+  author: string;
+  coverUrl: string;
+  tags: string[];
+  readable: boolean;
+  chapterCount: number;
+}
+export interface Props {
+  tags: string[];
+  titles: OnboardTitle[];
+}
+const { tags, titles } = Astro.props;
+---
+
+<div class="onboard" id="jgbOnboard" hidden role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+  <div class="onboard-backdrop"></div>
+  <div class="onboard-panel">
+    <button class="onboard-skip" type="button" id="onboardSkip">略過</button>
+
+    <section class="onboard-step is-on" data-step="0">
+      <div class="onboard-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="half"></span></div>
+      <div class="onboard-kicker">九格半 9½</div>
+      <h2 id="onboardTitle">一頁九格半，故事看不完。</h2>
+      <p>九格半將多個來源整合成一個書庫：作品合併、章節互補、免登入書架，仲有每日簽到同抽獎。</p>
+      <ul class="onboard-points">
+        <li><b>唔使跳站</b><span>章節留喺站內閱讀，圖片由九格半準備</span></li>
+        <li><b>多源整合</b><span>同一作品多個來源自動合併，缺章互補</span></li>
+        <li><b>每日 9½</b><span>簽到、抽獎、閱讀成就，追更更有趣</span></li>
+      </ul>
+      <div class="onboard-actions">
+        <button class="btn btn-primary" type="button" id="onboardNext">揀 3 個心水題材 →</button>
+        <span class="onboard-meta">30 秒設定 · 可隨時略過</span>
+      </div>
+    </section>
+
+    <section class="onboard-step" data-step="1">
+      <div class="onboard-kicker">STEP 2 / 3</div>
+      <h2>你想睇咩題材？</h2>
+      <p>揀幾個關鍵字，我哋即刻幫你篩選。之後喺首頁亦可以再揀。</p>
+      <div class="onboard-tags" id="onboardTags">
+        {tags.map((tag) => <button class="chip" type="button" data-tag={tag}>{tag}</button>)}
+      </div>
+      <div class="onboard-actions">
+        <button class="btn btn-primary" type="button" id="onboardShow">為我推薦 →</button>
+        <button class="btn btn-ghost" type="button" id="onboardShowAll">全部作品都得</button>
+      </div>
+    </section>
+
+    <section class="onboard-step" data-step="2">
+      <div class="onboard-kicker">STEP 3 / 3</div>
+      <h2>為你準備好嘅書單</h2>
+      <p>揀一套即刻入去睇；之後可以喺書架慢慢收藏。</p>
+      <div class="onboard-grid" id="onboardGrid">
+        {titles.map((t) => (
+          <a class="onboard-book" href={`/manga/${t.slug}`} data-tags={t.tags.join('|')} data-book>
+            <div class="cover">
+              <div class="cover-fallback"><small>9½</small></div>
+              {t.coverUrl && <img src={t.coverUrl} alt={`${t.title} 封面`} loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />}
+            </div>
+            <b data-no-i18n><span class="hant-only">{t.title}</span><span class="hans-only">{t.titleHans}</span></b>
+            <span>{t.author || '作者不詳'} · {t.readable ? '站內可讀' : '整理中'}</span>
+          </a>
+        ))}
+      </div>
+      <div class="onboard-actions">
+        <button class="btn btn-ghost" type="button" id="onboardDone">先自己探索</button>
+      </div>
+    </section>
+
+    <div class="onboard-progress" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+  </div>
+</div>
+
+<script>
+  const KEY = 'jgb_onboarded_v2';
+  const root = document.getElementById('jgbOnboard');
+  const steps = Array.from(document.querySelectorAll<HTMLElement>('.onboard-step'));
+  const dots = Array.from(document.querySelectorAll<HTMLElement>('.onboard-progress i'));
+  const tagsWrap = document.getElementById('onboardTags');
+  const grid = document.getElementById('onboardGrid');
+  const selected = new Set<string>();
+
+  function finish() {
+    try {
+      localStorage.setItem(KEY, '1');
+    } catch {
+      /* ignore */
+    }
+    root?.classList.remove('is-open');
+    window.setTimeout(() => {
+      if (root) root.hidden = true;
+    }, 220);
+  }
+
+  function go(step: number) {
+    steps.forEach((el) => el.classList.toggle('is-on', Number(el.dataset.step) === step));
+    dots.forEach((d, i) => d.classList.toggle('is-on', i === step));
+  }
+
+  function filterGrid(all: boolean) {
+    if (!grid) return;
+    grid.querySelectorAll<HTMLElement>('[data-book]').forEach((card) => {
+      const cardTags = (card.dataset.tags ?? '').split('|');
+      const ok = all || selected.size === 0 || cardTags.some((t) => selected.has(t));
+      card.hidden = !ok;
+    });
+  }
+
+  if (root) {
+    let done = false;
+    try {
+      done = localStorage.getItem(KEY) === '1';
+    } catch {
+      /* ignore */
+    }
+    if (!done) {
+      root.hidden = false;
+      requestAnimationFrame(() => root.classList.add('is-open'));
+    }
+
+    document.getElementById('onboardNext')?.addEventListener('click', () => go(1));
+    document.getElementById('onboardShow')?.addEventListener('click', () => {
+      filterGrid(false);
+      go(2);
+    });
+    document.getElementById('onboardShowAll')?.addEventListener('click', () => {
+      selected.clear();
+      tagsWrap?.querySelectorAll('.chip').forEach((c) => c.classList.remove('on'));
+      filterGrid(true);
+      go(2);
+    });
+    document.getElementById('onboardSkip')?.addEventListener('click', finish);
+    document.getElementById('onboardDone')?.addEventListener('click', finish);
+    root.querySelectorAll('[data-book]').forEach((card) => card.addEventListener('click', finish));
+    tagsWrap?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-tag]');
+      if (!btn) return;
+      const tag = btn.dataset.tag ?? '';
+      if (selected.has(tag)) selected.delete(tag);
+      else if (selected.size < 5) selected.add(tag);
+      btn.classList.toggle('on', selected.has(tag));
+    });
+  }
+</script>

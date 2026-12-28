@@ -87,6 +87,19 @@ export function parseManhuarenDetail(r, id) {
   };
 }
 
+/** 將 /v1/manga/getRead response 轉 page list（hostList[0] + image + query） */
+export function parseManhuarenPages(r) {
+  const host = Array.isArray(r?.hostList) ? clean(r.hostList[0]) : '';
+  const images = Array.isArray(r?.mangaSectionImages) ? r.mangaSectionImages : [];
+  const query = clean(r?.query ?? '');
+  if (!host || images.length === 0) {
+    throw new SourceError('PARSE_ERROR', 'manhuaren: empty page list', { source: MANHUAREN.key });
+  }
+  return images
+    .filter((src) => typeof src === 'string' && src)
+    .map((src) => ({ url: `${host}${src}${query}`.replace(/^http:\/\//, 'https://') }));
+}
+
 export function mapStatus(raw) {
   if (raw === 1 || raw === '1') return 'completed';
   if (raw === 0 || raw === '0') return 'ongoing';
@@ -391,6 +404,31 @@ export function createManhuarenAdapter(opts = {}) {
     return parseManhuarenDetail(r, id);
   }
 
+  /**
+   * 章節內頁（App API getRead）
+   * @param {{ externalId: string | number }} comic
+   * @param {{ sourceChapterId: string | number }} chapter
+   */
+  async function getPages(_comic, chapter) {
+    const sid = clean(chapter.sourceChapterId);
+    if (!/^\d{1,12}$/.test(sid)) {
+      throw new SourceError('BAD_KEY', `manhuaren: bad sectionId ${sid}`, { source: MANHUAREN.key });
+    }
+    const r = await apiGet('v1/manga/getRead', {
+      mangaSectionId: sid,
+      netType: '4',
+      loadreal: '1',
+      imageQuality: '2',
+    });
+    const pages = parseManhuarenPages(r);
+    return {
+      pages,
+      expiresAt: null,
+      refreshStrategy: 'refetch-chapter',
+      sourceUrl: `${MANHUAREN.site}/m${sid}/`,
+    };
+  }
+
   async function healthCheck() {
     const start = Date.now();
     try {
@@ -412,6 +450,7 @@ export function createManhuarenAdapter(opts = {}) {
     search,
     getTitle,
     getChapters: async (id) => (await getTitle(id)).chapters,
+    getPages,
     healthCheck,
   };
 }

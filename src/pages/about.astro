@@ -5,7 +5,6 @@ import { titles, library, usingRealData } from '../data/library';
 import { formatDate } from '../lib/format';
 
 const totalChapters = titles.reduce((n, t) => n + t.chapters.length, 0);
-const l2 = titles.filter((t) => t.mode === 'L2');
 ---
 
 <Base title="關於九格半" description="關於九格半 9½：一頁九格半，故事看不完。中港台漫畫聚合閱讀站，支援繁簡互通、統一書架、進度記錄。">
@@ -22,7 +21,7 @@ const l2 = titles.filter((t) => t.mode === 'L2');
       <ul>
         <li><b>繁簡互通搜尋</b>：以 OpenCC 轉換查詢，輸入繁體或簡體、別名、作者名都能找到。</li>
         <li><b>作品索引</b>：收錄 {titles.length} 部作品、{totalChapters.toLocaleString()} 話章節（資料最後同步：{formatDate(library.generatedAt, true)}）。</li>
-        <li><b>站內閱讀</b>：{l2.length} 部熱門作品的部分章節可以在本站直接閱讀（圖片經九格半代理）；其他章節為 L1 連結，點入跳轉原站。</li>
+        <li><b>站內閱讀</b>：多個來源的熱門章節可在本站直接閱讀（圖片經九格半代理與快取）；未整理章節會顯示站內「整理中」頁，不需要跳去來源站。</li>
         <li><b>書架與進度</b>：免登入，存在你的裝置；最近閱讀會記住讀到哪一頁。</li>
         <li><b>手機優先</b>：底部導覽、垂直捲動、圖片 lazy load、← → 鍵盤切換章節。</li>
       </ul>
@@ -49,11 +48,10 @@ const l2 = titles.filter((t) => t.mode === 'L2');
 
       <h2>接下來</h2>
       <ul>
-        <li>為新來源（看漫畫、包子、漫畫人、Komiic）的熱門作品升級到 L2 站內閱讀。</li>
-        <li>更多可站內閱讀的章節、圖片代理快取與下架演練。</li>
-        <li>後台 D1 下架與快取 purge 已接線；下一步是 Cloudflare Access 與正式上線。</li>
+        <li>持續擴大站內完整閱讀覆蓋（熱門作品優先）與圖片快取。</li>
+        <li>新手引導、每日簽到／抽獎與閱讀等級已上線；下一步加入會員 Plus、離線下載及手機 App。</li>
         <li>帳號與跨裝置進度同步（目前先使用 localStorage）。</li>
-        <li>人氣榜加入真實閱讀數據；彩色試點。</li>
+        <li>人氣榜加入真實閱讀數據；廣告與會員收入系統。</li>
       </ul>
 
       <h2>聯絡</h2>

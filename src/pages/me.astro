@@ -1,13 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import DailyReward from '../components/DailyReward.astro';
+import PlusPromo from '../components/PlusPromo.astro';
 ---
 
 <Base title="我的書架" description="九格半書架與閱讀紀錄：免登入，資料只存在你的裝置。" noindex>
   <div class="container">
     <header class="page-head">
       <h1>我的書架</h1>
-      <p>書架與閱讀進度只存在你的裝置（localStorage），免登入、不會上傳。跨裝置同步即將推出。</p>
+      <p>書架、閱讀進度與每日成就只存在你的裝置（localStorage），免登入、不會上傳。跨裝置同步即將推出。</p>
     </header>
+
+    <DailyReward />
+    <PlusPromo />
 
     <section class="section" aria-labelledby="booksTitle" style="margin-top:10px">
       <div class="section-head">
