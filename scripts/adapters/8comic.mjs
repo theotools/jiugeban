@@ -93,11 +93,12 @@ export function parse8comicDetail(html, comicId) {
   const chScope = html.slice(Math.max(0, html.indexOf('id="chapters"') >= 0 ? html.indexOf('id="chapters"') : html.indexOf('comic_chapters')));
   const chapters = [];
   const seen = new Set();
-  const chRe = /<a\b[^>]*(?:onclick="cview\('([^']+)'|href=['"]([^'"]+)['"])[^>]*>([\s\S]*?)<\/a>/g;
+  const chRe = /<a\b([^>]*)>([\s\S]*?)<\/a>/g;
   let cm;
   while ((cm = chRe.exec(chScope))) {
-    const onclickArg = cm[1] ?? '';
-    const href = cm[2] ?? '';
+    const attrs = cm[1] ?? '';
+    const onclickArg = attrs.match(/onclick=["']cview\('([^']+)'/i)?.[1] ?? '';
+    const href = attrs.match(/href=['"]([^'"]+)['"]/i)?.[1] ?? '';
     let chId = '';
     if (onclickArg) {
       const mm = onclickArg.match(/^(\d+)-(\d+)\.html/);
@@ -105,7 +106,7 @@ export function parse8comicDetail(html, comicId) {
     } else if (/\/online\/new-\d+\.html\?ch=\d+/.test(href)) {
       chId = href.match(/[?&]ch=(\d+)/)?.[1] ?? '';
     }
-    const name = stripHtml(cm[3]);
+    const name = stripHtml(cm[2]);
     if (!chId || !name || seen.has(chId)) continue;
     seen.add(chId);
     chapters.push({

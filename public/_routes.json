@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/i", "/i/*", "/api/*"],
+  "include": ["/i", "/i/*", "/api/*", "/manga/*", "/read/*", "/lib/idx/*"],
   "exclude": []
 }

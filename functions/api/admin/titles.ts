@@ -1,0 +1,78 @@
+/** GET /api/admin/titles — D1 作品列表（連章節數、狀態）；PATCH — 改 mode / hidden（寫 audit_log） */
+
+import type { AppEnv } from '../../_lib/d1';
+import { jsonResponse } from '../../_lib/d1';
+import { withAuth } from './_auth';
+
+interface TitleApiRow {
+  id: string;
+  slug: string;
+  title_hant: string;
+  title_hans: string;
+  author_hant: string;
+  source: string;
+  external_id: string;
+  external_key: string;
+  mode: string;
+  hidden: number;
+  epoch: number;
+  hot: number;
+  latest_chapter_hant: string | null;
+  chapter_count: number;
+  internal_chapters: number;
+}
+
+const SELECT_TITLES = `SELECT t.id, t.slug, t.title_hant, t.title_hans, t.author_hant, t.source, t.external_id, t.external_key,
+  t.mode, t.hidden, t.epoch, t.hot, t.latest_chapter_hant, t.internal_chapters,
+  (SELECT COUNT(*) FROM chapter c WHERE c.title_id = t.id) AS chapter_count
+  FROM title t`;
+
+export const onRequestGet: PagesFunction<AppEnv> = async ({ request, env }) =>
+  withAuth(request, env, async () => {
+    const db = env.DB;
+    if (!db) return jsonResponse({ ok: false, error: 'DB binding missing' }, 503);
+    const res = await db.prepare(`${SELECT_TITLES} ORDER BY t.hot DESC, t.id ASC`).all<TitleApiRow>();
+    const takedowns = await db
+      .prepare(
+        `SELECT k.id, k.title_id, t.title_hant AS title, k.scope, k.claimant, k.contact, k.note, k.evidence, k.state,
+                k.received_at, k.acted_at, k.purge_verified_at
+         FROM takedown k LEFT JOIN title t ON t.id = k.title_id
+         ORDER BY k.id DESC LIMIT 200`,
+      )
+      .all();
+    const audit = await db
+      .prepare('SELECT id, actor, action, target, payload, created_at FROM audit_log ORDER BY id DESC LIMIT 100')
+      .all();
+    return jsonResponse({ ok: true, titles: res.results ?? [], takedowns: takedowns.results ?? [], audit: audit.results ?? [] });
+  });
+
+export const onRequestPatch: PagesFunction<AppEnv> = async ({ request, env }) =>
+  withAuth(request, env, async (ctx) => {
+    const db = env.DB;
+    if (!db) return jsonResponse({ ok: false, error: 'DB binding missing' }, 503);
+    const body = (await request.json().catch(() => null)) as { id?: string; mode?: string; hidden?: boolean } | null;
+    const id = String(body?.id ?? '').trim();
+    if (!id) return jsonResponse({ ok: false, error: 'id required' }, 400);
+    const before = await db.prepare('SELECT id, mode, hidden, epoch FROM title WHERE id = ?').bind(id).first<{
+      id: string;
+      mode: string;
+      hidden: number;
+      epoch: number;
+    }>();
+    if (!before) return jsonResponse({ ok: false, error: 'title not found' }, 404);
+
+    const mode = body?.mode ?? before.mode;
+    if (!['L0', 'L1', 'L2', 'L3'].includes(mode)) return jsonResponse({ ok: false, error: 'bad mode' }, 400);
+    const hidden = body?.hidden !== undefined ? (body.hidden ? 1 : 0) : mode === 'L0' ? 1 : 0;
+    const epoch = before.mode !== 'L0' && mode === 'L0' ? Number(before.epoch ?? 1) + 1 : Number(before.epoch ?? 1);
+
+    await db
+      .prepare('UPDATE title SET mode = ?, hidden = ?, epoch = ?, updated_at = unixepoch() WHERE id = ?')
+      .bind(mode, hidden, epoch, id)
+      .run();
+    await db
+      .prepare("INSERT INTO audit_log (actor, action, target, payload) VALUES (?, 'title.mode', ?, ?)")
+      .bind(ctx.actor, id, JSON.stringify({ from: { mode: before.mode, hidden: before.hidden, epoch: before.epoch }, to: { mode, hidden, epoch } }))
+      .run();
+    return jsonResponse({ ok: true, id, mode, hidden, epoch });
+  });

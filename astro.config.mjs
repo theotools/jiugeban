@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// 換網域就改呢度（或設 PUBLIC_SITE 環境變數）
-const SITE = process.env.PUBLIC_SITE ?? 'https://jiugeban.com';
+// 換網域就改呢度（或設 PUBLIC_SITE 環境變數）；jiugeban.com 未買前先用 pages.dev
+const SITE = process.env.PUBLIC_SITE ?? 'https://jiugeban.pages.dev';
 
 export default defineConfig({
   site: SITE,

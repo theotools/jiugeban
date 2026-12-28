@@ -31,9 +31,12 @@ const l2 = titles.filter((t) => t.mode === 'L2');
       <p>
         目前作品資料與章節索引來自 <a href="https://www.mangacopy.com/" target="_blank" rel="noopener">拷貝漫畫（mangacopy.com）</a>、
         <a href="https://www.8comic.com/" target="_blank" rel="noopener">8comic 無限動漫（8comic.com）</a>、
-        <a href="https://mangabz.com/" target="_blank" rel="noopener">Mangabz（mangabz.com）</a> 與
-        <a href="https://www.zaimanhua.com/" target="_blank" rel="noopener">再漫畫（zaimanhua.com）</a>；之後會加入
-        <a href="https://www.manhuagui.com/" target="_blank" rel="noopener">看漫畫（manhuagui.com）</a> 等繁體中文來源，讓港台讀者有更多繁體選擇。
+        <a href="https://mangabz.com/" target="_blank" rel="noopener">Mangabz（mangabz.com）</a>、
+        <a href="https://www.zaimanhua.com/" target="_blank" rel="noopener">再漫畫（zaimanhua.com）</a>、
+        <a href="https://www.manhuagui.com/" target="_blank" rel="noopener">看漫畫（manhuagui.com）</a>、
+        <a href="https://baozimh.org/" target="_blank" rel="noopener">包子漫畫（baozimh.org）</a>、
+        <a href="https://www.manhuaren.com/" target="_blank" rel="noopener">漫畫人（manhuaren.com）</a> 與
+        <a href="https://komiic.com/" target="_blank" rel="noopener">Komiic（komiic.com）</a>，讓港台讀者有更多繁體選擇。
       </p>
       <blockquote>
         本站不擁有任何漫畫、封面或商標的版權；所有作品版權歸原作者及出版社所有。本站只提供索引、連結與試閱；如版權方要求，會於 48 小時內下架（見 <a href="/dmca">版權投訴 / DMCA</a>）。
@@ -46,8 +49,9 @@ const l2 = titles.filter((t) => t.mode === 'L2');
 
       <h2>接下來</h2>
       <ul>
-        <li>加入看漫畫（繁中）L1 章節索引，之後才把熱門作品升級到 L2。</li>
+        <li>為新來源（看漫畫、包子、漫畫人、Komiic）的熱門作品升級到 L2 站內閱讀。</li>
         <li>更多可站內閱讀的章節、圖片代理快取與下架演練。</li>
+        <li>後台 D1 下架與快取 purge 已接線；下一步是 Cloudflare Access 與正式上線。</li>
         <li>帳號與跨裝置進度同步（目前先使用 localStorage）。</li>
         <li>人氣榜加入真實閱讀數據；彩色試點。</li>
       </ul>

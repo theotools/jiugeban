@@ -10,6 +10,11 @@ ALLOW_HOSTS = "images.zaimanhua.com,us1-3.hamreus.com,eu1-2.hamreus.com"
 # 後台鎖（Cloudflare Access）：production 必須設 ACCESS_TEAM + ALLOW_EMAILS
 ACCESS_TEAM = ""
 ALLOW_EMAILS = ""
+# Access application AUD（建議填；有填先驗 aud）
+ACCESS_AUD = ""
+# 非 Access 環境用：Authorization: x-admin-token（本機 127.0.0.1 免 token）
+# ADMIN_TOKEN 用 wrangler secret put ADMIN_TOKEN 設定，唔好 commit
+# 可選：Cloudflare cache purge（zone id var + API token secret）同 Telegram 通知（GitHub secrets）
 # 圖片快取 epoch（下架時改大呢個數，舊 URL 即時失效）
 # 每個 title 嘅 epoch 存在 D1；呢度係未接 D1 時嘅 fallback
 IMG_EPOCH = "1"

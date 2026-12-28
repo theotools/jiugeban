@@ -1,0 +1,21 @@
+name: Monitor production
+
+on:
+  schedule:
+    - cron: '43 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Monitor /api/health, search meta, L2 /i/ 403-rate
+        run: node scripts/monitor.mjs --base=${{ vars.PUBLIC_SITE || 'https://jiugeban.pages.dev' }} --limit=20

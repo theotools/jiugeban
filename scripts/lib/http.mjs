@@ -72,7 +72,7 @@ export function createHttpClient({
 
   /**
    * @param {string} url
-   * @param {{ referer?: string, headers?: Record<string, string>, accept?: string, retries?: number }} [opts]
+   * @param {{ referer?: string, headers?: Record<string, string>, accept?: string, retries?: number, method?: string, body?: string }} [opts]
    * @returns {Promise<{ res: Response, text: string }>}
    */
   async function request(url, opts = {}) {
@@ -80,6 +80,7 @@ export function createHttpClient({
     const host = u.host;
     const accept = opts.accept ?? 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
     const maxRetries = opts.retries ?? retries;
+    const method = opts.method ?? 'GET';
 
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
       try {
@@ -87,6 +88,8 @@ export function createHttpClient({
           stats.requests += 1;
           stats.byHost[host] = (stats.byHost[host] ?? 0) + 1;
           return fetch(url, {
+            method,
+            ...(opts.body !== undefined ? { body: opts.body } : {}),
             redirect: 'follow',
             signal: AbortSignal.timeout(timeoutMs),
             headers: {
@@ -173,6 +176,36 @@ export function createHttpClient({
     async getText(url, opts = {}) {
       const { text } = await request(url, opts);
       return text;
+    },
+    /**
+     * @param {string} url
+     * @param {string} body
+     * @param {{ referer?: string, headers?: Record<string, string>, retries?: number }} [opts]
+     */
+    async postText(url, body, opts = {}) {
+      const { text } = await request(url, {
+        ...opts,
+        method: 'POST',
+        body,
+        headers: { 'Content-Type': 'application/json', ...(opts.headers ?? {}) },
+      });
+      return text;
+    },
+    /**
+     * @param {string} url
+     * @param {unknown} body
+     * @param {{ referer?: string, headers?: Record<string, string>, retries?: number }} [opts]
+     */
+    async postJson(url, body, opts = {}) {
+      const text = await this.postText(url, typeof body === 'string' ? body : JSON.stringify(body), {
+        ...opts,
+        headers: { Accept: 'application/json, text/plain, */*', ...(opts.headers ?? {}) },
+      });
+      try {
+        return JSON.parse(text);
+      } catch (err) {
+        throw new SourceError('BAD_JSON', `${source}: invalid JSON from ${url}`, { source, url, cause: err });
+      }
     },
     /**
      * @param {string} url

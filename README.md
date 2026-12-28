@@ -3,69 +3,73 @@
 > **一頁九格半，故事看不完。**
 > Astro 5 靜態前台 + Cloudflare Pages Functions + D1 + R2 + GitHub Actions，按 JUHUI（劇匯）嘅零伺服器模式重寫；目標：一個人、每月 ≤ US$50、香港／台灣／內地同步。
 
-**🌐 試用網址（2026-12-28 已更新部署）：<https://jiugeban.pages.dev>**
-免費 Cloudflare Pages 試用；`jiugeban.com` 未註冊。已建 D1 `jiugeban`（APAC，已跑 migration）、R2 `jiugeban-images`（7 日 lifecycle；再漫畫 51 張 + 拷貝漫畫 508 張 L2 圖已預熱入 R2；拷貝 12 個章節嘅 page list 亦已上傳 R2）。Admin 目前仍係本機預覽。
+**🌐 試用網址（production 仍係 2026-12-28 第三 slice 版本）：<https://jiugeban.pages.dev>**
+免費 Cloudflare Pages 試用；`jiugeban.com` 未註冊。已建 D1 `jiugeban`（APAC；remote 只跑咗 `0001_init.sql`，`0002_d1_runtime.sql` 已本地 migrate，未上 remote）、R2 `jiugeban-images`（7 日 lifecycle；再漫畫 51 張 + 拷貝漫畫 508 張 L2 圖已預熱入 R2；拷貝 12 個章節嘅 page list 亦已上傳 R2）。
+**第四 slice 已喺本機完成、未 deploy：** 8 個來源（210 部 canonical、51,727 話正本＋4,032 alt）、D1 runtime／admin API／真 L0 下架、Playwright E2E、監控／Telegram 通知。
 
 ---
 
-## 而家做到咩（2026-12-28 第三 slice：4 個來源）
+## 而家做到咩（2026-12-28 第四 slice：8 個來源＋D1 runtime；本機實測，未 deploy）
 
 | 功能 | 狀態 |
 |---|---|
-| 來源 | ✅ **4 個**：拷貝漫畫（60 部）、Mangabz（40 部 L1）、8comic 無限動漫（36 部 L1）、再漫畫（28 部）→ 164 個來源作品 → **160 部 canonical 作品**（4 部跨源合併多線路） |
-| 章節深度 | ✅ **27,098 話**章節（另有 455 個跨源 alt 線路）；**20 話可站內閱讀**（再漫畫 8 話 + 拷貝 12 話） |
-| 8comic adapter | ✅ 繁中 L1：熱門榜／詳情／章節索引（5,339 話）；章節外連 `articles.onemoreplace.tw`；已同拷貝合併「入間同學入魔了」（835 章節、89 個 alt） |
-| 拷貝漫畫 adapter | ✅ API v3（實測 total 57,095 部）＋章節頁 AES-128-CBC 解密；L2 圖片代理 production 實測 MISS→HIT |
-| Mangabz adapter | ✅ 繁中 L1：排行榜／詳情／章節索引（9,928 話）；已同拷貝合併 3 部作品（一拳超人／古見同學／碧藍之海） |
-| 多源資料模型 | ✅ canonical `Title` + `lines[]`；章節 `alt[]` 線路；`build-library.mjs` 保守合併（標題/別名 + 作者）；標題頁「線路」pill、章節「N 線路」badge、閱讀器「線路切換」；4 部合併：一拳超人、入間同學入魔了、古見同學、碧藍之海 |
-| 首頁 | ✅ 主打 Hero、繼續閱讀、數據條、人氣排行、最新更新、題材篩選（動態來源文字） |
-| 作品頁 `/manga/[slug]` | ✅ 封面、作者、狀態、標籤、簡介、線路、章節目錄（可切換新舊排序）、相關作品、JSON-LD |
-| 閱讀器 `/read/[id]` | ✅ 垂直捲動、lazy load、預載、進度條、自動記住頁數並回復位置、鍵盤 ← →、收藏、圖片失敗重試、多線路切換 |
-| 搜尋 `/search` | ✅ 靜態分塊索引（160 部）、OpenCC 繁簡互通、別名（例：我独自升级 / one punch man → 一拳超人）、作者、狀態篩選 |
-| 書架 `/me` | ✅ 免登入 localStorage；收藏、最近閱讀、進度百分比、清除紀錄 |
-| 繁簡切換 | ✅ 全站 UI 文字 + 作品名（`.hant-only` / `.hans-only`）、持久化、搜尋與閱讀頁跟隨 |
-| 後台 `/admin` | 🟡 MVP 預覽：作品表、模式切換、L0 下架、takedown log、CSV 匯出（存 localStorage；D1 接線係下一 slice） |
-| DMCA / About / 404 / SEO | ✅ `/dmca`、`/about`、`/404`、robots、sitemap、canonical、OG、JSON-LD、IndexNow 準備中 |
-| 圖片代理 `/i/...` | ✅ Pages Function：`zaimanhua` + `copymanga` 白名單驗證、R2 快取、copymanga 先讀 R2 page list 再抓 CDN 圖 |
-| D1 schema | ✅ `migrations/0001_init.sql`（source/title/chapter/page_cache/takedown/audit_log/crawl_run）；runtime 未接 |
-| 測試 | ✅ `npm run check` 0 errors / 0 warnings / 1 hint；`npm run test:smoke` 9 項；`npm run build` 188 頁 |
+| 來源 | ✅ **8 個**：拷貝漫畫（60）、Mangabz（40 L1）、8comic（36 L1）、再漫畫（28）、看漫畫 Manhuagui（12 L1）、包子漫畫 Baozimh（14 L1）、漫畫人 Manhuaren（24 L1）、Komiic（24 L1）→ 238 部來源作品 → **210 部 canonical**（19 部多線路） |
+| 章節深度 | ✅ **51,727 話**正本章節（4,032 個跨源 alt → 55,759 個章節 id）；**20 話可站內閱讀**（再漫畫 8＋拷貝 12）；新四源暫時 L1 |
+| 新來源 adapters | ✅ Manhuagui（HTML／本地用 translate.goog proxy）、Baozimh（HTML JSON-LD＋GoDa API）、Manhuaren（App API RSA＋gsn md5 匿名 token）、Komiic（GraphQL）；全部有 parser fixtures |
+| 拷貝漫畫 adapter | ✅ API v3（total 57,095）＋章節頁 AES-128-CBC 解密；L2 圖片代理 production 實測 MISS→HIT |
+| 多源資料模型 | ✅ canonical `Title.lines[]`＋章節 `alt[]`；19 部多線路（例：一拳超人 5 線路、香格里拉 3 線路、呪術廻戦／入間 3 線路） |
+| 首頁／作品頁／閱讀器 | ✅ 靜態前台；作品頁／閱讀器經 Functions D1 gate：L0/hidden → 410、reader 注入 epoch `?v=` |
+| 搜尋 `/search` | ✅ 靜態分塊索引（210 部）＋runtime `/lib/idx/*` D1 過濾隱藏作品、OpenCC 繁簡互通 |
+| 後台 `/admin` | ✅ **D1 接線**：`GET/PATCH /api/admin/titles`、`POST /api/admin/takedown`（hidden＋epoch bump＋R2 prefix delete＋驗證＋可選 CF purge）、takedown/audit log、CSV；API 未配置 fallback localStorage |
+| D1 schema／runtime | ✅ `migrations/0001＋0002`、`scripts/sync-d1.mjs`（保留 admin 的 mode/hidden/epoch）、Access JWT／`ADMIN_TOKEN` auth、本機 dev fallback |
+| 測試／CI／監控 | ✅ `npm run test:smoke` 15 項（8 源 parser fixtures）；Playwright E2E 4 項通過；workflows 已備（CI＋local D1＋E2E、deploy 自動 remote migrate＋sync-d1、sync、monitor）；`scripts/monitor.mjs` 圖片 403 率／health + Telegram |
+| 圖片代理 `/i/...` | ✅ Pages Function：`zaimanhua` + `copymanga` 白名單、R2 快取、copymanga 先讀 R2 page list 再抓 CDN 圖 |
 
 **下一 slice 優先次序：**
-1. 看漫畫（manhuagui）L1 adapter（繁中；用 `mhgui.com` 備援；先 metadata + 章節外連）。
-2. 漫畫人（App API gsn md5）／包子（App/GoDa API）／Komiic／漫蛙（韓漫）→ 再擴深度。
-3. 接 D1：`sync --d1` 寫入 → `/manga`、`/read` 改用 Function SSR 讀 D1 → admin API（Cloudflare Access + `withAuth`）→ L0 下架真正即時生效（D1 hidden + epoch bump + R2 prefix delete + deploy hook）。
-4. CI／E2E／圖片 403 監控／Telegram 通知；`sync` 完自動 `pages:upload`。
+1. Remote 上線第四 slice：remote migrate 0002＋`node scripts/sync-d1.mjs`＋build＋deploy；設 Cloudflare Access（`ACCESS_TEAM`／`ALLOW_EMAILS`／`ACCESS_AUD`）。
+2. 為新來源做 L2（Baozimh 已有 GoDa 解碼參考；Manhuaren getRead；Komiic imagesByChapterId）；再做漫蛙（韓漫）／DM5／其他。
+3. 推 GitHub 後實跑 CI／E2E／sync／monitor workflows，設定 `PUBLIC_SITE`、Cloudflare、Telegram secrets。
+4. 增長：買 `jiugeban.com`、sitemap 分片、IndexNow、Telegram 新話通知、分享、精選書單。
 
 ---
 
 ## 快速開始
 
-需求：Node **>= 22.18**（大 build 建議 Node 22；本機 Node 26 建 188 頁冇問題）。
+需求：Node **>= 22.18**（大 build 建議 Node 22；本機 Node 26 建 238 頁冇問題）。
 
 ```bash
 npm install
 npm run dev                    # http://localhost:4321（astro dev 冇 Functions，閱讀器圖片直連原站）
 
-# 四個來源分開 sync（全部會保留已抓 pages；再 build-library 合併）
+# 八個來源分開 sync（全部會保留已抓 pages；再 build-library 合併）
 npm run sync:zmh               # 再漫畫 → src/data/generated/sources/zaimanhua.json（約 50 秒）
 npm run sync:copy -- --limit=60 --pages-titles=6 --chapters-per-title=2   # 拷貝（約 3.5 分鐘）
 npm run sync:mbz -- --limit=40 --pages=5                                  # Mangabz L1（約 1 分鐘）
 npm run sync:8c -- --limit=36 --pages=2                                   # 8comic L1（約 50 秒）
+npm run sync:mhg -- --limit=12 --pages=1 --proxy=https://www-manhuagui-com.translate.goog/  # 看漫畫 L1（本地 DNS timeout 用 proxy）
+npm run sync:bzm -- --limit=24 --pages=1                                  # 包子 L1（約 20 秒）
+npm run sync:mhr -- --limit=24 --pages=2                                  # 漫畫人 L1（約 35 秒）
+npm run sync:kmc -- --limit=24 --pages=1                                  # Komiic L1（約 50 秒）
 npm run library                # sources/*.json → library.json（跨源合併）
 npm run index                  # library.json → public/lib/idx（predev / prebuild 會自動跑）
 npm run pages:upload           # 將拷貝 L2 章節 page list 上傳 R2（要 wrangler login；production Proxy 必需）
-# 或者一次過：npm run sync   （zmh + copy + mbz + library + index；pages:upload 另外跑）
+npm run sync:d1 -- --local     # library.json → 本機 D1（remote 省略 --local）
+# 或者一次過：npm run sync   （8 源 + library + index；pages:upload／sync:d1 另外跑）
 
 npm run crawl:test search "海贼王"             # 印 zaimanhua adapter 解析結果
 npm run crawl:test title soushen1
 npm run crawl:test pages soushen1 87931 199932
 
 npm run check                  # astro check
-npm run test:smoke             # 離線資料不變量 + parser fixture（zaimanhua + copymanga）
+npm run test:smoke             # 離線資料不變量 + 8 源 parser fixtures
 npm run build                  # dist/
 npm run preview                # 靜態預覽（圖片 /i/ 會 404；要測 Function 見下）
+npx wrangler d1 migrations apply jiugeban --local
+node scripts/sync-d1.mjs --local
+npm run test:e2e               # Playwright（會自動開 wrangler pages dev + 本地 D1）
+node scripts/monitor.mjs --base=https://jiugeban.pages.dev --limit=20  # production 只讀監控
 
-# 測 Cloudflare Functions（圖片代理 + /api/health）：
+# 測 Cloudflare Functions（圖片代理 + /api/health + D1 gate）：
 npm run build
 npx wrangler pages dev dist --port 8788
 # → http://127.0.0.1:8788/api/health
@@ -74,21 +78,19 @@ npx wrangler pages dev dist --port 8788
 
 想用 `astro preview` 睇有圖嘅 build：`PUBLIC_IMG_MODE=origin npm run build && npm run preview`（圖片直連原站，只作本機預覽）。
 
-### 已驗證（本機）
+### 已驗證（本機，2026-12-28 第四 slice）
 
 ```text
 npm run check       → 0 errors / 0 warnings / 1 hint
-npm run build       → 188 page(s) built in ~5.0s
-npm run test:smoke  → 9 項通過（160 部 canonical、27,553 章節 id、455 個 alt 線路、20 個站內版本）
-wrangler pages dev / production 實測：
-  /api/health 200
-  /i/zaimanhua/... 第一次回源 200、R2 HIT 24ms
-  /i/copymanga/modujingbingdenuli/<uuid>/<uuid>/0 → R2 page list → CDN 圖 200（MISS 1.2–2s、HIT ~1s）
-  壞 key 400
-瀏覽器實測（手機）：繁簡切換、搜尋「捉鬼师／捉鬼師／booky／我独自升级／one punch man」、
-  拷貝閱讀器（魔都精兵的奴隸 61 頁、進度 p16/61）、進度回復、收藏、詳情頁線路 pill、
-  /me、/admin 篩選；合併作品「一拳超人」線路（拷貝＋Mangabz）正常顯示
-  合併作品「入間同學入魔了」線路（拷貝＋8comic）正常顯示：835 章節、89 個多線路 badge
+npm run build       → 238 page(s) built in ~7s
+npm run test:smoke  → 15 項通過（210 部 canonical、55,759 章節 id、4,032 個 alt 線路、20 個站內版本）
+npm run test:e2e    → 4 項通過（Playwright + wrangler pages dev + 本地 D1）
+D1 本機實測：
+  migrations 0001+0002 local apply ✅；sync-d1 --local → 210 部、51,727 章、559 page_cache rows
+  L0 takedown → /manga/{slug} 410、search meta total -1、chunk 排除、R2 prefix 驗證空、restore 200
+  L0 bump epoch → reader HTML /i/ URL 加 ?v={epoch}
+  admin L0/hidden/epoch=9 再 sync-d1 → 值保留
+monitor 唯讀 production 抽查 → /api/health 200、圖片 sample 4/4 OK
 ```
 
 ---

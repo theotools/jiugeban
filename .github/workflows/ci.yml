@@ -5,9 +5,13 @@ on:
     branches: [main, master]
   pull_request:
 
+env:
+  PUBLIC_SITE: 'https://jiugeban.pages.dev'
+
 jobs:
   check-build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,3 +23,18 @@ jobs:
       - run: npm run check
       - run: npm run test:smoke
       - run: npm run build
+      - name: Prepare local D1 for E2E
+        run: |
+          npx wrangler d1 migrations apply jiugeban --local
+          node scripts/sync-d1.mjs --local
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: E2E (wrangler pages dev + local D1)
+        run: npm run test:e2e
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          if-no-files-found: ignore
