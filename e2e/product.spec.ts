@@ -55,6 +55,12 @@ test('新來源 L2 章節有站內 Reader（baozimh／manhuaren／komiic）', as
     expect(res.status()).toBe(200);
     expect(res.headers()['x-jgb-runtime'] ?? '').not.toContain('chapter-pending');
     expect(await res.text()).toContain('reader-pages');
+
+    // 站內連結用冇結尾斜線嘅 /read/{id}；一定要出正常 Reader，唔可以跌落 pending
+    const noSlash = await request.get(`/read/${found}`);
+    expect(noSlash.status()).toBe(200);
+    expect(noSlash.headers()['x-jgb-runtime'] ?? '').not.toContain('chapter-pending');
+    expect(await noSlash.text()).toContain('reader-pages');
   }
 });
 

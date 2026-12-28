@@ -60,7 +60,15 @@ export const onRequestGet: PagesFunction<AppEnv> = async ({ request, env, params
       console.warn('[read] D1 lookup failed', err);
     }
   }
-  const asset = env.ASSETS ? await env.ASSETS.fetch(request) : await fetch(request);
+  let asset = env.ASSETS ? await env.ASSETS.fetch(request) : await fetch(request);
+  // Astro 靜態頁係 /read/{id}/index.html；Function 收到冇結尾斜線嘅 /read/{id} 時
+  // ASSETS.fetch 會回 404，所以補一次結尾斜線再搵靜態 Reader。
+  if (!asset.ok && !new URL(request.url).pathname.endsWith('/')) {
+    const u = new URL(request.url);
+    u.pathname = `${u.pathname}/`;
+    const retryRequest = new Request(u.toString(), request);
+    asset = env.ASSETS ? await env.ASSETS.fetch(retryRequest) : await fetch(retryRequest);
+  }
   if (!asset.ok) {
     if (db && state) {
       try {
