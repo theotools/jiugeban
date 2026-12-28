@@ -43,7 +43,20 @@ export const onRequestGet: PagesFunction<AppEnv> = async ({ request, env }) =>
     const audit = await db
       .prepare('SELECT id, actor, action, target, payload, created_at FROM audit_log ORDER BY id DESC LIMIT 100')
       .all();
-    return jsonResponse({ ok: true, titles: res.results ?? [], takedowns: takedowns.results ?? [], audit: audit.results ?? [] });
+    const crawlRuns = await db
+      .prepare('SELECT id, source, status, started_at, finished_at, stats, error FROM crawl_run ORDER BY id DESC LIMIT 12')
+      .all();
+    const crawlJobs = await db
+      .prepare('SELECT status, COUNT(*) AS count FROM crawl_job GROUP BY status')
+      .all<{ status: string; count: number }>();
+    return jsonResponse({
+      ok: true,
+      titles: res.results ?? [],
+      takedowns: takedowns.results ?? [],
+      audit: audit.results ?? [],
+      crawlRuns: crawlRuns.results ?? [],
+      crawlJobs: crawlJobs.results ?? [],
+    });
   });
 
 export const onRequestPatch: PagesFunction<AppEnv> = async ({ request, env }) =>

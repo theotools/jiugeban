@@ -10,6 +10,7 @@
  * 只做 L1：章節點入跳原站；圖片/封面唔經 proxy（封面直連 cover.mangabz.com）。
  */
 
+import vm from 'node:vm';
 import { createHttpClient, SourceError } from '../lib/http.mjs';
 
 export const MANGABZ = {
@@ -101,6 +102,57 @@ export function parseMangabzDetail(html) {
   chapters.sort((a, b) => Number(a.chapterId) - Number(b.chapterId));
 
   return { title, coverUrl, author, statusLabel, tags, description: desc, chapters };
+}
+
+/** 章節頁 HTML → 圖片 API 所需 metadata（MANGABZ_* 變數） */
+export function parseMangabzChapterMeta(html) {
+  const pick = (name, quoted = false) => {
+    const re = quoted
+      ? new RegExp(`${name}\\s*=\\s*["']([^"']*)["']`)
+      : new RegExp(`${name}\\s*=\\s*(\\d+)`);
+    return String(html ?? '').match(re)?.[1] ?? '';
+  };
+  const cid = pick('MANGABZ_CID');
+  const mid = pick('MANGABZ_MID');
+  const imageCount = Number(pick('MANGABZ_IMAGE_COUNT') || 0);
+  const viewSign = pick('MANGABZ_VIEWSIGN', true);
+  const viewSignDt = pick('MANGABZ_VIEWSIGN_DT', true);
+  if (!cid || !mid || !imageCount || !viewSign || !viewSignDt) {
+    throw new SourceError('PARSE_ERROR', 'mangabz: chapter metadata not found', { source: MANGABZ.key });
+  }
+  return { cid, mid, imageCount, viewSign, viewSignDt };
+}
+
+/** chapterimage.ashx 回傳嘅 packed JS → 圖片 URL array（例如 page 1 回傳 page1 + page2） */
+export function parseMangabzImagePayload(packed) {
+  const rawText = String(packed ?? '').trim();
+  let inner = '';
+  try {
+    vm.runInNewContext(rawText, { eval: (s) => { inner = String(s ?? ''); } });
+  } catch {
+    inner = '';
+  }
+  if (!inner) inner = rawText;
+  if (!inner) throw new SourceError('PARSE_ERROR', 'mangabz: empty image payload', { source: MANGABZ.key });
+  const ctx = {};
+  vm.runInNewContext(inner, ctx);
+  const arr = ctx.d;
+  if (!Array.isArray(arr) || arr.length === 0) {
+    throw new SourceError('PARSE_ERROR', 'mangabz: image payload has no urls', { source: MANGABZ.key });
+  }
+  return Array.from(arr).filter((u) => typeof u === 'string' && /^https?:\/\//.test(u));
+}
+
+/** 由 packed payload 抽純 JS 函數（for smoke fixture／離線解析） */
+export function unpackMangabzImagePayload(packed) {
+  const rawText = String(packed ?? '').trim();
+  let inner = '';
+  try {
+    vm.runInNewContext(rawText, { eval: (s) => { inner = String(s ?? ''); } });
+  } catch {
+    inner = '';
+  }
+  return inner || rawText;
 }
 
 /**

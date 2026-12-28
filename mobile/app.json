@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "九格半 9½",
+    "slug": "jiugeban",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "scheme": "jiugeban",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0b0b0e"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.jiugeban.mobile"
+    },
+    "android": {
+      "package": "app.jiugeban.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#0b0b0e",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-notifications"
+    ],
+    "extra": {
+      "apiBase": "https://jiugeban.pages.dev",
+      "eas": {
+        "projectId": ""
+      }
+    }
+  }
+}

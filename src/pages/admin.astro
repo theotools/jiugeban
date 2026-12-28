@@ -73,6 +73,33 @@ const l2Chapters = titles.reduce((n, t) => n + internalChapterCount(t), 0);
       </table>
     </div>
 
+    <section class="section" aria-labelledby="crawlTitle">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="crawlTitle">章節抓取進度</h2>
+          <p class="section-sub" id="crawlSub">最近 sync-d1 記錄與 crawl_job 隊列；章節 page list 由 crawl-pages 寫入後，Reader 即時可讀。</p>
+        </div>
+      </div>
+      <div class="table-wrap" id="crawlWrap"></div>
+    </section>
+
+    <section class="section" aria-labelledby="plusTitle">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="plusTitle">Plus 會員（手動開通）</h2>
+          <p class="section-sub">真付款未接前，用已註冊 email 開通 entitlement；days = 0 代表永久。會員可在 /account 查看狀態。</p>
+        </div>
+      </div>
+      <div class="admin-toolbar">
+        <input id="plusEmail" type="email" placeholder="用戶 email" aria-label="用戶 email" />
+        <input id="plusDays" type="number" min="0" max="36500" value="30" aria-label="開通日數" style="max-width:100px" />
+        <input id="plusNote" type="text" placeholder="備註（試用／活動／手動）" aria-label="備註" />
+        <button type="button" class="btn btn-sm btn-primary" id="plusGrantBtn">開通 Plus</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="plusLoadBtn">重新整理</button>
+      </div>
+      <div class="table-wrap" id="plusWrap"></div>
+    </section>
+
     <section class="section" aria-labelledby="logTitle">
       <div class="section-head">
         <div>
@@ -134,11 +161,40 @@ const l2Chapters = titles.reduce((n, t) => n + internalChapterCount(t), 0);
     note: string;
     state?: string;
   }
+  interface PlusEntitlement {
+    user_id: string;
+    email: string;
+    display_name: string;
+    feature: string;
+    active_until: number | null;
+    source: string;
+    updated_at: number;
+  }
+  interface CrawlRun {
+    id: number;
+    source: string;
+    status: string;
+    started_at: number;
+    finished_at: number | null;
+    stats: string;
+    error: string;
+  }
 
   const dataEl = document.getElementById('adminData');
   const rows: AdminRow[] = dataEl ? (JSON.parse(dataEl.textContent || '[]') as AdminRow[]) : [];
   const tbody = document.getElementById('adminRows');
   const logWrap = document.getElementById('logWrap');
+  const plusWrap = document.getElementById('plusWrap');
+  const plusEmail = document.getElementById('plusEmail') as HTMLInputElement | null;
+  const plusDays = document.getElementById('plusDays') as HTMLInputElement | null;
+  const plusNote = document.getElementById('plusNote') as HTMLInputElement | null;
+  const plusGrantBtn = document.getElementById('plusGrantBtn') as HTMLButtonElement | null;
+  const plusLoadBtn = document.getElementById('plusLoadBtn') as HTMLButtonElement | null;
+  let plusRows: PlusEntitlement[] = [];
+  const crawlWrap = document.getElementById('crawlWrap');
+  const crawlSub = document.getElementById('crawlSub');
+  let crawlRuns: CrawlRun[] = [];
+  let crawlJobs: { status: string; count: number }[] = [];
   const search = document.getElementById('adminSearch') as HTMLInputElement | null;
   const shown = document.getElementById('adminShown');
   const statLogs = document.getElementById('statLogs');
@@ -217,15 +273,25 @@ const l2Chapters = titles.reduce((n, t) => n + internalChapterCount(t), 0);
         }
       }
       if (!res.ok) throw new Error(`API ${res.status}`);
-      const data = (await res.json()) as { ok?: boolean; titles?: ApiTitleRow[]; takedowns?: ApiTakedown[] };
+      const data = (await res.json()) as {
+        ok?: boolean;
+        titles?: ApiTitleRow[];
+        takedowns?: ApiTakedown[];
+        crawlRuns?: CrawlRun[];
+        crawlJobs?: { status: string; count: number }[];
+      };
       if (!data.ok || !Array.isArray(data.titles) || data.titles.length === 0) {
         throw new Error('D1 未有 title 資料（先跑 sync-d1）');
       }
       apiStates = new Map(data.titles.map((t) => [t.id, t]));
       apiLogs = Array.isArray(data.takedowns) ? data.takedowns : [];
+      crawlRuns = Array.isArray(data.crawlRuns) ? data.crawlRuns : [];
+      crawlJobs = Array.isArray(data.crawlJobs) ? data.crawlJobs : [];
       apiMode = true;
       if (backendEl) backendEl.textContent = `D1 已接線（${data.titles.length} 部；寫入即時生效）`;
       if (logSub) logSub.textContent = '顯示 D1 takedown 紀錄（即時生效）；可匯出 CSV。';
+      renderCrawl();
+      void loadPlus();
     } catch (err) {
       apiMode = false;
       if (backendEl) {
@@ -437,6 +503,98 @@ const l2Chapters = titles.reduce((n, t) => n + internalChapterCount(t), 0);
     renderRows();
     window.dispatchEvent(new CustomEvent('jgb:toast', { detail: `${row.title}：模式改為 ${sel.value}（本機）` }));
   });
+
+  function renderCrawl(): void {
+    if (!crawlWrap) return;
+    if (!apiMode) {
+      crawlWrap.innerHTML = `<div class="empty-state" style="border:0;border-radius:0"><b>本機預覽模式</b><span>連線 D1 後會顯示 crawl_run 紀錄與 crawl_job 隊列。</span></div>`;
+      return;
+    }
+    const jobPart = crawlJobs.length
+      ? crawlJobs.map((j) => `${escapeHtml(j.status)} ${j.count}`).join(' · ')
+      : 'crawl_job 暫無工作';
+    if (crawlSub) crawlSub.textContent = `crawl_job 隊列：${jobPart}；最近 sync-d1 紀錄如下。`;
+    if (crawlRuns.length === 0) {
+      crawlWrap.innerHTML = `<div class="empty-state" style="border:0;border-radius:0"><b>未有 crawl_run 紀錄</b><span>執行 sync-d1 或 crawler 後會出現。</span></div>`;
+      return;
+    }
+    crawlWrap.innerHTML = `<table class="admin-table"><thead><tr><th>#</th><th>來源</th><th>狀態</th><th>開始</th><th>完成</th><th>Stats</th></tr></thead><tbody>${crawlRuns
+      .map((c) => {
+        let desc = c.stats;
+        try {
+          const s = JSON.parse(c.stats || '{}') as Record<string, unknown>;
+          desc = Object.entries(s).map(([k, v]) => `${k}=${typeof v === 'object' ? JSON.stringify(v) : String(v)}`).join(' · ');
+        } catch {
+          /* keep raw */
+        }
+        return `<tr><td>${c.id}</td><td>${escapeHtml(c.source)}</td><td>${escapeHtml(c.status)}</td><td>${escapeHtml(new Date(c.started_at * 1000).toLocaleString('zh-HK', { hour12: false }))}</td><td>${c.finished_at ? escapeHtml(new Date(c.finished_at * 1000).toLocaleString('zh-HK', { hour12: false })) : '—'}</td><td class="muted small">${escapeHtml(desc)}</td></tr>`;
+      })
+      .join('')}</tbody></table>`;
+  }
+
+  async function loadPlus(): Promise<void> {
+    if (!plusWrap) return;
+    if (!apiMode) {
+      plusWrap.innerHTML = `<div class="empty-state" style="border:0;border-radius:0"><b>Plus 開通需要 D1 API</b><span>本機預覽模式未能寫入會員資料。</span></div>`;
+      return;
+    }
+    try {
+      const res = await apiFetch('/api/admin/plus');
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; entitlements?: PlusEntitlement[]; error?: string };
+      if (!res.ok || !data.ok) throw new Error(data.error || `API ${res.status}`);
+      plusRows = Array.isArray(data.entitlements) ? data.entitlements : [];
+      renderPlus();
+    } catch (err) {
+      plusWrap.innerHTML = `<div class="empty-state" style="border:0;border-radius:0"><b>讀取 Plus 名單失敗</b><span>${escapeHtml(err instanceof Error ? err.message : String(err))}</span></div>`;
+    }
+  }
+
+  function renderPlus(): void {
+    if (!plusWrap) return;
+    if (plusRows.length === 0) {
+      plusWrap.innerHTML = `<div class="empty-state" style="border:0;border-radius:0"><b>未有 Plus 會員</b><span>用上面 email 開通第一個會員。</span></div>`;
+      return;
+    }
+    const now = Math.floor(Date.now() / 1000);
+    plusWrap.innerHTML = `<table class="admin-table"><thead><tr><th>Email</th><th>狀態</th><th>到期</th><th>來源</th><th>更新時間</th></tr></thead><tbody>${plusRows
+      .map((p) => {
+        const active = p.active_until === null || p.active_until > now;
+        const until = p.active_until === null ? '永久' : new Date(p.active_until * 1000).toLocaleString('zh-HK', { hour12: false });
+        return `<tr><td>${escapeHtml(p.email)}</td><td>${active ? 'Plus 生效中' : '已過期'}</td><td>${escapeHtml(until)}</td><td>${escapeHtml(p.source || 'manual')}</td><td>${escapeHtml(new Date(p.updated_at * 1000).toLocaleString('zh-HK', { hour12: false }))}</td></tr>`;
+      })
+      .join('')}</tbody></table>`;
+  }
+
+  plusGrantBtn?.addEventListener('click', async () => {
+    if (!apiMode) {
+      window.dispatchEvent(new CustomEvent('jgb:toast', { detail: 'Plus 開通需要 D1 API（先取消 token prompt／連線後台）' }));
+      return;
+    }
+    const email = plusEmail?.value.trim() ?? '';
+    if (!email) {
+      window.dispatchEvent(new CustomEvent('jgb:toast', { detail: '請先輸入用戶 email' }));
+      return;
+    }
+    const days = Number(plusDays?.value ?? 30);
+    plusGrantBtn.disabled = true;
+    try {
+      const res = await apiFetch('/api/admin/plus', {
+        method: 'POST',
+        body: JSON.stringify({ email, days, note: plusNote?.value.trim() ?? '' }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; plus?: { active?: boolean; until?: number | null } };
+      if (!res.ok || !data.ok) throw new Error(data.error || `API ${res.status}`);
+      window.dispatchEvent(new CustomEvent('jgb:toast', { detail: `已開通 Plus：${email}（${days === 0 ? '永久' : `${days} 日`}）` }));
+      if (plusEmail) plusEmail.value = '';
+      if (plusNote) plusNote.value = '';
+      await loadPlus();
+    } catch (err) {
+      window.dispatchEvent(new CustomEvent('jgb:toast', { detail: `開通失敗：${err instanceof Error ? err.message : String(err)}` }));
+    } finally {
+      plusGrantBtn.disabled = false;
+    }
+  });
+  plusLoadBtn?.addEventListener('click', () => void loadPlus());
 
   search?.addEventListener('input', renderRows);
 

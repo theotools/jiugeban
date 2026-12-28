@@ -17,6 +17,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCopymangaChapter, COPYMANGA } from './adapters/copymanga.mjs';
 import { parseChapterPages, ZAIMANHUA } from './adapters/zaimanhua.mjs';
+import { MANGABZ, parseMangabzChapterMeta, parseMangabzImagePayload } from './adapters/mangabz.mjs';
+import { parse8comicChapterPages, EIGHTCOMIC } from './adapters/8comic.mjs';
+import { buildManhuaguiPages, MANHUAGUI } from './adapters/manhuagui.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -36,6 +39,7 @@ const TOP = Number(args.top ?? 20);
 const CONCURRENCY = Math.max(1, Number(args.concurrency ?? 6));
 const MAX = Number(args.max ?? 0);
 const KEYS = args.keys ? String(args.keys).split(',').map((s) => s.trim()).filter(Boolean) : null;
+const PROXY = String(args.proxy ?? process.env.MANHUAGUI_PROXY ?? '').trim();
 const OUT = path.join(OUT_DIR, `${SOURCE}.json`);
 const log = (m) => console.log(`[crawl:${SOURCE}] ${m}`);
 
@@ -43,6 +47,10 @@ const UA_DESKTOP =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const UA_ZMH =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const UA_MANGABZ =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:143.0) Gecko/20100101 Firefox/143.0';
+const UA_MHG =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -64,6 +72,134 @@ async function fetchText(url, headers, tries = 3) {
   throw lastErr ?? new Error('fetch failed');
 }
 
+async function mangabzPagesFor(_sourceTitle, ch) {
+  const base = MANGABZ.home.replace(/\/$/, '');
+  const chapterUrl = `${base}/m${ch.sourceChapterId}/`;
+  const headers = { 'User-Agent': UA_MANGABZ, Referer: `${base}/`, 'Accept-Language': 'zh-TW,zh;q=0.9' };
+  const html = await fetchText(chapterUrl, headers);
+  const meta = parseMangabzChapterMeta(html);
+  const results = new Array(meta.imageCount).fill(null);
+  const apiHeaders = { ...headers, Referer: chapterUrl, 'X-Requested-With': 'XMLHttpRequest' };
+  async function fetchOne(page) {
+    const qs = new URLSearchParams({
+      cid: meta.cid,
+      page: String(page),
+      key: '',
+      _cid: meta.cid,
+      _mid: meta.mid,
+      _dt: meta.viewSignDt,
+      _sign: meta.viewSign,
+    });
+    const packed = await fetchText(`${base}/chapterimage.ashx?${qs.toString()}`, apiHeaders);
+    return parseMangabzImagePayload(packed);
+  }
+  async function worker() {
+    while (true) {
+      const start = nextPage;
+      nextPage += 2;
+      if (start > meta.imageCount) return;
+      try {
+        const urls = await fetchOne(start);
+        if (urls[0]) results[start - 1] = { url: urls[0] };
+        if (urls[1] && start < meta.imageCount) results[start] = { url: urls[1] };
+      } catch (err) {
+        if (!results[start - 1]) results[start - 1] = { error: err };
+      }
+      await sleep(30);
+    }
+  }
+  let nextPage = 1;
+  await Promise.all(Array.from({ length: Math.min(4, Math.ceil(meta.imageCount / 2)) }, () => worker()));
+  // 補漏（例如 API 只回一張）
+  for (let i = 0; i < meta.imageCount; i++) {
+    if (results[i] && results[i].url) continue;
+    const urls = await fetchOne(i + 1).catch(() => []);
+    if (!urls[0]) throw new Error(`mangabz page ${i + 1} missing`);
+    results[i] = { url: urls[0] };
+  }
+  const pages = results.map((r) => ({ url: r.url }));
+  if (pages.length === 0) throw new Error('mangabz: no pages');
+  return { pages, expiresAt: null };
+}
+
+async function eightcomicPagesFor(sourceTitle, ch) {
+  const url = `${EIGHTCOMIC.readerBase}new-${sourceTitle.externalId}.html?ch=${encodeURIComponent(ch.sourceChapterId)}`;
+  const html = await fetchText(url, {
+    'User-Agent': UA_DESKTOP,
+    Referer: EIGHTCOMIC.home,
+    'Accept-Language': 'zh-TW,zh;q=0.9',
+  });
+  const urls = parse8comicChapterPages(html, ch.sourceChapterId);
+  return { pages: urls.map((u) => ({ url: u })), expiresAt: null };
+}
+
+let mhgBrowser = null;
+let mhgPage = null;
+let mhgChain = Promise.resolve();
+
+function manhuaguiProxyUrl(pathname) {
+  const direct = `${MANHUAGUI.home.replace(/\/$/, '')}/${String(pathname).replace(/^\//, '')}`;
+  if (!PROXY) return direct;
+  const base = PROXY.replace(/\/?$/, '/');
+  if (/translate\.goog/i.test(base)) {
+    const u = new URL(direct);
+    return `${base}${u.pathname.replace(/^\//, '')}${u.search}${u.search ? '&' : '?'}_x_tr_sl=zh-CN&_x_tr_tl=zh-TW&_x_tr_hl=zh-TW`;
+  }
+  return `${base}${direct}`;
+}
+
+async function manhuaguiPagesFor(sourceTitle, ch) {
+  const run = async () => {
+    if (!mhgBrowser) {
+      const { chromium } = await import('@playwright/test');
+      mhgBrowser = await chromium.launch({ headless: true });
+      const ctx = await mhgBrowser.newContext({ userAgent: UA_MHG, locale: 'zh-TW' });
+      await ctx.route('**/*', (route) => {
+        const req = route.request();
+        const type = req.resourceType();
+        const u = req.url();
+        if (type === 'image' || type === 'media' || type === 'font') return route.abort();
+        if (/doubleclick|googletagmanager|exdynsrv|sitemaji|holmesmind|apx\.appier|scupio|criteo|aralego|adbottw|prebid|hinet\.net/i.test(u)) {
+          return route.abort();
+        }
+        return route.continue();
+      });
+      mhgPage = await ctx.newPage();
+    }
+    const url = manhuaguiProxyUrl(`comic/${sourceTitle.externalId}/${ch.sourceChapterId}.html`);
+    await mhgPage.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await mhgPage.waitForFunction(
+      () => {
+        const w = window;
+        const filePath = w.pVars && w.pVars.manga && w.pVars.manga.filePath;
+        const len = w.cInfo && w.cInfo.len;
+        const first = (w.pVars && w.pVars.curFile) || document.querySelector('#mangaFile')?.getAttribute('src');
+        return Boolean(filePath && len && first);
+      },
+      { timeout: 25000 },
+    );
+    const meta = await mhgPage.evaluate(() => {
+      const w = window;
+      const filePath = (w.pVars && w.pVars.manga && w.pVars.manga.filePath) || '';
+      const len = (w.cInfo && w.cInfo.len) || 0;
+      const first = (w.pVars && w.pVars.curFile) || document.querySelector('#mangaFile')?.getAttribute('src') || '';
+      return { filePath, len, first };
+    });
+    return buildManhuaguiPages(meta.filePath, meta.first, meta.len);
+  };
+  const next = mhgChain.then(run, run);
+  mhgChain = next.catch(() => {});
+  return next;
+}
+
+async function closeHelpers() {
+  if (mhgBrowser) {
+    await mhgBrowser.close().catch(() => {});
+    mhgBrowser = null;
+    mhgPage = null;
+  }
+}
+
 async function pagesFor(sourceTitle, ch) {
   if (SOURCE === 'copymanga') {
     const url = `${COPYMANGA.home}comic/${encodeURIComponent(sourceTitle.externalKey)}/chapter/${ch.sourceChapterId}`;
@@ -81,6 +217,9 @@ async function pagesFor(sourceTitle, ch) {
     const parsed = parseChapterPages(html);
     return { pages: parsed.pages, expiresAt: parsed.expiresAt };
   }
+  if (SOURCE === 'mangabz') return mangabzPagesFor(sourceTitle, ch);
+  if (SOURCE === '8comic') return eightcomicPagesFor(sourceTitle, ch);
+  if (SOURCE === 'manhuagui') return manhuaguiPagesFor(sourceTitle, ch);
   throw new Error(`crawl-pages: unsupported source ${SOURCE}`);
 }
 
@@ -167,6 +306,7 @@ async function main() {
 
   await mkdir(OUT_DIR, { recursive: true });
   await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
+  await closeHelpers();
   await save();
   log(`完成：成功 ${done} 話、失敗 ${failed} 話、新頁數 ${pagesTotal}；總耗時 ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 }

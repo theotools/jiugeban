@@ -47,6 +47,30 @@ export function stripHtml(s) {
   );
 }
 
+/** 由 browser 拎到 manhuagui 章節 metadata（filePath／第一頁 signed URL／總頁數）→ 全部頁 URL */
+export function buildManhuaguiPages(filePath, firstUrl, total) {
+  const len = Number(total);
+  if (!filePath || !firstUrl || !Number.isFinite(len) || len <= 0) {
+    throw new SourceError('PARSE_ERROR', 'manhuagui: chapter metadata missing', { source: MANHUAGUI.key });
+  }
+  const first = /^https?:\/\//.test(firstUrl)
+    ? firstUrl
+    : new URL(firstUrl.replace(/^\//, ''), filePath.endsWith('/') ? filePath : `${filePath}/`).toString();
+  const m = first.match(/^(.*?\/)(\d+)(\.[^/?#]+(?:\.[^/?#]+)?)(\?.*)?$/);
+  if (!m) throw new SourceError('PARSE_ERROR', 'manhuagui: unexpected page url format', { source: MANHUAGUI.key });
+  const [, dir, num, ext, query = ''] = m;
+  const width = num.length;
+  const pages = Array.from({ length: len }, (_, i) => ({
+    url: `${dir}${String(i + 1).padStart(width, '0')}${ext}${query}`,
+  }));
+  let expiresAt = null;
+  try {
+    const e = new URL(first).searchParams.get('e');
+    if (e && /^\d+$/.test(e)) expiresAt = Number(e);
+  } catch { /* ignore */ }
+  return { pages, expiresAt };
+}
+
 export function mapStatus(raw) {
   const s = clean(raw);
   if (/連載中|连载中/.test(s)) return 'ongoing';

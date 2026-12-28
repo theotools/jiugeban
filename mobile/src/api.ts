@@ -1,0 +1,120 @@
+import Constants from 'expo-constants';
+
+import type { AccountUser, MobileState, ReaderData, SyncResponse, Title, TitleDetail } from './types';
+
+const extra = (Constants.expoConfig?.extra ?? {}) as {
+  apiBase?: string;
+  eas?: { projectId?: string };
+};
+
+export const API_BASE = (
+  process.env.EXPO_PUBLIC_API_BASE ||
+  extra.apiBase ||
+  'https://jiugeban.pages.dev'
+).replace(/\/+$/, '');
+
+export const EAS_PROJECT_ID = process.env.EXPO_PUBLIC_EAS_PROJECT_ID || extra.eas?.projectId || '';
+
+export function assetUrl(path: string): string {
+  if (/^(https?:|file:)/.test(path)) return path;
+  return `${API_BASE}${path.startsWith('/') ? '' : '/'}${path}`;
+}
+
+interface ApiOptions {
+  method?: string;
+  body?: unknown;
+  token?: string | null;
+}
+
+export async function api<T>(path: string, opts: ApiOptions = {}): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+  try {
+    const headers: Record<string, string> = { Accept: 'application/json' };
+    if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
+    if (opts.token) headers.Authorization = `Bearer ${opts.token}`;
+    const res = await fetch(`${API_BASE}${path}`, {
+      method: opts.method ?? 'GET',
+      headers,
+      body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+      signal: controller.signal,
+    });
+    const data = (await res.json().catch(() => ({}))) as T & { ok?: boolean; error?: string };
+    if (!res.ok || data.ok === false) {
+      throw new Error(data.error || `HTTP ${res.status}`);
+    }
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function getHome(limit = 30): Promise<Title[]> {
+  const data = await api<{ titles: Title[] }>(`/api/mobile/home?limit=${limit}`);
+  return data.titles;
+}
+
+export async function getRank(limit = 50): Promise<Title[]> {
+  const data = await api<{ titles: Title[] }>(`/api/mobile/rank?limit=${limit}`);
+  return data.titles;
+}
+
+export async function searchTitles(q: string): Promise<Title[]> {
+  const data = await api<{ titles: Title[] }>(`/api/mobile/search?q=${encodeURIComponent(q)}`);
+  return data.titles;
+}
+
+export async function getTitleDetail(slug: string): Promise<TitleDetail> {
+  return api<TitleDetail>(`/api/mobile/manga/${encodeURIComponent(slug)}`);
+}
+
+export async function getReader(chapterId: string): Promise<ReaderData> {
+  return api<ReaderData>(`/api/mobile/read/${encodeURIComponent(chapterId)}`);
+}
+
+export async function getMe(token: string): Promise<AccountUser | null> {
+  const data = await api<{ user: AccountUser | null }>('/api/auth/me', { token });
+  return data.user;
+}
+
+export async function registerAccount(
+  email: string,
+  password: string,
+  displayName: string,
+): Promise<{ user: AccountUser; token: string }> {
+  return api<{ user: AccountUser; token: string }>('/api/auth/register', {
+    method: 'POST',
+    body: { email, password, displayName },
+  });
+}
+
+export async function loginAccount(email: string, password: string): Promise<{ user: AccountUser; token: string }> {
+  return api<{ user: AccountUser; token: string }>('/api/auth/login', {
+    method: 'POST',
+    body: { email, password },
+  });
+}
+
+export async function logoutAccount(token: string): Promise<void> {
+  await api('/api/auth/logout', { method: 'POST', token }).catch(() => {});
+}
+
+export async function syncState(
+  token: string,
+  state: MobileState,
+  mode: 'replace' | 'merge' = 'replace',
+): Promise<SyncResponse> {
+  return api<SyncResponse>('/api/me/sync', {
+    method: 'POST',
+    token,
+    body: { ...state, mode },
+  });
+}
+
+export async function postProgress(token: string, history: unknown): Promise<void> {
+  await api('/api/me/progress', { method: 'POST', token, body: { history } }).catch(() => {});
+}
+
+export async function postPushToken(token: string, pushToken: string, platform: string): Promise<void> {
+  await api('/api/me/push-token', { method: 'POST', token, body: { token: pushToken, platform } });
+}

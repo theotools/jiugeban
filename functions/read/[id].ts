@@ -132,10 +132,20 @@ ${imgs}
   var imgs=Array.prototype.slice.call(document.querySelectorAll('#readerPages img'));
   var bar=document.getElementById('readerProgress');
   function currentPage(){var seen=1;var threshold=window.innerHeight*0.72;for(var i=0;i<imgs.length;i++){var r=imgs[i].getBoundingClientRect();if(r.top<threshold)seen=i+1;}return Math.max(1,Math.min(data.total,seen));}
-  var lastSave=0,timer;
-  function save(){lastSave=Date.now();var list=read();var item=list.find(function(h){return h.chapterId===data.chapterId});if(!item)return;item.page=currentPage();item.at=Date.now();write(list);}
-  function onScroll(){var doc=document.documentElement;var max=doc.scrollHeight-window.innerHeight;var ratio=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;if(bar)bar.style.transform='scaleX('+ratio+')';if(Date.now()-lastSave>1200)save();else{clearTimeout(timer);timer=setTimeout(save,800);}}
-  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('pagehide',save);
+  var lastSave=0,timer,lastPush=0;
+  function pushProgress(item,beacon){
+    try{
+      if(!localStorage.getItem('jgb_account_user')) return;
+      var body=JSON.stringify({history:item});
+      if(beacon&&navigator.sendBeacon){navigator.sendBeacon('/api/me/progress',new Blob([body],{type:'application/json'}));return;}
+      if(Date.now()-lastPush<3000) return;
+      lastPush=Date.now();
+      fetch('/api/me/progress',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){});
+    }catch(e){}
+  }
+  function save(beacon){lastSave=Date.now();var list=read();var item=list.find(function(h){return h.chapterId===data.chapterId});if(!item)return;item.page=currentPage();item.at=Date.now();write(list);pushProgress(item,!!beacon);}
+  function onScroll(){var doc=document.documentElement;var max=doc.scrollHeight-window.innerHeight;var ratio=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;if(bar)bar.style.transform='scaleX('+ratio+')';if(Date.now()-lastSave>1200)save(false);else{clearTimeout(timer);timer=setTimeout(function(){save(false)},800);}}
+  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('pagehide',function(){save(true)});
   var startPage=previous&&previous.page?previous.page:1;
   if(startPage>1&&imgs[startPage-1]){requestAnimationFrame(function(){var root=document.documentElement;var old=root.style.scrollBehavior;root.style.scrollBehavior='auto';var y=imgs[startPage-1].getBoundingClientRect().top+window.scrollY-64;window.scrollTo(0,Math.max(0,y));root.style.scrollBehavior=old;onScroll();});}
   onScroll();

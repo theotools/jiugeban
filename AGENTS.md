@@ -8,29 +8,29 @@
 
 ## ⭐ 接手狀態（handoff 時睇呢段先）
 
-**更新日期：2026-12-28（第六 slice：動態 Reader＋copymanga Top 60 全章節 page list；可站內閱讀 10,901 話；已部署）**
+**更新日期：2026-12-29（第七 slice：內容覆蓋＋帳號雲端同步＋Plus 骨架＋Expo App MVP；已部署）**
 
-已建立／已設定：Cloudflare Pages project `jiugeban`；D1 `jiugeban`（remote apply 0001–0004＋sync-d1；55,767 章節 id、10,901 章節有 `pages_json`）；R2 `jiugeban-images`（image bytes cache；Komiic 72 張圖預熱）。Admin 用 Pages secret `ADMIN_TOKEN`（repo 外 `ADMIN_TOKEN.txt`）；Cloudflare Access 未設。
-**第六 slice 已 deploy：** `/read/[id]` 改 Function 動態 Reader（由 D1 `pages_json`＋R2/D1 `/i/` 產生，唔再 static build 每話）；`scripts/crawl-pages.mjs` 已抓完 copymanga Top 60 全部 10,862 話 page list（約 43 萬圖片 URL），可站內閱讀由 61 → **10,901 話（21.1%）**；Top 60 作品可讀率約 79%；作品頁可讀章節排先＋「只看可讀」filter。
+已建立／已設定：Cloudflare Pages project `jiugeban`；D1 `jiugeban`（remote apply 0001–0005＋sync-d1；210 部、55,109 章節版本、17,680 章節有 `pages_json`、601,221 條 page_cache、`user_*` 帳號／同步／Plus 表）；R2 `jiugeban-images`（image bytes cache；Komiic 72 張圖預熱）。Admin 用 Pages secret `ADMIN_TOKEN`（repo 外 `ADMIN_TOKEN.txt`）；Cloudflare Access 未設。
+**第七 slice 已 deploy：** ①`build-library` 章節配對加中文數字／Chapter N 正規化＋尾段去重（canonical 章節 51,734 → **47,824**，alt 7,285，總章節 id 55,109）；`crawl-pages` 新增 Mangabz／8comic／Manhuagui extractor，已抓 Zaimanhua 全 28 部（1,429 新頁）＋8comic 全 36 部（5,339 話，約 12 萬新頁），可讀由 10,901 → **17,680 話（37.0%）**；②`/account` email+密碼帳號、訪客資料合併上雲、書架／進度／每日 9½ 自動同步、Reader 進度 `/api/me/progress`；Plus entitlement 骨架＋admin 手動開通（真付款未接）；③`mobile/` Expo SDK 58 RN App MVP＋`/api/mobile/*`（首頁／排行／搜尋／詳情／Reader／書架／離線下載／Push token 骨架；未真機驗、未上架、AdMob 待接）。
 
 ```text
-npm run check       → 0 errors / 0 warnings / 1 hint
-npm run test:smoke  → 15 項通過（8 源 parser fixture + 210 部 canonical、55,759 章節 id、4,032 個 alt 線路、20 個站內版本）
-npm run build       → 238 pages（約 7s；prebuild = build-library + build-index）
-npm run test:e2e    → 4 項通過（Playwright：home/search、manga/reader、D1 L0 410＋搜尋過濾、epoch 注入）
-npm run monitor -- --limit=4 → production 只讀抽查 OK（health 200、圖片 4/4）
+npm run check       → 0 errors / 0 warnings / 0 hints（91 files）
+npm run test:smoke  → 19 項通過（10 個 parser／章節 key fixture + 210 部 canonical、55,109 章節 id、17,680 個站內版本、7,285 個 alt 線路）
+npm run build       → 219 pages（約 8s；prebuild = build-library + build-index）
+npm run test:e2e    → 12 項通過（Playwright：帳號 API／UI、mobile API／Bearer auth、admin L0／epoch、pending、8 源 L2、onboarding、每日9½、home/search/reader）
+cd mobile && npx tsc --noEmit && npx expo export --platform android → 通過（未真機跑 emulator）
 ```
 
 **真實資料（8 個來源）：**
-- **拷貝漫畫**（API v3，total 57,095）：60 部、10,854 話；6 部 12 話 L2；AES 內頁全通。
-- **Mangabz**（繁中 L1）：40 部、9,928 話；章節外連 `mangabz.com/m{id}/`。
-- **8comic 無限動漫**（繁中 L1）：36 部、5,339 話；外連 `articles.onemoreplace.tw/online/new-{comicId}.html?ch={ch}`。
-- **再漫畫**（API）：28 部、1,434 話；4 部 8 話 L2（51 頁）。
-- **看漫畫 Manhuagui**（繁中 L1）：12 部、5,839 話；本地 DNS 將 manhuagui 指去 198.18.x timeout，sync 用 translate.goog 抓取代理（`--proxy`／`MANHUAGUI_PROXY`）完成；production 可直連。
+- **拷貝漫畫**（API v3，total 57,095）：60 部、10,862 話；Top 60 全部章節 L2；AES 內頁全通。
+- **Mangabz**（L2 extractor 已加）：40 部、9,928 話；已抓 9 話樣本（chapterimage.ashx packed JS + page API，54 頁）；其餘 L1。
+- **8comic 無限動漫**（L2 extractor 已加）：36 部、5,339 話；**全部 5,339 話 page list 已抓**（inline JS vm 解碼，多種混淆變數名通用）。
+- **再漫畫**（API）：28 部、1,434 話；**全部 28 部 page list 已抓**（1,429 話新頁；簽名 TTL 短，`/i` 每次 fresh resolve）。
+- **看漫畫 Manhuagui**（L2 extractor 已加）：12 部、5,839 話；本地 DNS timeout，sync／crawl 用 translate.goog proxy；已抓 5 話樣本（browser 拎 filePath＋signed URL；production `/i/` 實測 200）。
 - **包子漫畫 Baozimh**（L1）：14 部、12,452 話；baozimh.org HTML JSON-LD + GoDa API `api-get-v3.mgsearcher.com`；部分 `/hots` 舊 slug 404 跳過。
 - **漫畫人 Manhuaren**（L1）：24 部、5,941 話；App API 匿名 token（RSA + gsn md5）；章節外連 `manhuaren.com/m{sectionId}/`。
 - **Komiic**（L1）：24 部、4,050 話；GraphQL `https://komiic.com/api/query`；只取 REGULAR／adult:false。
-- `build-library.mjs` 保守合併 → **210 部 canonical**；19 部多線路（4,032 alt）；`sources/*.json` 同 `library.json` 有 commit。
+- `build-library.mjs` 保守合併＋章節數字／標題配對去重 → **210 部 canonical**；19 部多線路（7,285 alt）；`sources/*.json` 同 `library.json` 有 commit（library ≈89.7MB，仍 <100MB）。
 
 **已實測（唔使重做）：**
 - 新增四源 adapter 真 sync 成功：baozimh 14 部／12,452 話、manhuaren 24 部／5,941 話、komiic 24 部／4,050 話、manhuagui 12 部／5,839 話。

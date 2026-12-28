@@ -16,6 +16,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as OpenCC from 'opencc-js';
+import { chapterNumberKey, normChapterTitle } from './lib/chapter-key.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -69,7 +70,7 @@ function normChap(s) {
   const raw = String(s ?? '');
   let hit = chapCache.get(raw);
   if (hit !== undefined) return hit;
-  hit = norm(raw).replace(/(\d+)/g, (m) => String(parseInt(m, 10)));
+  hit = normChapterTitle(raw);
   chapCache.set(raw, hit);
   return hit;
 }
@@ -277,49 +278,72 @@ async function main() {
     if (othersRaw.length > 0) {
       mergedGroups += 1;
 
-      const primaryKeys = new Set(chapters.map((c) => normChap(c.title)).filter(Boolean));
+      const canonicalTitleKeys = new Set(chapters.map((c) => normChap(c.title)).filter(Boolean));
+      const canonicalNumKeys = new Set(chapters.map((c) => chapterNumberKey(c.title)).filter(Boolean));
+      let matchedByTitle = 0;
+      let matchedByNumber = 0;
+      let matchedByPosition = 0;
 
       for (const other of othersRaw) {
         const otherChaps = other.chapters.map((c) => decorateChapter(other, c));
-        const used = new Set();
-        let matches = 0;
+        const usedOther = new Set();
+        const matchedPrimary = new Set();
 
-        // 先靠正規化章節標題配對
-        for (const pc of chapters) {
-          const key = normChap(pc.title);
+        // 1) 正規化章節標題完全一樣
+        for (let oi = 0; oi < otherChaps.length; oi++) {
+          const key = normChap(otherChaps[oi].title);
           if (!key) continue;
-          const hit = otherChaps.find((oc, oi) => !used.has(oi) && normChap(oc.title) === key);
-          if (hit) {
-            used.add(otherChaps.indexOf(hit));
-            (pc.alt ??= []).push(hit);
-            matches += 1;
+          const pi = chapters.findIndex((pc, i) => !matchedPrimary.has(i) && normChap(pc.title) === key);
+          if (pi >= 0) {
+            (chapters[pi].alt ??= []).push(otherChaps[oi]);
+            matchedPrimary.add(pi);
+            usedOther.add(oi);
+            matchedByTitle += 1;
           }
         }
 
-        if (matches === 0 && otherChaps.length === chapters.length && otherChaps.length > 0) {
+        // 2) 章節數字 key（第1話／第01话／第一話／Chapter 1 互通；卷／番外分開）
+        for (let oi = 0; oi < otherChaps.length; oi++) {
+          if (usedOther.has(oi)) continue;
+          const nk = chapterNumberKey(otherChaps[oi].title);
+          if (!nk) continue;
+          const pi = chapters.findIndex((pc, i) => !matchedPrimary.has(i) && chapterNumberKey(pc.title) === nk);
+          if (pi >= 0) {
+            (chapters[pi].alt ??= []).push(otherChaps[oi]);
+            matchedPrimary.add(pi);
+            usedOther.add(oi);
+            matchedByNumber += 1;
+          }
+        }
+
+        if (usedOther.size === 0 && otherChaps.length === chapters.length && otherChaps.length > 0) {
           // 標題完全唔同（例如「第1話」vs「1」）但章節數一樣：按排序位置對齊
           otherChaps.forEach((oc, i) => {
             (chapters[i].alt ??= []).push(oc);
-            used.add(i);
+            usedOther.add(i);
+            matchedPrimary.add(i);
           });
-          matches = otherChaps.length;
+          matchedByPosition += otherChaps.length;
         }
 
-        if (matches > 0) {
-          // 未配對到嘅其他線路章節（特別篇／番外）補喺尾
-          otherChaps.forEach((oc, i) => {
-            if (!used.has(i)) {
-              const k = normChap(oc.title);
-              if (k && primaryKeys.has(k)) return;
-              chapters.push(oc);
-            }
-          });
-        } else {
-          // 完全配唔到：保留 other 章節，唔好唔見
-          for (const oc of otherChaps) chapters.push(oc);
+        // 未配對到嘅其他線路章節（特別篇／番外／新章）補喺尾；
+        // 但如果 canonical 已經有同標題或同章節號，代表係重複，唔好再 append 一次。
+        for (let oi = 0; oi < otherChaps.length; oi++) {
+          if (usedOther.has(oi)) continue;
+          const oc = otherChaps[oi];
+          const tk = normChap(oc.title);
+          const nk = chapterNumberKey(oc.title);
+          if ((tk && canonicalTitleKeys.has(tk)) || (nk && canonicalNumKeys.has(nk))) continue;
+          chapters.push(oc);
+          if (tk) canonicalTitleKeys.add(tk);
+          if (nk) canonicalNumKeys.add(nk);
         }
       }
       // 保留 primary 章節順序；其他線路未配對到嘅章節已補喺尾（唔好再按 order 重排，跨源 order scale 唔同）
+      if (matchedByNumber > 0 || matchedByPosition > 0) {
+        // 只喺有需要時 log，避免正常 rebuild 太嘈
+        if (matchedByNumber > 200) log(`  ${primaryRaw.slug}: 數字配對 ${matchedByNumber} 話、位置配對 ${matchedByPosition} 話`);
+      }
     }
 
     // 合併 metadata

@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import AccountBar from '../components/AccountBar.astro';
+---
+
+<Base title="帳號與跨裝置同步" description="登入九格半帳號，將書架、閱讀進度與每日金幣同步到雲端；訪客亦可免登入使用。" noindex>
+  <div class="container account-page">
+    <header class="page-head">
+      <h1>帳號與跨裝置同步</h1>
+      <p>訪客可以照常閱讀；登入後會自動將這個裝置的書架、閱讀進度、金幣與簽到狀態合併上雲，之後每次改動即時同步。</p>
+    </header>
+
+    <AccountBar />
+
+    <section class="account-card" id="authGuest" data-logged-out-only>
+      <div class="account-tabs" role="tablist" aria-label="登入或註冊">
+        <button type="button" class="chip on" id="tabLogin" role="tab" aria-selected="true">登入</button>
+        <button type="button" class="chip" id="tabRegister" role="tab" aria-selected="false">建立帳號</button>
+      </div>
+      <form id="authForm" class="account-form" autocomplete="on">
+        <label class="account-field">
+          <span>Email</span>
+          <input id="authEmail" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" />
+        </label>
+        <label class="account-field" id="displayNameField" hidden>
+          <span>顯示名稱（可選）</span>
+          <input id="authDisplayName" name="displayName" type="text" maxlength="60" autocomplete="nickname" placeholder="例如：九格半讀者" />
+        </label>
+        <label class="account-field">
+          <span>密碼</span>
+          <input id="authPassword" name="password" type="password" required minlength="8" maxlength="128" autocomplete="current-password" placeholder="最少 8 個字元" />
+        </label>
+        <p class="account-hint" id="authModeHint">用 email 同密碼登入；現有裝置資料會同雲端合併。</p>
+        <div class="account-form-actions">
+          <button class="btn btn-primary" type="submit" id="authSubmit">登入</button>
+          <span class="account-error" id="authError" role="alert"></span>
+        </div>
+      </form>
+      <p class="account-footnote">帳號系統係九格半自有會員地基；日後 Plus 付款、App 登入與 Push 追更都會沿用同一個帳號。</p>
+    </section>
+
+    <section class="account-card" id="authUserCard" data-logged-in-only hidden>
+      <h2 class="section-title">已登入</h2>
+      <dl class="account-facts">
+        <div><dt>Email</dt><dd data-account-email>—</dd></div>
+        <div><dt>會員狀態</dt><dd data-account-plus>免費版</dd></div>
+        <div><dt>同步狀態</dt><dd data-account-status>—</dd></div>
+      </dl>
+      <div class="account-form-actions">
+        <button class="btn btn-primary" type="button" id="syncMergeBtn">合併本機資料到雲端</button>
+        <button class="btn btn-soft" type="button" id="syncNowBtn">立即上傳目前狀態</button>
+        <button class="btn btn-ghost" type="button" id="logoutBtn">登出</button>
+      </div>
+      <p class="account-hint">「合併」會保留雲端與本機兩邊的書架／進度（以較新時間為準）；「立即上傳」會以目前裝置狀態覆寫雲端，適合確定這邊是最新版本時使用。</p>
+    </section>
+
+    <section class="section" aria-labelledby="whyTitle">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="whyTitle">為什麼要登入？</h2>
+          <p class="section-sub">九格半之後的手機 App、Plus 會員與追更通知，都會建基於同一個帳號。</p>
+        </div>
+      </div>
+      <div class="account-benefits">
+        <article><b>跨裝置續讀</b><span>手機、平板、電腦打開同一套書架與上次閱讀頁。</span></article>
+        <article><b>金幣／簽到保留</b><span>每日 9½ 的連續日數與金幣跟住帳號走，換機唔會消失。</span></article>
+        <article><b>Plus 權益入口</b><span>付款系統接上前，已預留 Plus entitlement 與會員狀態。</span></article>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import {
+    getAccountUser,
+    loginAccount,
+    logoutAccount,
+    refreshAccount,
+    registerAccount,
+    syncAccountNow,
+  } from '../lib/account';
+
+  const tabs = {
+    login: document.getElementById('tabLogin') as HTMLButtonElement | null,
+    register: document.getElementById('tabRegister') as HTMLButtonElement | null,
+  };
+  const form = document.getElementById('authForm') as HTMLFormElement | null;
+  const emailEl = document.getElementById('authEmail') as HTMLInputElement | null;
+  const passwordEl = document.getElementById('authPassword') as HTMLInputElement | null;
+  const nameEl = document.getElementById('authDisplayName') as HTMLInputElement | null;
+  const nameField = document.getElementById('displayNameField');
+  const hintEl = document.getElementById('authModeHint');
+  const submitBtn = document.getElementById('authSubmit') as HTMLButtonElement | null;
+  const errorEl = document.getElementById('authError');
+  const mergeBtn = document.getElementById('syncMergeBtn') as HTMLButtonElement | null;
+  const nowBtn = document.getElementById('syncNowBtn') as HTMLButtonElement | null;
+  const logoutBtn = document.getElementById('logoutBtn') as HTMLButtonElement | null;
+
+  let mode: 'login' | 'register' = 'login';
+
+  function setMode(next: 'login' | 'register') {
+    mode = next;
+    tabs.login?.classList.toggle('on', next === 'login');
+    tabs.register?.classList.toggle('on', next === 'register');
+    tabs.login?.setAttribute('aria-selected', String(next === 'login'));
+    tabs.register?.setAttribute('aria-selected', String(next === 'register'));
+    if (nameField) nameField.hidden = next !== 'register';
+    if (passwordEl) passwordEl.autocomplete = next === 'register' ? 'new-password' : 'current-password';
+    if (submitBtn) submitBtn.textContent = next === 'register' ? '建立帳號並合併本機資料' : '登入';
+    if (hintEl) {
+      hintEl.textContent =
+        next === 'register'
+          ? '建立新帳號；會自動將這個裝置目前的書架、進度與金幣合併到新帳號。'
+          : '用 email 同密碼登入；會自動將本機資料同雲端合併。';
+    }
+    if (errorEl) errorEl.textContent = '';
+  }
+
+  tabs.login?.addEventListener('click', () => setMode('login'));
+  tabs.register?.addEventListener('click', () => setMode('register'));
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!emailEl || !passwordEl || !submitBtn) return;
+    if (errorEl) errorEl.textContent = '';
+    if (!emailEl.value.trim()) return;
+    if (passwordEl.value.length < 8) {
+      if (errorEl) errorEl.textContent = '密碼最少 8 個字元';
+      return;
+    }
+    submitBtn.disabled = true;
+    const original = submitBtn.textContent;
+    submitBtn.textContent = mode === 'register' ? '建立中…' : '登入中…';
+    const res =
+      mode === 'register'
+        ? await registerAccount(emailEl.value.trim(), passwordEl.value, nameEl?.value.trim() ?? '')
+        : await loginAccount(emailEl.value.trim(), passwordEl.value);
+    submitBtn.disabled = false;
+    submitBtn.textContent = original;
+    if (!res.ok) {
+      if (errorEl) errorEl.textContent = res.error || '操作失敗';
+      return;
+    }
+    window.dispatchEvent(new CustomEvent('jgb:toast', { detail: mode === 'register' ? '帳號已建立，本機資料已合併上雲' : '登入成功，資料已同步' }));
+    window.location.href = '/me';
+  });
+
+  mergeBtn?.addEventListener('click', async () => {
+    mergeBtn.disabled = true;
+    const ok = await syncAccountNow('merge');
+    mergeBtn.disabled = false;
+    window.dispatchEvent(new CustomEvent('jgb:toast', { detail: ok ? '已合併本機與雲端資料' : '合併失敗，請稍後再試' }));
+  });
+
+  nowBtn?.addEventListener('click', async () => {
+    nowBtn.disabled = true;
+    const ok = await syncAccountNow('replace');
+    nowBtn.disabled = false;
+    window.dispatchEvent(new CustomEvent('jgb:toast', { detail: ok ? '已上傳目前狀態到雲端' : '上傳失敗，請稍後再試' }));
+  });
+
+  logoutBtn?.addEventListener('click', async () => {
+    await logoutAccount();
+    window.dispatchEvent(new CustomEvent('jgb:toast', { detail: '已登出（本機資料保留）' }));
+    setMode('login');
+    await refreshAccount(false);
+  });
+
+  setMode('login');
+  // Base 的 initAccount 會同步更新 UI；這裡再 refresh 一次確保表單狀態正確
+  if (!getAccountUser()) {
+    void refreshAccount(false).then((u) => {
+      if (u) setMode('login');
+    });
+  }
+</script>

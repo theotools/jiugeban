@@ -1,0 +1,18 @@
+---
+/** 帳號狀態 bar：登入／註冊入口與同步狀態（account.ts 會即時更新） */
+---
+
+<section class="account-bar" aria-label="帳號與雲端同步">
+  <div class="account-bar-info">
+    <span class="account-avatar" aria-hidden="true">9½</span>
+    <div>
+      <b data-account-email>訪客模式</b>
+      <span data-account-status>免登入可用；登入後書架、進度、金幣跨裝置同步</span>
+      <span class="account-plus-badge" data-account-plus hidden>9½ Plus</span>
+    </div>
+  </div>
+  <div class="account-bar-actions">
+    <a class="btn btn-sm btn-primary" href="/account" data-logged-out-only>登入／註冊</a>
+    <a class="btn btn-sm btn-ghost" href="/account" data-logged-in-only hidden>帳號管理</a>
+  </div>
+</section>

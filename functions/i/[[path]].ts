@@ -29,6 +29,9 @@ const BAOZI_HOME = 'https://baozimh.org/';
 const KOMIIC_HOME = 'https://komiic.com/';
 const KOMIIC_API = 'https://komiic.com/api/query';
 const BAOZI_API = 'https://api-get-v3.mgsearcher.com';
+const MANGABZ_HOME = 'https://mangabz.com/';
+const EIGHTCOMIC_READER = 'https://articles.onemoreplace.tw/';
+const MANHUAGUI_HOME = 'https://www.manhuagui.com/';
 const MAX_BYTES = 15 * 1024 * 1024;
 const CACHE_OK = 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400';
 // R2 物件 7 日 lifecycle 喺 bucket 設定；cache header 七日。
@@ -247,6 +250,27 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
       if (kids.length === 0) throw new Error('komiic images empty');
       return kids.map((kid) => `${KOMIIC_HOME}api/image/${kid}`);
     };
+  } else if (source === 'mangabz') {
+    imgReferer = MANGABZ_HOME;
+    if (!/^[a-z0-9]{1,40}bz$/i.test(key)) return textResponse('Bad key', 400);
+    if (!/^\d{1,12}$/.test(comicId) || !/^\d{1,12}$/.test(chapterId)) return textResponse('Bad id', 400);
+    resolvePages = async () => {
+      throw new Error('mangabz page list missing in D1');
+    };
+  } else if (source === '8comic') {
+    imgReferer = EIGHTCOMIC_READER;
+    if (!/^\d{1,12}$/.test(key)) return textResponse('Bad key', 400);
+    if (!/^\d{1,12}$/.test(comicId) || !/^\d{1,12}$/.test(chapterId)) return textResponse('Bad id', 400);
+    resolvePages = async () => {
+      throw new Error('8comic page list missing in D1');
+    };
+  } else if (source === 'manhuagui') {
+    imgReferer = MANHUAGUI_HOME;
+    if (!/^\d{1,12}$/.test(key)) return textResponse('Bad key', 400);
+    if (!/^\d{1,12}$/.test(comicId) || !/^\d{1,12}$/.test(chapterId)) return textResponse('Bad id', 400);
+    resolvePages = async () => {
+      throw new Error('manhuagui page list missing in D1');
+    };
   } else {
     return textResponse('Unknown source', 404);
   }
@@ -370,7 +394,13 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
           ? MHR_HOST_SUFFIXES.some((s) => hostMatches(targetHost, s))
           : source === 'komiic'
             ? KOMIIC_HOST_SUFFIXES.some((s) => hostMatches(targetHost, s))
-            : COPY_HOST_SUFFIXES.some((s) => hostMatches(targetHost, s));
+            : source === 'mangabz'
+              ? hostMatches(targetHost, 'mangabz.com')
+              : source === '8comic'
+                ? hostMatches(targetHost, '8comic.com')
+                : source === 'manhuagui'
+                  ? hostMatches(targetHost, 'hamreus.com') || hostMatches(targetHost, 'mhgui.com')
+                  : COPY_HOST_SUFFIXES.some((s) => hostMatches(targetHost, s));
   if (!allowed) return textResponse('origin host not allowed', 502);
 
   // 3. Fetch image from origin

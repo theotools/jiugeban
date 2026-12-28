@@ -35,8 +35,8 @@ test('未整理章節留在站內（整理中頁，唔跳來源站）', async ({
   expect(await res.text()).toContain('章節整理中');
 });
 
-test('新來源 L2 章節有站內 Reader（baozimh／manhuaren／komiic）', async ({ request }) => {
-  for (const source of ['baozimh', 'manhuaren', 'komiic']) {
+test('八來源 L2 章節有站內 Reader（含新 L2 extractor）', async ({ request }) => {
+  for (const source of ['copymanga', 'zaimanhua', 'mangabz', '8comic', 'manhuagui', 'baozimh', 'manhuaren', 'komiic']) {
     let found = '';
     for (const t of lib.titles) {
       for (const c of t.chapters) {

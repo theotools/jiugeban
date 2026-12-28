@@ -2,15 +2,17 @@
 import Base from '../layouts/Base.astro';
 import DailyReward from '../components/DailyReward.astro';
 import PlusPromo from '../components/PlusPromo.astro';
+import AccountBar from '../components/AccountBar.astro';
 ---
 
-<Base title="我的書架" description="九格半書架與閱讀紀錄：免登入，資料只存在你的裝置。" noindex>
+<Base title="我的書架" description="九格半書架與閱讀紀錄：免登入可用；登入後書架、進度與金幣跨裝置同步。" noindex>
   <div class="container">
     <header class="page-head">
       <h1>我的書架</h1>
-      <p>書架、閱讀進度與每日成就只存在你的裝置（localStorage），免登入、不會上傳。跨裝置同步即將推出。</p>
+      <p>免登入都可以收藏作品、記錄進度與玩每日 9½；登入後資料會合併上雲，並在手機、平板、電腦之間同步。</p>
     </header>
 
+    <AccountBar />
     <DailyReward />
     <PlusPromo />
 

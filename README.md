@@ -1,11 +1,11 @@
 # 九格半 9½ — 中港台漫畫聚合閱讀站
 
 > **一頁九格半，故事看不完。**
-> Astro 5 靜態前台 + Cloudflare Pages Functions + D1 + R2 + GitHub Actions，按 JUHUI（劇匯）嘅零伺服器模式重寫；目標：一個人、每月 ≤ US$50、香港／台灣／內地同步。
+> Astro 5 靜態前台 + Cloudflare Pages Functions + D1 + R2 + GitHub Actions，按 JUHUI（劇匯）嘅零伺服器模式重寫；目標：一個人、每月 ≤ US$50、香港／台灣／內地同步。另有 `mobile/` Expo React Native App MVP。
 
-**🌐 網址（2026-12-28 第五 slice 已部署）：<https://jiugeban.pages.dev>**
-免費 Cloudflare Pages 試用；`jiugeban.com` 未註冊。D1 `jiugeban`（remote 已 apply 0001＋0002＋sync-d1）、R2 `jiugeban-images`（`pages/` 已上傳 69 個 L2 page list；Komiic 小章節 72 張圖已預熱）。
-**第五 slice：** 站內閱讀擴至 63 話（含包子／漫畫人／Komiic L1→L2）；主流程唔再跳來源站；新增新手引導、每日簽到抽獎、Plus 預告；production `/i/` 五源全 200。Admin 以 `ADMIN_TOKEN` secret 保護（token 存喺 repo 外 `ADMIN_TOKEN.txt`，未設 Cloudflare Access）。
+**🌐 網址（2026-12-29 第七 slice 已部署）：<https://jiugeban.pages.dev>**
+免費 Cloudflare Pages 試用；`jiugeban.com` 未註冊。D1 `jiugeban`（remote 已 apply 0001–0005＋sync-d1；210 部、55,109 章節版本、17,680 個站內可讀版本、601,221 條 page_cache、帳號／同步／Plus entitlement 表）；R2 `jiugeban-images`（image bytes cache；Komiic 72 張圖預熱）。Admin 用 Pages secret `ADMIN_TOKEN`（repo 外 `ADMIN_TOKEN.txt`）；Cloudflare Access 未設。
+**第七 slice（2026-12-29）：** ①內容覆蓋：章節配對加中文數字／Chapter N 正規化＋後補去重（canonical 章節 51,734 → 47,824，alt 7,285）；crawl Zaimanhua 全 28 部 + 8comic 全 36 部（5,339 話），Mangabz／Manhuagui 有 L2 extractor 及樣本；可讀由 10,901 → **17,680 話（37.0%）**。②帳號：`/account` email+密碼登入／註冊、訪客本機資料合併上雲、書架／進度／每日 9½ 自動同步（D1 `user_*` 表）、Reader 進度即時上傳；Plus entitlement 骨架＋admin 手動開通（`/api/admin/plus`，未接真付款）。③Mobile App MVP：`mobile/` Expo SDK 58 + RN + TS，首頁／排行／搜尋／詳情／Native Reader／書架／每日 9½／帳號同步／離線下載／Push token 骨架；新增 `/api/mobile/*`。
 
 ---
 
@@ -14,9 +14,9 @@
 | 功能 | 狀態 |
 |---|---|
 | 自有產品化 | ✅ 主流程移除原站／線路外部連結；所有章節點擊留喺站內 `/read/{id}`（未整理章節顯示品牌「章節整理中」頁）；作品頁只顯示「N 源已整合」唔列來源連結；新增「分享作品」 |
-| 站內閱讀 L2 | ✅ **10,901 話**可站內閱讀（21.1%）＋動態 Reader Function（D1 `pages_json`＋R2 圖片快取）；拷貝 Top 60 作品章節已全部抓 page list（10,862 話）；Top 60 可見作品可讀率約 79% |
+| 站內閱讀 L2 | ✅ **17,680 話**可站內閱讀（37.0%）＋動態 Reader Function（D1 `pages_json`＋R2 圖片快取）；copymanga Top 60、zaimanhua 全 28 部、8comic 全 36 部 page list 已抓；另外 Mangabz／Manhuagui／Baozimh／Manhuaren／Komiic 有 L2 樣本 |
 | 動態 Reader | ✅ 移除 static `/read` 頁；Functions 直接由 D1＋R2 產生 Reader，crawler 新抓章節即時可讀、唔使 rebuild；支援進度／記錄／鍵盤切換／圖片重試 |
-| 章節 crawler | ✅ `scripts/crawl-pages.mjs`（`npm run crawl:pages`）：並發抓 copymanga／zaimanhua page list，寫返 source JSON → library → sync-d1（`pages_json`）；`/i/` 加 D1 fallback |
+| 章節 crawler | ✅ `scripts/crawl-pages.mjs`（`npm run crawl:pages`）：copymanga／zaimanhua／mangabz／8comic／manhuagui；寫返 source JSON → library → sync-d1（`pages_json`）；`/i/` 加 D1 fallback |
 | 章節 UX | ✅ 作品頁可讀章節優先、可睇「已可讀 X 話」、「只看可讀」filter；未整理章節顯示站內整理中頁 |
 | Komiic 免登入 | ✅ Worker 用公開 GraphQL `imagesByChapterId`＋`getImageTicket`（img.komiic.com＋X-Image-Ticket）避開 `/api/image` 402；小章節 72 張圖已預熱 R2 |
 | Komiic 免登入 | ✅ Worker 用公開 GraphQL `imagesByChapterId`＋`getImageTicket`（img.komiic.com＋X-Image-Ticket）避開 `/api/image` 402；小章節 72 張圖已預熱 R2；其餘 Komiic 章節留站內「整理中」唔跳登入頁 |
@@ -24,14 +24,16 @@
 | 新手引導 | ✅ 首次到訪 3 步 modal：選題材 → 個人推薦 → 入作品；可略過、完成後 localStorage 不再彈 |
 | 每日 9½／遊戲化 | ✅ 每日簽到＋老虎機抽獎（金幣／免廣告券／書籤皮膚／稀有徽章）、連續日數、閱讀等級；首次開章 +5 金幣、讀完提示；`/me` 顯示每日卡＋Plus 預告 |
 | 視覺系統 | ✅ Hero 九宮格品牌動態、value strip、每日卡、Plus 卡、新手 modal、AdSlot 贊助樣式；loading/empty/error 沿用品牌 tokens |
-| 來源 | ✅ **8 個**：拷貝漫畫（60）、Mangabz（40 L1）、8comic（36 L1）、再漫畫（28）、看漫畫 Manhuagui（12 L1）、包子漫畫 Baozimh（14）、漫畫人 Manhuaren（24）、Komiic（24）→ 238 來源作品 → **210 部 canonical**（19 部多線路）；51,734 話正本／55,767 章節 id（4,033 alt） |
-| 後台／D1 | ✅ 原有 D1 runtime／admin／L0／takedown／Access JWT＋ADMIN_TOKEN 保護繼續運作；281 pages build |
-| 測試 | ✅ `check` 0 errors/0 warnings/0 hints；`test:smoke` 15 項；`test:e2e` **8 項**（新增 pending 頁、新源 L2、新手引導、每日抽獎）；production 5 源 `/i/` 全 200 HIT |
+| 來源 | ✅ **8 個**：拷貝漫畫（60）、Mangabz（40）、8comic（36）、再漫畫（28）、看漫畫 Manhuagui（12）、包子漫畫 Baozimh（14）、漫畫人 Manhuaren（24）、Komiic（24）→ 238 來源作品 → **210 部 canonical**（19 部多線路）；47,824 話正本／55,109 章節 id（7,285 alt） |
+| 帳號／雲端同步 | ✅ `/account` email+密碼登入／註冊；`/api/auth/*`、`/api/me/state|sync|progress`；D1 `user_account/session/bookshelf/history/daily/push_token`；訪客可先用，登入合併本機資料；Plus `user_subscription/entitlement`＋admin 手動開通（真付款未接） |
+| Mobile App MVP | ✅ `mobile/` Expo SDK 58 + React Native + TypeScript；`/api/mobile/*`；首頁／排行／搜尋／詳情／Native Reader／書架／離線下載／登入同步／Push token 骨架；`npx tsc --noEmit` 及 Android Metro bundle 通過（未真機人手驗、未上架、AdMob／真 Push 發送待接） |
+| 後台／D1 | ✅ D1 runtime／admin／L0／takedown／Access JWT＋ADMIN_TOKEN 保護繼續運作；admin 加 crawl 進度＋Plus 手動開通；219 pages build |
+| 測試 | ✅ `check` 0 errors/0 warnings/0 hints；`test:smoke` 19 項；`test:e2e` **12 項**（帳號 API／UI、mobile API／Bearer auth、admin L0、pending、8 源 L2、新手引導、每日抽獎、home/search/reader）；production 首頁／health／5 源 Reader 及 8 源 `/i/` 已抽查 200 |
 
 **下一 slice 優先次序：**
-1. 擴大 L2 覆蓋：熱門作品章節批量抓內頁（背景 queue）；Komiic 大章節可用 Node 預熱或分日 quota。
-2. 手機 App MVP（Expo RN）＋會員 Plus／AdMob／離線下載／帳號同步。
-3. Cloudflare Access、GitHub remote＋CI、正式域名 `jiugeban.com`。
+1. 擴大 L2 覆蓋：Mangabz（9,928 話）／Manhuagui（5,839 話）／Baozimh／Manhuaren 批量 crawl queue；Media／CDN 穩定性觀測。
+2. Mobile App：真機測試、EAS Build、AdMob 真實廣告位、Push 發送器、React Native 商店包。
+3. 真會員：Stripe／RevenueCat 付款、Plus entitlement 真正生效於 Reader／App；Cloudflare Access、GitHub remote＋CI、正式域名 `jiugeban.com`。
 4. 更多遊戲化：好友書架、排行榜、角色卡碎片、簽到日曆。
 
 ---

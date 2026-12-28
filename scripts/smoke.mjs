@@ -13,7 +13,10 @@ import { fileURLToPath } from 'node:url';
 import { parseChapterPages, mapStatus } from './adapters/zaimanhua.mjs';
 import { parseCopymangaChapter } from './adapters/copymanga.mjs';
 import { parse8comicDetail, parse8comicList } from './adapters/8comic.mjs';
-import { parseMangabzDetail } from './adapters/mangabz.mjs';
+import { parseMangabzDetail, parseMangabzChapterMeta, parseMangabzImagePayload } from './adapters/mangabz.mjs';
+import { parse8comicChapterPages } from './adapters/8comic.mjs';
+import { buildManhuaguiPages } from './adapters/manhuagui.mjs';
+import { chapterNumberKey, chineseToNumber, normChapterTitle } from './lib/chapter-key.mjs';
 import { parseBaozimhList, parseBaozimhDetail, parseBaozimhChapters } from './adapters/baozimh.mjs';
 import { parseManhuarenDetail, parseManhuarenPages } from './adapters/manhuaren.mjs';
 import { parseKomiicComic, parseKomiicChapters, parseKomiicPages } from './adapters/komiic.mjs';
@@ -121,6 +124,47 @@ await test('mangabz parser：詳情 metadata + m-id 章節排序', () => {
   assert.equal(d.chapters.length, 2);
   assert.deepEqual(d.chapters.map((c) => c.chapterId), ['101', '102']);
   assert.equal(d.chapters[0].pageCount, 18);
+});
+
+await test('章節配對 key：中文數字、阿拉伯數字、卷／番外分開', () => {
+  assert.equal(chineseToNumber('十二'), 12);
+  assert.equal(chineseToNumber('二十三'), 23);
+  assert.equal(chineseToNumber('一百零五'), 105);
+  assert.equal(chapterNumberKey('第12話 標題'), 'num:12');
+  assert.equal(chapterNumberKey('第012话'), 'num:12');
+  assert.equal(chapterNumberKey('第十二話'), 'num:12');
+  assert.equal(chapterNumberKey('Chapter 12'), 'num:12');
+  assert.equal(chapterNumberKey('第23卷'), 'vol:23');
+  assert.equal(chapterNumberKey('番外1'), 'special:1');
+  assert.equal(normChapterTitle('第01話：開始！'), normChapterTitle('第1话 开始'));
+});
+
+await test('mangabz L2 parser：chapter metadata + unpack image payload', () => {
+  const metaHtml = `<script>var MANGABZ_MID=73; var MANGABZ_CID=10344; var MANGABZ_IMAGE_COUNT=54; var MANGABZ_VIEWSIGN="abc"; var MANGABZ_VIEWSIGN_DT="2026-12-28 23:00:00";</script>`;
+  const meta = parseMangabzChapterMeta(metaHtml);
+  assert.equal(meta.cid, '10344');
+  assert.equal(meta.mid, '73');
+  assert.equal(meta.imageCount, 54);
+  const payload = `var d; d = ["https://image.mangabz.com/1/73/10344/1_8453.jpg?cid=10344&key=k&uk="];`;
+  assert.deepEqual(parseMangabzImagePayload(payload), ['https://image.mangabz.com/1/73/10344/1_8453.jpg?cid=10344&key=k&uk=']);
+});
+
+await test('8comic L2 parser：inline 解碼 script → 圖片 URLs', () => {
+  const html = `<script>var ixnu6ia14='x'; function comicPair(x){return x;} $("#comics-pics").html('<div class="comics-pic"><img s="%2F%2Fimg7.8comic.com%2F2%2F17810%2F1%2F001_TDx.jpg" draggable="false"></div>');</script>`;
+  const pages = parse8comicChapterPages(html, '1');
+  assert.deepEqual(pages, ['https://img7.8comic.com/2/17810/1/001_TDx.jpg']);
+});
+
+await test('manhuagui L2 helper：filePath + 第一頁 + 總頁數 → 全部頁 URL', () => {
+  const out = buildManhuaguiPages(
+    'https://eu.hamreus.com/ps4/g/gmzr_wkhsq/23/',
+    'https://eu.hamreus.com/ps4/g/gmzr_wkhsq/23/001.jpg.webp?e=1798556662&m=rbk86DlVhUA71IJCqxOArw',
+    3,
+  );
+  assert.equal(out.pages.length, 3);
+  assert.equal(out.pages[0].url, 'https://eu.hamreus.com/ps4/g/gmzr_wkhsq/23/001.jpg.webp?e=1798556662&m=rbk86DlVhUA71IJCqxOArw');
+  assert.match(out.pages[2].url, /\/003\.jpg\.webp\?e=1798556662&m=rbk86DlVhUA71IJCqxOArw$/);
+  assert.equal(out.expiresAt, 1798556662);
 });
 
 await test('baozimh parser：列表、JSON-LD 詳情、GoDa 章節', () => {

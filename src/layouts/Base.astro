@@ -75,9 +75,11 @@ const desc = description.replace(/\s+/g, ' ').trim().slice(0, 160);
     <script>
       import { initLang } from '../lib/zh';
       import { initBookButtons, initToast } from '../lib/store';
+      import { initAccount } from '../lib/account';
       initLang();
       initBookButtons();
       initToast();
+      initAccount();
 
       // Header search：已有 ?q= 時預填
       const headerQ = document.getElementById('headerQ') as HTMLInputElement | null;

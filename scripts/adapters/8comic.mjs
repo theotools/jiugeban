@@ -8,6 +8,7 @@
  *   （同 Keiyoushi Comicabc 一致；Worker 當 L2 用時可以再抽 script 解密，暫時只做 L1）
  */
 
+import vm from 'node:vm';
 import { createHttpClient, SourceError } from '../lib/http.mjs';
 
 export const EIGHTCOMIC = {
@@ -133,6 +134,90 @@ export function parse8comicDetail(html, comicId) {
       sourceUrl: `${EIGHTCOMIC.readerBase}new-${comicId}.html?ch=${c.chapterId}`,
     })),
   };
+}
+
+/**
+ * 章節 reader 頁 HTML → 圖片 URL list（執行 inline 圖片解碼 script；只限 Node crawler 用）
+ * @param {string} html
+ * @param {string|number} chapterId
+ */
+export function parse8comicChapterPages(html, chapterId) {
+  const scripts = [...String(html ?? '').matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+  // 8comic 唔同作品用唔同混淆變數名（ixnu6ia14 / dhq33ecp ...），只認會寫入 #comics-pics 嘅 script
+  const s = scripts.find((x) => x.includes('comics-pics') && x.includes('comicPair'));
+  if (!s) throw new SourceError('PARSE_ERROR', '8comic: chapter script not found', { source: EIGHTCOMIC.key });
+  const locationHref = `https://articles.onemoreplace.tw/online/new-0.html?ch=${encodeURIComponent(String(chapterId ?? '1'))}`;
+  let captured = '';
+  const makeJq = (sel) => {
+    const chain = {
+      __sel: sel,
+      length: 1,
+      html: (x) => { if (sel === '#comics-pics') captured = String(x ?? ''); },
+      append: () => chain,
+      find: () => chain,
+      attr: () => '',
+      bind: () => chain,
+      click: () => chain,
+      change: () => chain,
+      keypress: () => chain,
+      focus: () => chain,
+      blur: () => chain,
+    };
+    return chain;
+  };
+  const documentObj = {
+    location: locationHref,
+    getElementById: () => ({}),
+    images: [],
+    documentElement: { scrollTop: 0 },
+    body: {},
+    createElement: () => ({}),
+  };
+  const win = {
+    innerHeight: 800,
+    pageYOffset: 0,
+    document: documentObj,
+    location: { href: locationHref },
+    addEventListener: () => {},
+    onsroll: null,
+  };
+  win.window = win;
+  const ctx = {
+    $: makeJq,
+    document: documentObj,
+    window: win,
+    location: { href: locationHref },
+    console,
+    unescape: (v) => {
+      try {
+        return decodeURIComponent(String(v));
+      } catch {
+        return String(v);
+      }
+    },
+    decodeURIComponent: globalThis.decodeURIComponent,
+    nn: (n) => (n < 10 ? `00${n}` : n < 100 ? `0${n}` : String(n)),
+    mm: (p) => (parseInt(String((Number(p) - 1) / 10), 10) % 10) + ((Number(p) - 1) % 10) * 3,
+  };
+  try {
+    vm.runInNewContext(s, ctx);
+  } catch (err) {
+    throw new SourceError('PARSE_ERROR', `8comic: chapter script failed: ${err instanceof Error ? err.message : String(err)}`, {
+      source: EIGHTCOMIC.key,
+    });
+  }
+  const out = [];
+  const imgRe = /<img[^>]+s="([^"]+)"/g;
+  let m;
+  while ((m = imgRe.exec(captured))) {
+    let raw = m[1];
+    try { raw = decodeURIComponent(raw); } catch { /* keep raw */ }
+    if (raw.startsWith('//')) raw = `https:${raw}`;
+    else if (raw.startsWith('/')) raw = `${EIGHTCOMIC.home.replace(/\/$/, '')}${raw}`;
+    if (/^https?:\/\//.test(raw)) out.push(raw);
+  }
+  if (out.length === 0) throw new SourceError('PARSE_ERROR', '8comic: no pages decoded', { source: EIGHTCOMIC.key });
+  return out;
 }
 
 /**

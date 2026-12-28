@@ -2485,3 +2485,209 @@ mark {
     padding: 18px;
   }
 }
+
+/* ---------- Account / cloud sync ---------- */
+.account-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  margin: 0 0 18px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(255, 90, 54, 0.08), rgba(255, 178, 62, 0.05));
+}
+
+.account-bar-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.account-avatar {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 90, 54, 0.14);
+  border: 1px solid rgba(255, 90, 54, 0.28);
+  color: var(--acc-2);
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+.account-bar-info > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.account-bar-info b {
+  font-size: 0.92rem;
+  color: var(--paper);
+}
+
+.account-bar-info span[data-account-status] {
+  color: var(--muted-2);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.account-plus-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  padding: 2px 8px;
+  margin-top: 3px;
+  border-radius: 999px;
+  background: rgba(255, 178, 62, 0.14);
+  border: 1px solid rgba(255, 178, 62, 0.3);
+  color: var(--acc-2);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.account-bar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.account-page {
+  max-width: 860px;
+}
+
+.account-card {
+  margin: 0 0 22px;
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface, #14141b);
+}
+
+.account-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.account-form {
+  display: grid;
+  gap: 14px;
+}
+
+.account-field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.account-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.account-field input:focus {
+  outline: 2px solid rgba(255, 90, 54, 0.45);
+  outline-offset: 1px;
+  border-color: rgba(255, 90, 54, 0.55);
+}
+
+.account-hint,
+.account-footnote {
+  margin: 0;
+  color: var(--muted-2);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.account-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.account-error {
+  color: #ff8a6a;
+  font-size: 0.8rem;
+}
+
+.account-facts {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+
+.account-facts > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line);
+}
+
+.account-facts dt {
+  color: var(--muted-2);
+  font-size: 0.76rem;
+}
+
+.account-facts dd {
+  margin: 0;
+  color: var(--paper);
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+
+.account-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.account-benefits article {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.account-benefits b {
+  font-size: 0.88rem;
+  color: var(--paper);
+}
+
+.account-benefits span {
+  color: var(--muted-2);
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .account-benefits {
+    grid-template-columns: 1fr;
+  }
+  .account-facts > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
