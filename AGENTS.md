@@ -8,10 +8,10 @@
 
 ## ⭐ 接手狀態（handoff 時睇呢段先）
 
-**更新日期：2026-12-28（第五 slice：自有產品化＋L2 63 話＋新手／每日 9½；已部署 https://jiugeban.pages.dev）**
+**更新日期：2026-12-28（第六 slice：動態 Reader＋copymanga Top 60 全章節 page list；可站內閱讀 10,901 話；已部署）**
 
-已建立／已設定：Cloudflare Pages project `jiugeban`；D1 `jiugeban`（remote apply 0001＋0002＋sync-d1，210 部／51,734 章）；R2 `jiugeban-images`（`pages/` 69 個 L2 page list；Komiic 72 張圖預熱）。Admin 用 Pages secret `ADMIN_TOKEN`（token 文件喺 repo 外 `ADMIN_TOKEN.txt`）；Cloudflare Access 未設。
-**第五 slice 已 deploy：** 主流程移除所有原站外連；未整理章節顯示站內「整理中」頁；包子／漫畫人／Komiic L2 已完成；Komiic 用 GraphQL `imagesByChapterId`＋`getImageTicket`（Worker `/api/image` 會 402）／小章節預熱 R2；新手引導、每日簽到老虎機、金幣／等級、Plus 預告；281 pages；E2E 8 項。
+已建立／已設定：Cloudflare Pages project `jiugeban`；D1 `jiugeban`（remote apply 0001–0004＋sync-d1；55,767 章節 id、10,901 章節有 `pages_json`）；R2 `jiugeban-images`（image bytes cache；Komiic 72 張圖預熱）。Admin 用 Pages secret `ADMIN_TOKEN`（repo 外 `ADMIN_TOKEN.txt`）；Cloudflare Access 未設。
+**第六 slice 已 deploy：** `/read/[id]` 改 Function 動態 Reader（由 D1 `pages_json`＋R2/D1 `/i/` 產生，唔再 static build 每話）；`scripts/crawl-pages.mjs` 已抓完 copymanga Top 60 全部 10,862 話 page list（約 43 萬圖片 URL），可站內閱讀由 61 → **10,901 話（21.1%）**；Top 60 作品可讀率約 79%；作品頁可讀章節排先＋「只看可讀」filter。
 
 ```text
 npm run check       → 0 errors / 0 warnings / 1 hint

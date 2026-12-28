@@ -27,6 +27,7 @@
     "sync:d1": "node scripts/sync-d1.mjs",
     "d1:sync": "node scripts/sync-d1.mjs",
     "warm:images": "node scripts/warm-images.mjs",
+    "crawl:pages": "node scripts/crawl-pages.mjs",
     "monitor": "node scripts/monitor.mjs",
     "test:e2e": "playwright test",
     "library": "node scripts/build-library.mjs",

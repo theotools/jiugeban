@@ -14,7 +14,11 @@
 | 功能 | 狀態 |
 |---|---|
 | 自有產品化 | ✅ 主流程移除原站／線路外部連結；所有章節點擊留喺站內 `/read/{id}`（未整理章節顯示品牌「章節整理中」頁）；作品頁只顯示「N 源已整合」唔列來源連結；新增「分享作品」 |
-| 站內閱讀 L2 | ✅ **63 話**可站內閱讀：拷貝 24（12 部）、再看 8、包子 12（6 部）、漫畫人 16（8 部）、Komiic 3（2 部，小章節已預熱 R2） |
+| 站內閱讀 L2 | ✅ **10,901 話**可站內閱讀（21.1%）＋動態 Reader Function（D1 `pages_json`＋R2 圖片快取）；拷貝 Top 60 作品章節已全部抓 page list（10,862 話）；Top 60 可見作品可讀率約 79% |
+| 動態 Reader | ✅ 移除 static `/read` 頁；Functions 直接由 D1＋R2 產生 Reader，crawler 新抓章節即時可讀、唔使 rebuild；支援進度／記錄／鍵盤切換／圖片重試 |
+| 章節 crawler | ✅ `scripts/crawl-pages.mjs`（`npm run crawl:pages`）：並發抓 copymanga／zaimanhua page list，寫返 source JSON → library → sync-d1（`pages_json`）；`/i/` 加 D1 fallback |
+| 章節 UX | ✅ 作品頁可讀章節優先、可睇「已可讀 X 話」、「只看可讀」filter；未整理章節顯示站內整理中頁 |
+| Komiic 免登入 | ✅ Worker 用公開 GraphQL `imagesByChapterId`＋`getImageTicket`（img.komiic.com＋X-Image-Ticket）避開 `/api/image` 402；小章節 72 張圖已預熱 R2 |
 | Komiic 免登入 | ✅ Worker 用公開 GraphQL `imagesByChapterId`＋`getImageTicket`（img.komiic.com＋X-Image-Ticket）避開 `/api/image` 402；小章節 72 張圖已預熱 R2；其餘 Komiic 章節留站內「整理中」唔跳登入頁 |
 | 圖片代理 `/i/` | ✅ 新增 `baozimh`（GoDa 解碼）、`manhuaren`（R2 page list，Referer dm5api）、`komiic`（GraphQL ticket／R2 預熱）；全部 production 實測 200 HIT |
 | 新手引導 | ✅ 首次到訪 3 步 modal：選題材 → 個人推薦 → 入作品；可略過、完成後 localStorage 不再彈 |

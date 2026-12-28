@@ -20,7 +20,11 @@ const firstReadable = firstReadableChapter(title);
 const hasReader = Boolean(firstReadable);
 const startHref = firstReadable ? `/read/${firstReadable.id}` : '#chapters';
 const totalPages = totalReadablePages(title);
-const ordered = [...title.chapters].reverse();
+const readableChapterCount = title.chapters.filter((c) => isReadable(bestReaderChapter(c))).length;
+const ordered = [
+  ...title.chapters.filter((c) => isReadable(bestReaderChapter(c))).reverse(),
+  ...title.chapters.filter((c) => !isReadable(bestReaderChapter(c))).reverse(),
+];
 const lines = title.lines ?? [];
 const desc = title.description
   ? `${title.description.replace(/\s+/g, ' ').slice(0, 110)}${title.description.length > 110 ? '…' : ''}`
@@ -172,9 +176,12 @@ const jsonLd = {
       <div class="chapter-toolbar">
         <div>
           <h2 id="chaptersTitle">章節目錄</h2>
-          <span class="muted">共 {title.chapters.length} 話 · 預設由新至舊</span>
+          <span class="muted">共 {title.chapters.length} 話 · 已可讀 {readableChapterCount} 話 · 可讀章節優先</span>
         </div>
         <div class="order-toggle" role="group" aria-label="章節排序">
+          {readableChapterCount < title.chapters.length && (
+            <button type="button" class="chip" id="readableOnlyBtn" aria-pressed="false">只看可讀</button>
+          )}
           <button type="button" class="on" data-order="desc">新 → 舊</button>
           <button type="button" data-order="asc">舊 → 新</button>
         </div>
@@ -187,7 +194,7 @@ const jsonLd = {
             const internal = isReadable(best);
             const variantCount = chapterVariants(c).length;
             return (
-              <a class="chapter-item" href={`/read/${best.id}`}>
+              <a class="chapter-item" href={`/read/${best.id}`} data-readable={internal ? '1' : '0'}>
                 <span class="ch-title" data-no-i18n>
                   <span class="hant-only">{c.title}</span>
                   <span class="hans-only">{c.titleHans}</span>
@@ -224,18 +231,38 @@ const jsonLd = {
 <script>
   const list = document.getElementById('chapterList');
   const toggle = document.querySelector<HTMLElement>('.order-toggle');
+  const readableOnlyBtn = document.getElementById('readableOnlyBtn') as HTMLButtonElement | null;
   if (list && toggle) {
     let asc = false;
     const original = Array.from(list.children);
+    const applyReadableFilter = () => {
+      const only = readableOnlyBtn?.getAttribute('aria-pressed') === 'true';
+      original.forEach((node) => {
+        (node as HTMLElement).hidden = only && (node as HTMLElement).dataset.readable !== '1';
+      });
+    };
     toggle.addEventListener('click', (e) => {
+      const filterBtn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('#readableOnlyBtn');
+      if (filterBtn) {
+        const next = filterBtn.getAttribute('aria-pressed') !== 'true';
+        filterBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        filterBtn.classList.toggle('on', next);
+        applyReadableFilter();
+        return;
+      }
       const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-order]');
       if (!btn) return;
       asc = btn.dataset.order === 'asc';
-      toggle.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === btn));
-      const orderedNodes = asc ? [...original].reverse() : [...original];
+      toggle.querySelectorAll('button[data-order]').forEach((b) => b.classList.toggle('on', b === btn));
+      const nodes = [...original];
+      const readable = nodes.filter((n) => (n as HTMLElement).dataset.readable === '1');
+      const pending = nodes.filter((n) => (n as HTMLElement).dataset.readable !== '1');
+      const showReadable = asc ? [...readable].reverse() : readable;
+      const showPending = asc ? [...pending].reverse() : pending;
       const frag = document.createDocumentFragment();
-      orderedNodes.forEach((n) => frag.appendChild(n));
+      [...showReadable, ...showPending].forEach((n) => frag.appendChild(n));
       list.appendChild(frag);
+      applyReadableFilter();
     });
   }
   document.querySelector<HTMLButtonElement>('[data-share-btn]')?.addEventListener('click', async () => {

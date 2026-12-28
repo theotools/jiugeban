@@ -1,0 +1,177 @@
+#!/usr/bin/env node
+/**
+ * 章節 page list 補齊 crawler（先支援 copymanga 快速模式）
+ *
+ * 用法：
+ *   node scripts/crawl-pages.mjs --source=copymanga --top=20 --concurrency=6
+ *   node scripts/crawl-pages.mjs --source=copymanga --keys=modujingbingdenuli,... --max=50
+ *
+ * 將每話 pages（圖片 URL list）寫返 src/data/generated/sources/{source}.json；
+ * 之後 npm run library && npm run sync:d1 就入 D1 pages_json，Reader / 圖片代理即時可用。
+ * 可重複執行（已有 pages 嘅章節會 skip）。
+ */
+
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseCopymangaChapter, COPYMANGA } from './adapters/copymanga.mjs';
+import { parseChapterPages, ZAIMANHUA } from './adapters/zaimanhua.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const LIB = path.join(ROOT, 'src', 'data', 'generated', 'library.json');
+const OUT_DIR = path.join(ROOT, 'src', 'data', 'generated', 'sources');
+const args = Object.fromEntries(
+  process.argv
+    .slice(2)
+    .filter((a) => a.startsWith('--'))
+    .map((a) => {
+      const [k, v] = a.replace(/^--/, '').split('=');
+      return [k, v ?? 'true'];
+    }),
+);
+const SOURCE = String(args.source ?? 'copymanga');
+const TOP = Number(args.top ?? 20);
+const CONCURRENCY = Math.max(1, Number(args.concurrency ?? 6));
+const MAX = Number(args.max ?? 0);
+const KEYS = args.keys ? String(args.keys).split(',').map((s) => s.trim()).filter(Boolean) : null;
+const OUT = path.join(OUT_DIR, `${SOURCE}.json`);
+const log = (m) => console.log(`[crawl:${SOURCE}] ${m}`);
+
+const UA_DESKTOP =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const UA_ZMH =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function fetchText(url, headers, tries = 3) {
+  let lastErr;
+  for (let a = 0; a < tries; a++) {
+    try {
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(25000), redirect: 'follow' });
+      if (res.status === 403 || res.status === 401) throw Object.assign(new Error(`HTTP ${res.status}`), { fatal: true });
+      if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { fatal: true });
+      return await res.text();
+    } catch (err) {
+      lastErr = err;
+      if (err?.fatal || a === tries - 1) break;
+      await sleep(400 * (a + 1));
+    }
+  }
+  throw lastErr ?? new Error('fetch failed');
+}
+
+async function pagesFor(sourceTitle, ch) {
+  if (SOURCE === 'copymanga') {
+    const url = `${COPYMANGA.home}comic/${encodeURIComponent(sourceTitle.externalKey)}/chapter/${ch.sourceChapterId}`;
+    const html = await fetchText(url, {
+      'User-Agent': UA_DESKTOP,
+      Referer: COPYMANGA.home,
+      'Accept-Language': 'zh-TW,zh;q=0.9',
+    });
+    const parsed = parseCopymangaChapter(html);
+    return { pages: parsed.pages, expiresAt: parsed.expiresAt };
+  }
+  if (SOURCE === 'zaimanhua') {
+    const url = `${ZAIMANHUA.home}view/${encodeURIComponent(sourceTitle.externalKey)}/${sourceTitle.externalId}/${ch.sourceChapterId}`;
+    const html = await fetchText(url, { 'User-Agent': UA_ZMH, Referer: ZAIMANHUA.home });
+    const parsed = parseChapterPages(html);
+    return { pages: parsed.pages, expiresAt: parsed.expiresAt };
+  }
+  throw new Error(`crawl-pages: unsupported source ${SOURCE}`);
+}
+
+async function main() {
+  if (!existsSync(OUT)) {
+    console.error(`[crawl] 搵唔到 ${path.relative(ROOT, OUT)}`);
+    process.exit(1);
+  }
+  const src = JSON.parse(await readFile(OUT, 'utf8'));
+  const sourceTitles = src.titles ?? [];
+  const lib = existsSync(LIB) ? JSON.parse(await readFile(LIB, 'utf8')) : { titles: [] };
+
+  let selectedKeys = new Set();
+  if (KEYS) {
+    selectedKeys = new Set(KEYS);
+  } else {
+    // 按 canonical 熱度順序，揀有呢個 source 線路嘅 Top N
+    for (const t of lib.titles ?? []) {
+      if (selectedKeys.size >= TOP) break;
+      const line = (t.lines ?? []).find((l) => l.source === SOURCE);
+      if (line?.externalKey) selectedKeys.add(line.externalKey);
+    }
+  }
+  const targets = sourceTitles.filter((t) => selectedKeys.has(t.externalKey));
+  log(`目標 ${targets.length} 部作品（source keys: ${[...selectedKeys].slice(0, 25).join(', ')}…）`);
+
+  /** @type {{ title: any, ch: any }[]} */
+  const jobs = [];
+  let skipped = 0;
+  for (const t of targets) {
+    for (const ch of t.chapters ?? []) {
+      if (Array.isArray(ch.pages) && ch.pages.length > 0) {
+        skipped += 1;
+        continue;
+      }
+      jobs.push({ title: t, ch });
+      if (MAX > 0 && jobs.length >= MAX) break;
+    }
+    if (MAX > 0 && jobs.length >= MAX) break;
+  }
+  log(`待抓 ${jobs.length} 話（已有 pages skip ${skipped} 話），concurrency=${CONCURRENCY}`);
+
+  let done = 0;
+  let failed = 0;
+  let pagesTotal = 0;
+  let cursor = 0;
+  const t0 = Date.now();
+  let lastLog = Date.now();
+  let lastSave = Date.now();
+
+  async function save() {
+    for (const t of targets) {
+      t.mode = (t.chapters ?? []).some((c) => Array.isArray(c.pages) && c.pages.length > 0) ? 'L2' : 'L1';
+    }
+    src.titles = sourceTitles;
+    await writeFile(OUT, JSON.stringify(src, null, 1) + '\n', 'utf8');
+    lastSave = Date.now();
+  }
+
+  async function worker() {
+    while (true) {
+      const i = cursor++;
+      if (i >= jobs.length) return;
+      const job = jobs[i];
+      try {
+        const res = await pagesFor(job.title, job.ch);
+        job.ch.pages = res.pages;
+        job.ch.expiresAt = res.expiresAt ?? null;
+        done += 1;
+        pagesTotal += res.pages.length;
+      } catch (err) {
+        failed += 1;
+        if (failed <= 30) log(`  ✗ ${job.title.title} · ${job.ch.title}: ${err instanceof Error ? err.message : String(err)}`);
+      }
+      if (done + failed >= 1 && Date.now() - lastLog > 5000) {
+        const rate = done / Math.max(1, (Date.now() - t0) / 1000);
+        log(`進度 ${done + failed}/${jobs.length}（${rate.toFixed(1)} 話/s）成功 ${done} 失敗 ${failed} 頁數 ${pagesTotal}`);
+        lastLog = Date.now();
+      }
+      if (Date.now() - lastSave > 15000) await save();
+      await sleep(40);
+    }
+  }
+
+  await mkdir(OUT_DIR, { recursive: true });
+  await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
+  await save();
+  log(`完成：成功 ${done} 話、失敗 ${failed} 話、新頁數 ${pagesTotal}；總耗時 ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

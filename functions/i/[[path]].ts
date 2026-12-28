@@ -16,6 +16,7 @@
 
 interface Env {
   IMAGES?: R2Bucket;
+  DB?: D1Database;
   IMG_EPOCH?: string;
   ALLOW_HOSTS?: string;
 }
@@ -287,6 +288,27 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
       }
     } catch (err) {
       console.warn('[img] R2 page-list read failed', err);
+    }
+  }
+  // D1 pages_json fallback（新 crawler / sync-d1 會將 page list 存 D1；唔使逐個上傳 R2）
+  // zaimanhua 簽名 TTL 短：由 resolvePages 每次回源拎新鮮 URL，唔用 D1 存嘅舊簽名。
+  if (!pageUrls && env.DB && source !== 'zaimanhua') {
+    try {
+      const row = await env.DB.prepare(
+        `SELECT pages_json FROM chapter
+         WHERE source = ? AND source_external_key = ? AND source_external_id = ? AND actual_source_chapter_id = ?
+         LIMIT 1`,
+      )
+        .bind(source, key, comicId, chapterId)
+        .first<{ pages_json?: string }>();
+      if (row?.pages_json) {
+        const arr = JSON.parse(row.pages_json) as unknown;
+        if (Array.isArray(arr) && arr.length > 0 && arr.every((u) => typeof u === 'string')) {
+          pageUrls = arr as string[];
+        }
+      }
+    } catch (err) {
+      console.warn('[img] D1 page-list read failed', err);
     }
   }
   if (!pageUrls) {

@@ -47,13 +47,21 @@ export interface ChapterStateRow {
   slug: string;
   title_hant: string;
   title_hans: string;
+  author_hant: string;
+  cover_url: string;
   chapter_title_hant: string;
   chapter_title_hans: string;
+  ord: number;
   source: string;
   external_key: string;
   hidden: number;
   mode: string;
   epoch: number;
+  chapter_source: string;
+  chapter_source_key: string;
+  chapter_source_id: string;
+  chapter_source_lookup_id: string;
+  pages_json: string;
 }
 
 export async function getChapterTitleState(db: D1Database, chapterId: string): Promise<ChapterStateRow | null> {
@@ -61,14 +69,38 @@ export async function getChapterTitleState(db: D1Database, chapterId: string): P
     (await db
       .prepare(
         `SELECT c.id AS chapter_id, t.id AS title_id, t.slug AS slug, t.title_hant AS title_hant, t.title_hans AS title_hans,
-                c.title_hant AS chapter_title_hant, c.title_hans AS chapter_title_hans,
-                t.source AS source, t.external_key AS external_key, t.hidden AS hidden, t.mode AS mode, t.epoch AS epoch
+                t.author_hant AS author_hant, t.cover_url AS cover_url,
+                c.title_hant AS chapter_title_hant, c.title_hans AS chapter_title_hans, c.ord AS ord,
+                t.source AS source, t.external_key AS external_key, t.hidden AS hidden, t.mode AS mode, t.epoch AS epoch,
+                COALESCE(NULLIF(c.source, ''), t.source) AS chapter_source,
+                COALESCE(NULLIF(c.source_external_key, ''), t.external_key) AS chapter_source_key,
+                COALESCE(NULLIF(c.source_external_id, ''), t.external_id) AS chapter_source_id,
+                COALESCE(NULLIF(c.actual_source_chapter_id, ''), c.source_chapter_id) AS chapter_source_lookup_id,
+                c.pages_json AS pages_json
          FROM chapter c JOIN title t ON t.id = c.title_id
          WHERE c.id = ? LIMIT 1`,
       )
       .bind(chapterId)
       .first<ChapterStateRow>()) ?? null
   );
+}
+
+export async function neighbourReadableChapters(
+  db: D1Database,
+  titleId: string,
+  ord: number,
+): Promise<{ prevId: string | null; nextId: string | null }> {
+  const [prev, next] = await Promise.all([
+    db
+      .prepare('SELECT id FROM chapter WHERE title_id = ? AND has_pages = 1 AND ord < ? ORDER BY ord DESC LIMIT 1')
+      .bind(titleId, ord)
+      .first<{ id: string }>(),
+    db
+      .prepare('SELECT id FROM chapter WHERE title_id = ? AND has_pages = 1 AND ord > ? ORDER BY ord ASC LIMIT 1')
+      .bind(titleId, ord)
+      .first<{ id: string }>(),
+  ]);
+  return { prevId: prev?.id ?? null, nextId: next?.id ?? null };
 }
 
 export async function firstReadableChapterId(db: D1Database, titleId: string): Promise<string | null> {

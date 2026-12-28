@@ -87,6 +87,7 @@ async function main() {
 
   let chapterCount = 0;
   let pageRows = 0;
+  const pageCacheValues = [];
   for (const t of titles) {
     const linesJson = Array.isArray(t.lines) ? t.lines : [];
     const internal = (t.chapters ?? []).reduce(
@@ -130,40 +131,57 @@ async function main() {
     );
 
     for (const c of t.chapters ?? []) {
-      const pageCount = c.pages?.length ?? 0;
-      const hasPages = pageCount > 0 ? 1 : 0;
-      const primaryChapterId = c.sourceTitleId === t.id ? (c.sourceChapterId ?? '') : c.id;
-      const cvalues = [
-        q(c.id),
-        q(t.id),
-        q(primaryChapterId),
-        q(c.title ?? ''),
-        q(c.titleHans ?? c.title ?? ''),
-        Number(c.order ?? 0) || 0,
-        q(c.publishedAt ?? null),
-        pageCount,
-        hasPages,
-        q(c.expiresAt ?? null),
-        q(c.sourceUrl ?? ''),
-        q(hasPages ? now : null),
-        now,
-      ];
-      lines.push(
-        `INSERT INTO chapter (id, title_id, source_chapter_id, title_hant, title_hans, ord, published_at, page_count, has_pages, expires_at, source_url, fetched_at, updated_at) VALUES (${cvalues.join(', ')}) ` +
-          `ON CONFLICT(id) DO UPDATE SET title_id = excluded.title_id, source_chapter_id = excluded.source_chapter_id, title_hant = excluded.title_hant, title_hans = excluded.title_hans, ord = excluded.ord, published_at = excluded.published_at, page_count = excluded.page_count, has_pages = excluded.has_pages, expires_at = excluded.expires_at, source_url = excluded.source_url, fetched_at = COALESCE(excluded.fetched_at, chapter.fetched_at), updated_at = excluded.updated_at;`,
-      );
-      chapterCount += 1;
+      for (const variant of [c, ...(c.alt ?? [])]) {
+        const pageUrls = (variant.pages ?? []).map((p) => (typeof p === 'string' ? p : p?.url)).filter(Boolean);
+        const pageCount = pageUrls.length;
+        const hasPages = pageCount > 0 ? 1 : 0;
+        const uniqueChapterId = variant.sourceTitleId === t.id ? (variant.sourceChapterId ?? '') : variant.id;
+        const actualChapterId = variant.sourceChapterId ?? '';
+        const cvalues = [
+          q(variant.id),
+          q(t.id),
+          q(uniqueChapterId),
+          q(variant.title ?? ''),
+          q(variant.titleHans ?? variant.title ?? ''),
+          Number(variant.order ?? 0) || 0,
+          q(variant.publishedAt ?? null),
+          pageCount,
+          hasPages,
+          q(variant.expiresAt ?? null),
+          q(variant.sourceUrl ?? ''),
+          q(hasPages ? now : null),
+          now,
+          q(variant.source ?? t.source),
+          q(variant.sourceExternalKey ?? t.externalKey ?? ''),
+          q(variant.sourceExternalId ?? t.externalId ?? ''),
+          q(JSON.stringify(pageUrls)),
+          q(actualChapterId),
+        ];
+        lines.push(
+          `INSERT INTO chapter (id, title_id, source_chapter_id, title_hant, title_hans, ord, published_at, page_count, has_pages, expires_at, source_url, fetched_at, updated_at, source, source_external_key, source_external_id, pages_json, actual_source_chapter_id) VALUES (${cvalues.join(', ')}) ` +
+            `ON CONFLICT(id) DO UPDATE SET title_id = excluded.title_id, source_chapter_id = excluded.source_chapter_id, title_hant = excluded.title_hant, title_hans = excluded.title_hans, ord = excluded.ord, published_at = excluded.published_at, page_count = excluded.page_count, has_pages = excluded.has_pages, expires_at = excluded.expires_at, source_url = excluded.source_url, fetched_at = COALESCE(excluded.fetched_at, chapter.fetched_at), updated_at = excluded.updated_at, source = excluded.source, source_external_key = excluded.source_external_key, source_external_id = excluded.source_external_id, pages_json = excluded.pages_json, actual_source_chapter_id = excluded.actual_source_chapter_id;`,
+        );
+        chapterCount += 1;
 
-      if (hasPages) {
-        for (let idx = 0; idx < pageCount; idx++) {
-          const r2Key = `img/${c.source}/${c.sourceExternalKey}/${c.sourceExternalId}/${c.sourceChapterId}/${idx}-1.webp`;
-          lines.push(
-            `INSERT OR IGNORE INTO page_cache (chapter_id, idx, r2_key, content_type, epoch, expires_at) VALUES (${q(c.id)}, ${idx}, ${q(r2Key)}, 'image/jpeg', 1, ${q(c.expiresAt ?? null)});`,
-          );
-          pageRows += 1;
+        if (hasPages) {
+          for (let idx = 0; idx < pageCount; idx++) {
+            const r2Key = `img/${variant.source}/${variant.sourceExternalKey}/${variant.sourceExternalId}/${variant.sourceChapterId}/${idx}-1.webp`;
+            pageCacheValues.push(
+              `(${q(variant.id)}, ${idx}, ${q(r2Key)}, 'image/jpeg', 1, ${q(variant.expiresAt ?? null)})`,
+            );
+            pageRows += 1;
+          }
         }
       }
     }
+  }
+
+  // page_cache ledger 用 multi-row batch，避免 40 萬條 INSERT 令 wrangler D1 execute 太慢
+  for (let i = 0; i < pageCacheValues.length; i += 200) {
+    const chunk = pageCacheValues.slice(i, i + 200);
+    lines.push(
+      `INSERT OR IGNORE INTO page_cache (chapter_id, idx, r2_key, content_type, epoch, expires_at) VALUES ${chunk.join(', ')};`,
+    );
   }
 
   const stats = {
@@ -179,6 +197,7 @@ async function main() {
   lines.push(
     `INSERT INTO crawl_run (source, status, started_at, finished_at, stats) VALUES ('zaimanhua', 'ok', ${now}, ${now}, ${q(JSON.stringify(stats))});`,
   );
+
 
   await mkdir(TMP_DIR, { recursive: true });
   await writeFile(SQL_FILE, lines.join('\n') + '\n', 'utf8');
