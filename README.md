@@ -3,9 +3,9 @@
 > **一頁九格半，故事看不完。**
 > Astro 5 靜態前台 + Cloudflare Pages Functions + D1 + R2 + GitHub Actions，按 JUHUI（劇匯）嘅零伺服器模式重寫；目標：一個人、每月 ≤ US$50、香港／台灣／內地同步。另有 `mobile/` Expo React Native App MVP。
 
-**🌐 網址（2026-12-29 第七 slice 已部署）：<https://jiugeban.pages.dev>**
-免費 Cloudflare Pages 試用；`jiugeban.com` 未註冊。D1 `jiugeban`（remote 已 apply 0001–0005＋sync-d1；210 部、55,109 章節版本、17,680 個站內可讀版本、601,221 條 page_cache、帳號／同步／Plus entitlement 表）；R2 `jiugeban-images`（image bytes cache；Komiic 72 張圖預熱）。Admin 用 Pages secret `ADMIN_TOKEN`（repo 外 `ADMIN_TOKEN.txt`）；Cloudflare Access 未設。
-**第七 slice（2026-12-29）：** ①內容覆蓋：章節配對加中文數字／Chapter N 正規化＋後補去重（canonical 章節 51,734 → 47,824，alt 7,285）；crawl Zaimanhua 全 28 部 + 8comic 全 36 部（5,339 話），Mangabz／Manhuagui 有 L2 extractor 及樣本；可讀由 10,901 → **17,680 話（37.0%）**。②帳號：`/account` email+密碼登入／註冊、訪客本機資料合併上雲、書架／進度／每日 9½ 自動同步（D1 `user_*` 表）、Reader 進度即時上傳；Plus entitlement 骨架＋admin 手動開通（`/api/admin/plus`，未接真付款）。③Mobile App MVP：`mobile/` Expo SDK 58 + RN + TS，首頁／排行／搜尋／詳情／Native Reader／書架／每日 9½／帳號同步／離線下載／Push token 骨架；新增 `/api/mobile/*`。
+**🌐 網址（2026-12-30 第八 slice 已部署）：<https://jiugeban.pages.dev>**
+免費 Cloudflare Pages 試用；`jiugeban.com` 未註冊。Git repo 已設 private remote `theotools/jiugeban`（master tracking origin；GitHub Actions billing 問題待處理）。D1 `jiugeban`（remote 已 apply 0001–0006＋sync-d1；210 部、55,109 章節版本＝47,824 canonical＋7,285 alt、17,680 可讀、601,607 page_cache、帳號／同步／Plus／互動表）；R2 `jiugeban-images`（image bytes cache；Komiic 72 張圖預熱）。Admin 用 Pages secret `ADMIN_TOKEN`（repo 外 `ADMIN_TOKEN.txt`）；Cloudflare Access 未設。
+**第八 slice（2026-12-30）：** 修 P0/P1（D1 canonical grouping＋清 stale rows、Mobile 詳情唔再重複章節；Plus lifetime 唔降級；登出還原訪客快照避免跨帳號污染；sync `state_rev` 衝突自動 merge；`--refresh` page crawl）；V8 起步：`/follow` 追漫主場（分組／新話提示／續讀）、Reader 2.0（單頁／直向、深墨／暖紙／純黑背景、設定持久化）＋「第九格半」章節表情反應／登入短評、Onboarding 興趣真正用於首頁「為你推薦」、搜尋可讀 filter／排序、隱藏番外、`/me` 閱讀報告、admin Plus 取消。
 
 ---
 
@@ -28,7 +28,7 @@
 | 帳號／雲端同步 | ✅ `/account` email+密碼登入／註冊；`/api/auth/*`、`/api/me/state|sync|progress`；D1 `user_account/session/bookshelf/history/daily/push_token`；訪客可先用，登入合併本機資料；Plus `user_subscription/entitlement`＋admin 手動開通（真付款未接） |
 | Mobile App MVP | ✅ `mobile/` Expo SDK 58 + React Native + TypeScript；`/api/mobile/*`；首頁／排行／搜尋／詳情／Native Reader／書架／離線下載／登入同步／Push token 骨架；`npx tsc --noEmit` 及 Android Metro bundle 通過（未真機人手驗、未上架、AdMob／真 Push 發送待接） |
 | 後台／D1 | ✅ D1 runtime／admin／L0／takedown／Access JWT＋ADMIN_TOKEN 保護繼續運作；admin 加 crawl 進度＋Plus 手動開通；219 pages build |
-| 測試 | ✅ `check` 0 errors/0 warnings/0 hints；`test:smoke` 19 項；`test:e2e` **12 項**（帳號 API／UI、mobile API／Bearer auth、admin L0、pending、8 源 L2、新手引導、每日抽獎、home/search/reader）；production 首頁／health／5 源 Reader 及 8 源 `/i/` 已抽查 200 |
+| 測試 | ✅ `check` 0/0/0；`test:smoke` 19 項；`test:e2e` **14 項**（帳號 API／UI／跨帳號、Plus lifetime、sync rev、mobile API／Bearer、admin L0、pending、8 源 L2、新手引導、追漫分組、Reader 2.0＋互動反應、每日抽獎、home/search/reader）；production 首頁／health／8 源 `/i/`／新 Reader／mobile API 已抽查 200 |
 
 **下一 slice 優先次序：**
 1. 擴大 L2 覆蓋：Mangabz（9,928 話）／Manhuagui（5,839 話）／Baozimh／Manhuaren 批量 crawl queue；Media／CDN 穩定性觀測。

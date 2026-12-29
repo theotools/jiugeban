@@ -34,21 +34,29 @@ async function main() {
     }
   }
   const list = (lib?.titles ?? []).filter((t) => !t.hidden);
-  const rows = list.map((t) => [
-    t.id,
-    t.slug,
-    t.title,
-    t.titleHans,
-    (t.aliases ?? []).join(' '),
-    t.author,
-    t.authorHans,
-    [...(t.tags ?? []), ...(t.tagsHans ?? [])].join(' '),
-    t.status,
-    t.hot,
-    t.coverUrl,
-    t.latestChapter ?? '',
-    `${t.externalKey} ${t.slug} ${t.id}`,
-  ]);
+  const rows = list.map((t) => {
+    let readable = 0;
+    for (const c of t.chapters ?? []) {
+      if (Array.isArray(c.pages) && c.pages.length > 0) readable += 1;
+      for (const a of c.alt ?? []) if (Array.isArray(a.pages) && a.pages.length > 0) readable += 1;
+    }
+    return [
+      t.id,
+      t.slug,
+      t.title,
+      t.titleHans,
+      (t.aliases ?? []).join(' '),
+      t.author,
+      t.authorHans,
+      [...(t.tags ?? []), ...(t.tagsHans ?? [])].join(' '),
+      t.status,
+      t.hot,
+      t.coverUrl,
+      t.latestChapter ?? '',
+      `${t.externalKey} ${t.slug} ${t.id}`,
+      readable,
+    ];
+  });
 
   const hash = createHash('sha1').update(JSON.stringify(rows)).digest('hex').slice(0, 10);
   // 清走舊 hash 目錄，只保留最新一版

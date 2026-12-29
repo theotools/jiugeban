@@ -10,6 +10,11 @@ export interface BookEntry {
   titleHans: string;
   cover: string;
   author?: string;
+  group?: string;
+  latestChapter?: string;
+  latestReadableId?: string;
+  latestReadableTitle?: string;
+  latestReadableOrd?: number;
   at: number;
 }
 
@@ -63,7 +68,7 @@ export function toggleBook(entry: Omit<BookEntry, 'at'>): boolean {
     list.splice(idx, 1);
     added = false;
   } else {
-    list.unshift({ ...entry, at: Date.now() });
+    list.unshift({ group: '追緊', ...entry, at: Date.now() });
     added = true;
   }
   write(BOOKS_KEY, list.slice(0, MAX_BOOKS));
@@ -81,6 +86,16 @@ export function removeBook(id: string): void {
 
 export function clearBooks(): void {
   write(BOOKS_KEY, []);
+  window.dispatchEvent(new CustomEvent('jgb:books'));
+}
+
+export function updateBookGroup(id: string, group: string): void {
+  const list = read<BookEntry>(BOOKS_KEY);
+  const item = list.find((b) => b.id === id);
+  if (!item) return;
+  item.group = group;
+  item.at = Date.now();
+  write(BOOKS_KEY, list);
   window.dispatchEvent(new CustomEvent('jgb:books'));
 }
 

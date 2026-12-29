@@ -7,6 +7,11 @@ export interface BookEntry {
   titleHans: string;
   cover: string;
   author?: string;
+  group?: string;
+  latestChapter?: string;
+  latestReadableId?: string;
+  latestReadableTitle?: string;
+  latestReadableOrd?: number;
   at: number;
 }
 
@@ -117,6 +122,11 @@ export function sanitizeBooks(raw: unknown): BookEntry[] {
       titleHans: str(r.titleHans ?? r.title, 300),
       cover: str(r.cover, 1000),
       author: str(r.author, 200),
+      group: str(r.group ?? '追緊', 20) || '追緊',
+      latestChapter: str(r.latestChapter, 300),
+      latestReadableId: str(r.latestReadableId, 300),
+      latestReadableTitle: str(r.latestReadableTitle, 300),
+      latestReadableOrd: num(r.latestReadableOrd),
       at: num(r.at, Date.now()),
     };
     const prev = map.get(id);

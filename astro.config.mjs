@@ -12,7 +12,7 @@ export default defineConfig({
     sitemap({
       // 冇 SEO 價值嘅頁唔入 sitemap
       filter: (page) =>
-        !/\/(search|me|admin|dmca|about)(\/|$)/.test(page) &&
+        !/\/(search|me|follow|admin|dmca|about)(\/|$)/.test(page) &&
         !/\/read\//.test(page) &&
         !/\/404(\/|$)/.test(page),
       changefreq: 'daily',

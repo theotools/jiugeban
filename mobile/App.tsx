@@ -13,9 +13,12 @@ import ShelfScreen from './src/screens/ShelfScreen';
 import {
   emptyState,
   loadCachedUser,
+  loadGuestState,
+  loadRev,
   loadState,
   loadToken,
   saveCachedUser,
+  saveRev,
   saveState,
   saveToken,
 } from './src/storage';
@@ -34,6 +37,7 @@ export default function App() {
 
   const tokenRef = useRef<string | null>(null);
   const stateRef = useRef<MobileState>(emptyState());
+  const stateRev = useRef(0);
   const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const flushState = useCallback((next: MobileState, push = true) => {
@@ -45,8 +49,17 @@ export default function App() {
       syncTimer.current = setTimeout(() => {
         const t = tokenRef.current;
         if (!t) return;
-        void syncState(t, stateRef.current, 'replace')
+        void syncState(t, stateRef.current, 'replace', stateRev.current)
           .then((res) => {
+            if (typeof res.rev === 'number') {
+              stateRev.current = res.rev;
+              void saveRev(res.rev);
+            }
+            if (res.conflict && res.state) {
+              stateRef.current = res.state;
+              setState(res.state);
+              void saveState(res.state);
+            }
             if (res.user) {
               setUser(res.user);
               void saveCachedUser(res.user);
@@ -59,7 +72,13 @@ export default function App() {
 
   useEffect(() => {
     (async () => {
-      const [savedState, savedToken, cachedUser] = await Promise.all([loadState(), loadToken(), loadCachedUser()]);
+      const [savedState, savedToken, cachedUser, savedRev] = await Promise.all([
+        loadState(),
+        loadToken(),
+        loadCachedUser(),
+        loadRev(),
+      ]);
+      stateRev.current = savedRev;
       stateRef.current = savedState;
       setState(savedState);
       if (savedToken) {
@@ -71,10 +90,14 @@ export default function App() {
           if (me) {
             setUser(me);
             void saveCachedUser(me);
-            const merged = await syncState(savedToken, savedState, 'merge');
+            const merged = await syncState(savedToken, savedState, 'merge', stateRev.current);
             stateRef.current = merged.state;
             setState(merged.state);
             void saveState(merged.state);
+            if (typeof merged.rev === 'number') {
+              stateRev.current = merged.rev;
+              void saveRev(merged.rev);
+            }
             if (merged.user) {
               setUser(merged.user);
               void saveCachedUser(merged.user);
@@ -83,7 +106,8 @@ export default function App() {
             tokenRef.current = null;
             setToken(null);
             setUser(null);
-            await Promise.all([saveToken(null), saveCachedUser(null)]);
+            stateRev.current = 0;
+            await Promise.all([saveToken(null), saveCachedUser(null), saveRev(0)]);
           }
         } catch {
           // 離線：保留 cached token/user 同本機資料
@@ -133,17 +157,28 @@ export default function App() {
       const history = [entry, ...stateRef.current.history.filter((h) => h.chapterId !== entry.chapterId)].slice(0, 40);
       flushState({ ...stateRef.current, history }, false);
       const t = tokenRef.current;
-      if (t) void postProgress(t, entry);
+      if (t) {
+        void postProgress(t, entry).then((res) => {
+          if (res && typeof res.rev === 'number') {
+            stateRev.current = res.rev;
+            void saveRev(res.rev);
+          }
+        });
+      }
     },
     [flushState],
   );
 
-  const onAuth = useCallback(async (newToken: string, newUser: AccountUser, merged: MobileState) => {
+  const onAuth = useCallback(async (newToken: string, newUser: AccountUser, merged: MobileState, rev?: number) => {
     tokenRef.current = newToken;
     setToken(newToken);
     setUser(newUser);
     stateRef.current = merged;
     setState(merged);
+    if (typeof rev === 'number') {
+      stateRev.current = rev;
+      await saveRev(rev);
+    }
     await Promise.all([saveToken(newToken), saveCachedUser(newUser), saveState(merged)]);
   }, []);
 
@@ -151,13 +186,24 @@ export default function App() {
     tokenRef.current = null;
     setToken(null);
     setUser(null);
-    void Promise.all([saveToken(null), saveCachedUser(null)]);
+    stateRev.current = 0;
+    void Promise.all([saveToken(null), saveCachedUser(null), saveRev(0)]);
+    void loadGuestState().then((guest) => {
+      const next = guest ?? emptyState();
+      stateRef.current = next;
+      setState(next);
+      void saveState(next);
+    });
   }, []);
 
-  const onStateApplied = useCallback((next: MobileState, nextUser?: AccountUser) => {
+  const onStateApplied = useCallback((next: MobileState, nextUser?: AccountUser, rev?: number) => {
     stateRef.current = next;
     setState(next);
     void saveState(next);
+    if (typeof rev === 'number') {
+      stateRev.current = rev;
+      void saveRev(rev);
+    }
     if (nextUser) {
       setUser(nextUser);
       void saveCachedUser(nextUser);
@@ -206,7 +252,7 @@ export default function App() {
                 token={token}
                 user={user}
                 state={state}
-                onAuth={(t, u, s) => void onAuth(t, u, s)}
+                onAuth={(t, u, s, rev) => void onAuth(t, u, s, rev)}
                 onLogout={onLogout}
                 onStateApplied={onStateApplied}
               />

@@ -10,6 +10,7 @@ export interface UserRow {
   email: string;
   display_name: string;
   password_hash: string;
+  state_rev: number;
   created_at: number;
   updated_at: number;
 }
@@ -198,7 +199,7 @@ export async function getAuth(request: Request, env: AppEnv): Promise<AuthContex
   const now = Math.floor(Date.now() / 1000);
   const row = await db
     .prepare(
-      `SELECT u.id, u.email, u.display_name, u.password_hash, u.created_at, u.updated_at
+      `SELECT u.id, u.email, u.display_name, u.password_hash, u.state_rev, u.created_at, u.updated_at
        FROM user_session s JOIN user_account u ON u.id = s.user_id
        WHERE s.token_hash = ? AND s.expires_at > ? LIMIT 1`,
     )

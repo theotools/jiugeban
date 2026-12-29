@@ -80,6 +80,100 @@ test('新手引導：選題材 → 推薦 → 關閉後唔再彈', async ({ page
   await expect(page.locator('#jgbOnboard')).toBeHidden();
 });
 
+test('追漫主場：分組、續讀、更新提示與分組更改', async ({ page }) => {
+  await page.addInitScript(() => {
+    const now = Date.now();
+    localStorage.setItem(
+      'jgb_books',
+      JSON.stringify([
+        {
+          id: 'copy-yiquanchaoren',
+          slug: 'copy-yiquanchaoren',
+          title: '一拳超人',
+          titleHans: '一拳超人',
+          cover: '',
+          author: 'ONE／村田雄介',
+          group: '追緊',
+          at: now,
+        },
+        {
+          id: 'copy-woduzishenji',
+          slug: 'copy-woduzishenji',
+          title: '我獨自升級',
+          titleHans: '我独自升级',
+          cover: '',
+          author: '',
+          group: '養肥',
+          at: now + 1,
+        },
+      ]),
+    );
+    localStorage.setItem(
+      'jgb_history',
+      JSON.stringify([
+        {
+          id: 'copy-yiquanchaoren',
+          slug: 'copy-yiquanchaoren',
+          title: '一拳超人',
+          titleHans: '一拳超人',
+          cover: '',
+          chapterId: 'copy-yiquanchaoren-1',
+          chapterTitle: '第1話',
+          chapterTitleHans: '第1话',
+          page: 3,
+          total: 20,
+          at: now,
+        },
+      ]),
+    );
+  });
+  await page.goto('/follow/');
+  await expect(page.locator('#followList .follow-card')).toHaveCount(1);
+  await expect(page.locator('#followList')).toContainText('一拳超人');
+  await expect(page.locator('#followSummary')).toContainText('追緊 1 部');
+  await page.locator('#followChips [data-filter="all"]').click();
+  await expect(page.locator('#followList .follow-card')).toHaveCount(2);
+  const firstSelect = page.locator('#followList .follow-card[data-id="copy-yiquanchaoren"] select[data-group]');
+  await firstSelect.selectOption('養肥');
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('jgb_books') || '[]') as { id: string; group?: string }[]);
+  expect(stored.find((b) => b.id === 'copy-yiquanchaoren')?.group).toBe('養肥');
+});
+
+test('Reader 2.0：單頁模式／背景設定持久化 + 第九格半反應', async ({ page }) => {
+  let chapterId = '';
+  for (const t of lib.titles) {
+    for (const c of t.chapters) {
+      const hit = [c, ...(c.alt ?? [])].find((v) => Array.isArray(v.pages) && v.pages.length > 1);
+      if (hit) {
+        chapterId = hit.id;
+        break;
+      }
+    }
+    if (chapterId) break;
+  }
+  expect(chapterId).toBeTruthy();
+  await page.goto(`/read/${chapterId}`);
+  await expect(page.locator('#readerModeBtn')).toBeVisible();
+  await expect(page.locator('#readerBgBtn')).toBeVisible();
+  await expect(page.locator('#readerInteract')).toBeVisible();
+
+  await page.locator('#readerModeBtn').click();
+  await expect(page.locator('body')).toHaveClass(/mode-single/);
+  await expect(page.locator('#singleCount')).toContainText(`/`);
+  await page.locator('#readerBgBtn').click();
+  const bg = await page.locator('body').getAttribute('data-reader-bg');
+  expect(bg).toBe('sepia');
+  await page.reload();
+  await expect(page.locator('body')).toHaveClass(/mode-single/);
+  await expect(page.locator('body')).toHaveAttribute('data-reader-bg', 'sepia');
+
+  const reaction = page.locator('#reactionRow .reaction-btn').first();
+  await expect(reaction).toBeVisible();
+  const before = Number(await reaction.locator('b').textContent());
+  await reaction.click();
+  await expect.poll(async () => Number(await reaction.locator('b').textContent()), { timeout: 8000 }).toBeGreaterThan(before);
+});
+
 test('每日 9½：簽到＋抽獎一次，金幣與連續日數更新', async ({ page }) => {
   await page.goto('/me/');
   const btn = page.locator('#dailySpinBtn');

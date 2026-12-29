@@ -117,4 +117,5 @@ export type SearchRow = [
   /** 10 cover */ string,
   /** 11 latest */ string,
   /** 12 拼音/slug 關鍵字 */ string,
+  /** 13 可站內閱讀版本數 */ number,
 ];

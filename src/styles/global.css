@@ -2691,3 +2691,127 @@ mark {
     gap: 2px;
   }
 }
+
+/* ---------- Follow / 追漫主場 ---------- */
+.follow-head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.follow-summary {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin: 14px 0 12px;
+}
+.follow-chips {
+  margin-bottom: 18px;
+}
+.follow-list {
+  display: grid;
+  gap: 12px;
+}
+.follow-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface, #14141b);
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+.follow-card.has-update {
+  border-color: rgba(255, 90, 54, 0.35);
+  box-shadow: 0 0 0 1px rgba(255, 90, 54, 0.08) inset;
+}
+.follow-main {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.follow-main > a {
+  flex: none;
+  width: 72px;
+}
+.follow-main .cover {
+  width: 72px;
+  aspect-ratio: 3 / 4;
+}
+.follow-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.follow-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.follow-title-row a {
+  font-size: 0.96rem;
+  color: var(--paper);
+}
+.follow-new {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 90, 54, 0.16);
+  border: 1px solid rgba(255, 90, 54, 0.35);
+  color: var(--acc-2, #ffb23e);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+.follow-author,
+.follow-progress,
+.follow-latest {
+  color: var(--muted-2, #a7a3b3);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.follow-latest {
+  color: var(--muted, #c9c5d2);
+}
+.follow-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.follow-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-2, #a7a3b3);
+  font-size: 0.74rem;
+}
+.follow-group select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 0.76rem;
+}
+
+/* ---------- Search sort ---------- */
+.search-sort-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 16px;
+}
+.search-sort-row select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 0.78rem;
+}

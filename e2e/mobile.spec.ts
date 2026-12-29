@@ -50,10 +50,29 @@ test('Mobile catalog API：home / rank / search / detail / read（含 pending）
   expect(picked).not.toBeNull();
   const detail = await request.get(`/api/mobile/manga/${picked!.title.slug}`);
   expect(detail.status()).toBe(200);
-  const detailJson = (await detail.json()) as { ok: boolean; title: { slug: string }; chapters: { id: string; hasPages: boolean }[] };
+  const detailJson = (await detail.json()) as {
+    ok: boolean;
+    title: { slug: string; readableCount: number };
+    chapters: { id: string; canonicalId: string; hasPages: boolean; variantCount: number }[];
+    latestReadableChapter: { id: string } | null;
+  };
   expect(detailJson.ok).toBe(true);
   expect(detailJson.chapters.length).toBeGreaterThan(0);
   expect(detailJson.chapters[0]?.hasPages).toBe(true);
+  // 合併作品：canonical chapters 唔可以重複，而且只回傳 grouped canonical 數量
+  const canonicalIds = detailJson.chapters.map((c) => c.canonicalId);
+  expect(new Set(canonicalIds).size).toBe(canonicalIds.length);
+  expect(detailJson.title.readableCount).toBe(detailJson.chapters.filter((c) => c.hasPages).length);
+  expect(detailJson.latestReadableChapter?.id).toBeTruthy();
+
+  // 一拳超人應該有多來源 alt 版本被 group 喺同一 canonical chapter
+  const merged = await request.get('/api/mobile/manga/copy-yiquanchaoren');
+  expect(merged.status()).toBe(200);
+  const mergedJson = (await merged.json()) as {
+    chapters: { canonicalId: string; variantCount: number }[];
+  };
+  expect(new Set(mergedJson.chapters.map((c) => c.canonicalId)).size).toBe(mergedJson.chapters.length);
+  expect(mergedJson.chapters.some((c) => c.variantCount > 1)).toBe(true);
 
   const read = await request.get(`/api/mobile/read/${encodeURIComponent(picked!.chapterId)}`);
   expect(read.status()).toBe(200);

@@ -33,6 +33,19 @@ const onboardTitles = top.slice(0, 12).map((t) => ({
   readable: internalChapterCount(t) > 0,
   chapterCount: t.chapters.length,
 }));
+const recommendTitles = titles.map((t) => ({
+  id: t.id,
+  slug: t.slug,
+  title: t.title,
+  titleHans: t.titleHans,
+  author: t.author,
+  coverUrl: t.coverUrl,
+  tags: t.tags,
+  hot: t.hot,
+  readable: internalChapterCount(t),
+  latest: t.latestChapter ?? '',
+  status: t.status,
+}));
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -138,6 +151,17 @@ const jsonLd = {
 
     <DailyReward />
 
+    <section class="section" id="forYouSection" hidden aria-labelledby="forYouTitle">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="forYouTitle">為你推薦</h2>
+          <p class="section-sub" id="forYouSub">根據你揀嘅題材同書庫可讀狀態排序</p>
+        </div>
+        <button class="chip" type="button" id="editInterestsBtn">調整興趣</button>
+      </div>
+      <div class="grid" id="forYouGrid"></div>
+    </section>
+
     <section class="section" id="continueSection" hidden aria-labelledby="continueTitle">
       <div class="section-head">
         <div>
@@ -231,6 +255,7 @@ const jsonLd = {
   </div>
 
   <Onboarding tags={onboardTags} titles={onboardTitles} />
+  <script id="recommendData" type="application/json" set:html={JSON.stringify(recommendTitles)} />
 </Base>
 
 <script>
@@ -241,6 +266,81 @@ const jsonLd = {
     titleHtml,
     type HistoryEntry,
   } from '../lib/store';
+
+  // ---------- 個人化推薦（按 onboarding 題材） ----------
+  interface RecTitle {
+    id: string;
+    slug: string;
+    title: string;
+    titleHans: string;
+    author: string;
+    coverUrl: string;
+    tags: string[];
+    hot: number;
+    readable: number;
+    latest: string;
+    status: string;
+  }
+  const recDataEl = document.getElementById('recommendData');
+  const recTitles: RecTitle[] = recDataEl ? (JSON.parse(recDataEl.textContent || '[]') as RecTitle[]) : [];
+  const forYouSection = document.getElementById('forYouSection');
+  const forYouGrid = document.getElementById('forYouGrid');
+  const forYouSub = document.getElementById('forYouSub');
+  const editInterestsBtn = document.getElementById('editInterestsBtn');
+
+  function readInterests(): string[] {
+    try {
+      const arr = JSON.parse(localStorage.getItem('jgb_interests') || '[]');
+      return Array.isArray(arr) ? arr.filter((x): x is string => typeof x === 'string' && Boolean(x)) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function renderForYou(): void {
+    if (!forYouSection || !forYouGrid) return;
+    const interests = readInterests();
+    if (interests.length === 0) {
+      forYouSection.hidden = true;
+      return;
+    }
+    const scored = recTitles
+      .map((t) => {
+        const overlap = t.tags.filter((tag) => interests.includes(tag)).length;
+        return { t, overlap, score: overlap * 100000 + Math.min(t.readable, 50) * 800 + Math.min(t.hot, 100000) };
+      })
+      .filter((x) => x.overlap > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8);
+    if (scored.length === 0) {
+      forYouSection.hidden = true;
+      return;
+    }
+    forYouSection.hidden = false;
+    if (forYouSub) forYouSub.textContent = `根據你揀嘅「${interests.join('、')}」題材，優先顯示已可讀作品`;
+    forYouGrid.innerHTML = scored
+      .map(({ t }) => {
+        const cover = t.coverUrl
+          ? `<img src="${escapeHtml(t.coverUrl)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />`
+          : '';
+        const href = `/manga/${encodeURIComponent(t.slug)}`;
+        return `<article class="card">
+          <a class="card-cover" href="${href}" aria-label="${escapeHtml(t.title)} 詳情">
+            <div class="cover"><div class="cover-fallback" aria-hidden="true"><span>${escapeHtml(t.title.slice(0, 2))}</span><small>9½</small></div>${cover}</div>
+          </a>
+          <a class="card-title" href="${href}" data-no-i18n>${titleHtml(t.title, t.titleHans)}</a>
+          <div class="card-sub" data-no-i18n>${escapeHtml(t.author || '作者不詳')}</div>
+          <div class="card-latest">${t.readable > 0 ? `已可讀 ${t.readable} 話` : '章節整理中'}</div>
+        </article>`;
+      })
+      .join('');
+  }
+
+  editInterestsBtn?.addEventListener('click', () => {
+    window.dispatchEvent(new CustomEvent('jgb:onboard-open'));
+  });
+  window.addEventListener('jgb:interests', renderForYou);
+  renderForYou();
 
   // ---------- 繼續閱讀 ----------
   const section = document.getElementById('continueSection');

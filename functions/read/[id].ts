@@ -102,7 +102,13 @@ a{color:inherit;text-decoration:none}.reader-top{position:sticky;top:0;z-index:4
 .reader-end-nav{display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:999px;font-weight:650;font-size:.9rem;border:1px solid transparent;cursor:pointer}
 .btn-primary{background:linear-gradient(135deg,#ff5a36,#ff7a45);color:#fff}.btn-ghost{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#f1eee8}.btn-soft{background:rgba(255,178,62,.12);border-color:rgba(255,178,62,.24);color:#ffb23e}.btn-sm{padding:7px 12px;font-size:.78rem}
 .reader-foot{text-align:center;color:#777386;font-size:.76rem;margin-top:20px}.reader-foot a{color:#ff8a6a}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#f4efe4;color:#17171d;padding:9px 16px;border-radius:999px;font-size:.82rem;font-weight:650;opacity:0;pointer-events:none;transition:.2s;z-index:80}.toast.show{opacity:1;transform:translate(-50%,0)}
-</style></head><body>
+.reader-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 16px}.reader-tools .chip,.reader-tools button{display:inline-flex;align-items:center;padding:7px 12px;border-radius:999px;font-size:.78rem;font-weight:650;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#f1eee8;cursor:pointer}.reader-tools .chip:hover{background:rgba(255,255,255,.1)}.reader-tools-hint{color:#777386;font-size:.72rem;margin-left:auto}
+body.mode-single .reader-pages figure{display:none}body.mode-single .reader-pages figure.is-current{display:block}
+.single-nav{display:flex;justify-content:center;align-items:center;gap:10px;margin:16px auto 0;padding:8px 12px;border-radius:999px;background:rgba(11,11,14,.88);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);width:max-content;max-width:100%;position:sticky;bottom:14px;z-index:45}.single-nav[hidden]{display:none}.single-nav span{font-size:.78rem;color:#c9c5d2;min-width:60px;text-align:center}
+body[data-reader-bg="sepia"]{background:#f2e8d5;color:#2b2418}body[data-reader-bg="sepia"] .reader-top{background:rgba(242,232,213,.95);border-color:rgba(43,36,24,.14);color:#2b2418}body[data-reader-bg="sepia"] .reader-titles small,body[data-reader-bg="sepia"] .reader-head p,body[data-reader-bg="sepia"] .reader-foot,body[data-reader-bg="sepia"] .reader-tools-hint{color:#6b5e4a}body[data-reader-bg="sepia"] .btn-ghost,body[data-reader-bg="sepia"] .icon-btn,body[data-reader-bg="sepia"] .reader-tools button{background:rgba(43,36,24,.06);border-color:rgba(43,36,24,.18);color:#2b2418}body[data-reader-bg="sepia"] .reader-pages figure{background:#e8dcc5}body[data-reader-bg="sepia"] .reader-interact{background:#eadfc9;border-color:rgba(43,36,24,.16);color:#2b2418}body[data-reader-bg="sepia"] .comment-item,body[data-reader-bg="sepia"] .comment-form textarea{background:rgba(43,36,24,.05);border-color:rgba(43,36,24,.16);color:#2b2418}body[data-reader-bg="sepia"] .comment-item time,body[data-reader-bg="sepia"] .comment-empty,body[data-reader-bg="sepia"] .comment-login-hint,body[data-reader-bg="sepia"] .interact-head span{color:#6b5e4a}
+body[data-reader-bg="black"]{background:#000}body[data-reader-bg="black"] .reader-top{background:rgba(0,0,0,.92)}body[data-reader-bg="black"] .reader-pages figure{background:#050505}
+.reader-interact{margin-top:34px;padding:20px;border-radius:22px;border:1px solid rgba(255,255,255,.09);background:#14141b}.interact-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}.interact-head h2{font-family:'Noto Serif HK',Georgia,serif;font-size:1.15rem;margin:0}.interact-head span{color:#777386;font-size:.76rem}.reaction-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.reaction-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#f1eee8;font-size:.86rem;cursor:pointer}.reaction-btn.is-acted{border-color:rgba(255,90,54,.45);background:rgba(255,90,54,.14)}.reaction-btn b{font-size:.74rem;color:#ffb23e}.comment-head{display:flex;align-items:baseline;gap:8px;margin:8px 0 10px;font-size:.86rem}.comment-head span{color:#777386;font-size:.74rem}.comment-list{display:grid;gap:8px;margin-bottom:12px}.comment-item{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);font-size:.84rem;line-height:1.65}.comment-item header{display:flex;gap:8px;align-items:baseline;margin-bottom:3px}.comment-item b{font-size:.78rem}.comment-item time{color:#777386;font-size:.7rem}.comment-item p{margin:0;overflow-wrap:anywhere}.comment-item p.spoiler{cursor:pointer;filter:blur(4px);user-select:none}.comment-item p.spoiler.revealed{filter:none;user-select:text}.comment-empty,.comment-login-hint{color:#777386;font-size:.78rem;margin:0}.comment-form{display:grid;gap:8px;margin-bottom:8px}.comment-form textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:64px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);color:#f1eee8;padding:10px 12px;font:inherit;font-size:.86rem}.comment-form-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#a7a3b3;font-size:.78rem}
+@media(max-width:640px){.reader-tools-hint{display:none}.reader-interact{padding:16px;border-radius:18px}}</style></head><body>
 <header class="reader-top"><div class="reader-top-inner">
 <a class="reader-back" href="/manga/${encodeURIComponent(st.slug)}#chapters" aria-label="返回作品章節">‹</a>
 <div class="reader-titles"><strong>${escapeHtml(st.title_hant)}</strong><small>${escapeHtml(st.chapter_title_hant)} · ${pages.length} 頁</small></div>
@@ -110,10 +116,34 @@ a{color:inherit;text-decoration:none}.reader-top{position:sticky;top:0;z-index:4
 </div><div class="reader-progress" id="readerProgress"></div></header>
 <article class="reader-main">
 <header class="reader-head"><span class="pill pill-acc">站內閱讀 · 九格半書庫</span><h1>${escapeHtml(st.title_hant)}</h1><p>${escapeHtml(st.chapter_title_hant)} · 共 ${pages.length} 頁 · 已為你準備</p></header>
+<div class="reader-tools" aria-label="閱讀設定">
+  <button type="button" id="readerModeBtn">直向模式</button>
+  <button type="button" id="readerBgBtn">背景：深墨</button>
+  <span class="reader-tools-hint" id="readerToolHint">點圖或 ← → 可切換頁／話</span>
+</div>
 <div class="reader-pages" id="readerPages">
 ${imgs}
 </div>
+<div class="single-nav" id="singleNav" hidden>
+  <button type="button" class="btn btn-sm btn-ghost" id="singlePrev">‹ 上一頁</button>
+  <span id="singleCount">1 / ${pages.length}</span>
+  <button type="button" class="btn btn-sm btn-primary" id="singleNext">下一頁 ›</button>
+</div>
 <nav class="reader-end-nav">${prevBtn}${nextBtn}</nav>
+<section class="reader-interact" id="readerInteract" aria-labelledby="interactTitle">
+  <div class="interact-head"><h2 id="interactTitle">第九格半 · 本章反應</h2><span id="interactHint">用表情同短評記低呢一話</span></div>
+  <div class="reaction-row" id="reactionRow"></div>
+  <div class="comment-head"><b>短評</b><span id="commentCount"></span></div>
+  <div class="comment-list" id="commentList"><span class="comment-empty">載入中…</span></div>
+  <form class="comment-form" id="commentForm" hidden>
+    <textarea id="commentBody" rows="2" maxlength="500" placeholder="寫低你對呢一話嘅感覺…" required></textarea>
+    <div class="comment-form-foot">
+      <label><input type="checkbox" id="commentSpoiler" /> 含劇透</label>
+      <button type="submit" class="btn btn-sm btn-primary" id="commentSubmit">留 言</button>
+    </div>
+  </form>
+  <p class="comment-login-hint" id="commentLoginHint">登入後可留言 · <a href="/account">登入／註冊</a></p>
+</section>
 <div class="reader-foot">圖片載入失敗會自動重試；鍵盤 ← → 可切換上一話／下一話 · <a href="/manga/${encodeURIComponent(st.slug)}#chapters">返回作品目錄</a></div>
 </article>
 <script id="readerData" type="application/json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
@@ -124,14 +154,29 @@ ${imgs}
   var HISTORY='jgb_history';
   function read(){try{var v=JSON.parse(localStorage.getItem(HISTORY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
   function write(v){try{localStorage.setItem(HISTORY,JSON.stringify(v.slice(0,40)))}catch(e){}}
+  function toast(msg){var el=document.createElement('div');el.className='toast';el.textContent=msg;document.body.appendChild(el);setTimeout(function(){el.classList.add('show')},20);setTimeout(function(){el.classList.remove('show');setTimeout(function(){el.remove()},250)},1700);}
   var history=read();
   var previous=history.find(function(h){return h.chapterId===data.chapterId});
   history=history.filter(function(h){return h.id!==data.id});
   history.unshift({id:data.id,slug:data.slug,title:data.title,titleHans:data.titleHans,cover:data.cover||'',author:data.author||'',chapterId:data.chapterId,chapterTitle:data.chapterTitle,chapterTitleHans:data.chapterTitleHans,page:previous?Math.max(1,previous.page||1):1,total:data.total,at:Date.now()});
   write(history);
   var imgs=Array.prototype.slice.call(document.querySelectorAll('#readerPages img'));
+  var figures=Array.prototype.slice.call(document.querySelectorAll('#readerPages figure'));
   var bar=document.getElementById('readerProgress');
+  var startPage=previous&&previous.page?previous.page:1;
+  var singlePage=Math.max(1,Math.min(data.total,startPage));
+  var PREF_KEY='jgb_reader_pref';
+  var PREF_BGS=['dark','sepia','black'];
+  var PREF_BG_LABEL={dark:'深墨',sepia:'暖紙',black:'純黑'};
+  var pref={mode:'scroll',bg:'dark'};
+  try{var savedPref=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');if(savedPref.mode==='single'||savedPref.mode==='scroll')pref.mode=savedPref.mode;if(PREF_BGS.indexOf(savedPref.bg)>=0)pref.bg=savedPref.bg;}catch(e){}
+  var modeBtn=document.getElementById('readerModeBtn'),bgBtn=document.getElementById('readerBgBtn');
+  var singleNav=document.getElementById('singleNav'),singlePrev=document.getElementById('singlePrev'),singleNext=document.getElementById('singleNext'),singleCount=document.getElementById('singleCount');
+  function savePref(){try{localStorage.setItem(PREF_KEY,JSON.stringify(pref))}catch(e){}}
   function currentPage(){var seen=1;var threshold=window.innerHeight*0.72;for(var i=0;i<imgs.length;i++){var r=imgs[i].getBoundingClientRect();if(r.top<threshold)seen=i+1;}return Math.max(1,Math.min(data.total,seen));}
+  function effectivePage(){return pref.mode==='single'?singlePage:currentPage();}
+  function updateSingle(){if(singleCount)singleCount.textContent=singlePage+' / '+data.total;figures.forEach(function(fig,i){fig.classList.toggle('is-current',i===singlePage-1)});if(singlePrev)singlePrev.disabled=singlePage<=1;if(singleNext)singleNext.disabled=singlePage>=data.total;if(pref.mode==='single'){var cur=figures[singlePage-1];if(cur){var im=cur.querySelector('img');if(im)im.loading='eager';}}}
+  function applyPref(resetScroll){document.body.classList.toggle('mode-single',pref.mode==='single');document.body.dataset.readerBg=pref.bg;if(modeBtn)modeBtn.textContent=pref.mode==='single'?'單頁模式':'直向模式';if(bgBtn)bgBtn.textContent='背景：'+PREF_BG_LABEL[pref.bg];if(singleNav)singleNav.hidden=pref.mode!=='single';updateSingle();if(pref.mode==='single'&&resetScroll)window.scrollTo(0,0);}
   var lastSave=0,timer,lastPush=0;
   function pushProgress(item,beacon){
     try{
@@ -143,13 +188,10 @@ ${imgs}
       fetch('/api/me/progress',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){});
     }catch(e){}
   }
-  function save(beacon){lastSave=Date.now();var list=read();var item=list.find(function(h){return h.chapterId===data.chapterId});if(!item)return;item.page=currentPage();item.at=Date.now();write(list);pushProgress(item,!!beacon);}
-  function onScroll(){var doc=document.documentElement;var max=doc.scrollHeight-window.innerHeight;var ratio=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;if(bar)bar.style.transform='scaleX('+ratio+')';if(Date.now()-lastSave>1200)save(false);else{clearTimeout(timer);timer=setTimeout(function(){save(false)},800);}}
+  function save(beacon){lastSave=Date.now();var list=read();var item=list.find(function(h){return h.chapterId===data.chapterId});if(!item)return;item.page=effectivePage();item.at=Date.now();write(list);pushProgress(item,!!beacon);}
+  function onScroll(){var doc=document.documentElement;var max=doc.scrollHeight-window.innerHeight;var ratio=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;if(bar)bar.style.transform='scaleX('+ratio+')';if(pref.mode==='single'){if(bar)bar.style.transform='scaleX('+(singlePage/data.total)+')';return;}if(Date.now()-lastSave>1200)save(false);else{clearTimeout(timer);timer=setTimeout(function(){save(false)},800);}}
   window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('pagehide',function(){save(true)});
-  var startPage=previous&&previous.page?previous.page:1;
-  if(startPage>1&&imgs[startPage-1]){requestAnimationFrame(function(){var root=document.documentElement;var old=root.style.scrollBehavior;root.style.scrollBehavior='auto';var y=imgs[startPage-1].getBoundingClientRect().top+window.scrollY-64;window.scrollTo(0,Math.max(0,y));root.style.scrollBehavior=old;onScroll();});}
-  onScroll();
-  function toast(msg){var el=document.createElement('div');el.className='toast';el.textContent=msg;document.body.appendChild(el);setTimeout(function(){el.classList.add('show')},20);setTimeout(function(){el.classList.remove('show');setTimeout(function(){el.remove()},250)},1700);}
+  if(startPage>1&&imgs[startPage-1]&&pref.mode!=='single'){requestAnimationFrame(function(){var root=document.documentElement;var old=root.style.scrollBehavior;root.style.scrollBehavior='auto';var y=imgs[startPage-1].getBoundingClientRect().top+window.scrollY-64;window.scrollTo(0,Math.max(0,y));root.style.scrollBehavior=old;onScroll();});}
   imgs.forEach(function(img,idx){
     img.addEventListener('error',function(){
       var tries=Number(img.dataset.retry||'0');
@@ -158,12 +200,40 @@ ${imgs}
     });
     img.addEventListener('load',function(){img.classList.remove('is-broken');var fig=img.closest('figure');if(fig){var err=fig.querySelector('.reader-page-err');if(err)err.remove();}});
   });
+  applyPref(false);onScroll();
+  if(modeBtn)modeBtn.addEventListener('click',function(){if(pref.mode==='scroll'){singlePage=currentPage();pref.mode='single';}else{pref.mode='scroll';}savePref();applyPref(pref.mode==='single');if(pref.mode==='scroll'){requestAnimationFrame(function(){var fig=figures[singlePage-1];if(fig){var y=fig.getBoundingClientRect().top+window.scrollY-64;window.scrollTo(0,Math.max(0,y));}onScroll();});}save(false);});
+  if(bgBtn)bgBtn.addEventListener('click',function(){var i=PREF_BGS.indexOf(pref.bg);pref.bg=PREF_BGS[(i+1)%PREF_BGS.length];savePref();applyPref(false);});
+  if(singlePrev)singlePrev.addEventListener('click',function(){if(singlePage>1){singlePage--;applyPref(true);onScroll();save(false);}});
+  if(singleNext)singleNext.addEventListener('click',function(){if(singlePage<data.total){singlePage++;applyPref(true);onScroll();save(false);}});
+  var pagesWrap=document.getElementById('readerPages');
+  if(pagesWrap)pagesWrap.addEventListener('click',function(e){if(pref.mode!=='single')return;var fig=figures[singlePage-1];if(!fig)return;var r=fig.getBoundingClientRect();var x=e.clientX-r.left;if(x<r.width*0.35&&singlePage>1){singlePage--;applyPref(true);onScroll();save(false);}else if(x>r.width*0.65&&singlePage<data.total){singlePage++;applyPref(true);onScroll();save(false);}});
   document.addEventListener('keydown',function(e){
     if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
     var t=e.target; if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
-    if(e.key==='ArrowRight'&&data.nextId)location.href='/read/'+encodeURIComponent(data.nextId);
-    else if(e.key==='ArrowLeft'&&data.prevId)location.href='/read/'+encodeURIComponent(data.prevId);
+    if(e.key==='ArrowRight'){
+      if(pref.mode==='single'){if(singlePage<data.total){singlePage++;applyPref(true);onScroll();save(false);}else if(data.nextId){location.href='/read/'+encodeURIComponent(data.nextId);}}
+      else if(data.nextId)location.href='/read/'+encodeURIComponent(data.nextId);
+    } else if(e.key==='ArrowLeft'){
+      if(pref.mode==='single'){if(singlePage>1){singlePage--;applyPref(true);onScroll();save(false);}else if(data.prevId){location.href='/read/'+encodeURIComponent(data.prevId);}}
+      else if(data.prevId)location.href='/read/'+encodeURIComponent(data.prevId);
+    }
   });
+  var interactEl=document.getElementById('readerInteract');
+  if(interactEl){
+    var reactionRow=document.getElementById('reactionRow'),commentList=document.getElementById('commentList');
+    var commentForm=document.getElementById('commentForm'),commentBody=document.getElementById('commentBody'),commentSpoiler=document.getElementById('commentSpoiler');
+    var commentHint=document.getElementById('commentLoginHint'),commentCount=document.getElementById('commentCount'),commentSubmit=document.getElementById('commentSubmit');
+    var reactedKey='jgb_reacted_'+data.chapterId,reacted=[];
+    try{var rr=JSON.parse(localStorage.getItem(reactedKey)||'[]');if(Array.isArray(rr))reacted=rr;}catch(e){}
+    function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+    function renderReactions(list){if(!reactionRow)return;reactionRow.innerHTML=(list||[]).map(function(r){var acted=reacted.indexOf(r.emoji)>=0;return '<button type="button" class="reaction-btn'+(acted?' is-acted':'')+'" data-emoji="'+esc(r.emoji)+'">'+esc(r.emoji)+' <b>'+Number(r.count||0)+'</b></button>';}).join('');}
+    function renderComments(list){if(!commentList)return;if(!list||list.length===0){commentList.innerHTML='<span class="comment-empty">未有短評，成為第一個留言嘅讀者。</span>';if(commentCount)commentCount.textContent='';return;}if(commentCount)commentCount.textContent=list.length+' 則';commentList.innerHTML=list.map(function(c){return '<div class="comment-item"><header><b>'+esc(c.displayName)+'</b><time>'+esc(new Date((c.createdAt||0)*1000).toLocaleString('zh-HK',{hour12:false}))+'</time></header><p'+(c.spoiler?' class="spoiler" data-spoiler':'')+'>'+esc(c.body)+'</p></div>';}).join('');}
+    function loadInteract(){fetch('/api/chapter/interact?chapterId='+encodeURIComponent(data.chapterId),{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(!j||!j.ok)throw new Error();renderReactions(j.reactions||[]);renderComments(j.comments||[]);if(j.me){if(commentForm)commentForm.hidden=false;if(commentHint)commentHint.hidden=true;}else{if(commentForm)commentForm.hidden=true;if(commentHint)commentHint.hidden=false;}}).catch(function(){if(commentList)commentList.innerHTML='<span class="comment-empty">互動載入失敗，請重新整理再試。</span>';});}
+    if(reactionRow)reactionRow.addEventListener('click',function(e){var btn=e.target&&e.target.closest?e.target.closest('[data-emoji]'):null;if(!btn)return;var emoji=btn.dataset.emoji;if(reacted.indexOf(emoji)>=0){toast('呢個表情已反應');return;}reacted.push(emoji);try{localStorage.setItem(reactedKey,JSON.stringify(reacted));}catch(e){}fetch('/api/chapter/interact',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({chapterId:data.chapterId,action:'react',emoji:emoji})}).then(function(r){return r.json();}).then(function(j){if(j&&j.ok&&j.reactions)renderReactions(j.reactions);}).catch(function(){});});
+    if(commentList)commentList.addEventListener('click',function(e){var p=e.target&&e.target.closest?e.target.closest('p[data-spoiler]'):null;if(p)p.classList.toggle('revealed');});
+    if(commentForm)commentForm.addEventListener('submit',function(e){e.preventDefault();var text=(commentBody&&commentBody.value||'').trim();if(!text)return;if(commentSubmit)commentSubmit.disabled=true;fetch('/api/chapter/interact',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({chapterId:data.chapterId,action:'comment',body:text,spoiler:Boolean(commentSpoiler&&commentSpoiler.checked)})}).then(function(r){return r.json();}).then(function(j){if(!j||!j.ok)throw new Error((j&&j.error)||'留言失敗');if(commentBody)commentBody.value='';if(commentSpoiler)commentSpoiler.checked=false;loadInteract();toast('已留言');}).catch(function(err){toast(err&&err.message?err.message:'留言失敗');}).then(function(){if(commentSubmit)commentSubmit.disabled=false;});});
+    loadInteract();
+  }
 })();
 </script>
 </body></html>`;

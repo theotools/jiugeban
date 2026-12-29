@@ -40,6 +40,7 @@ const CONCURRENCY = Math.max(1, Number(args.concurrency ?? 6));
 const MAX = Number(args.max ?? 0);
 const KEYS = args.keys ? String(args.keys).split(',').map((s) => s.trim()).filter(Boolean) : null;
 const PROXY = String(args.proxy ?? process.env.MANHUAGUI_PROXY ?? '').trim();
+const REFRESH = Boolean(args.refresh);
 const OUT = path.join(OUT_DIR, `${SOURCE}.json`);
 const log = (m) => console.log(`[crawl:${SOURCE}] ${m}`);
 
@@ -249,18 +250,28 @@ async function main() {
   /** @type {{ title: any, ch: any }[]} */
   const jobs = [];
   let skipped = 0;
-  for (const t of targets) {
-    for (const ch of t.chapters ?? []) {
-      if (Array.isArray(ch.pages) && ch.pages.length > 0) {
-        skipped += 1;
-        continue;
+  if (!args.refresh) {
+    for (const t of targets) {
+      for (const ch of t.chapters ?? []) {
+        if (Array.isArray(ch.pages) && ch.pages.length > 0) {
+          skipped += 1;
+          continue;
+        }
+        jobs.push({ title: t, ch });
+        if (MAX > 0 && jobs.length >= MAX) break;
       }
-      jobs.push({ title: t, ch });
       if (MAX > 0 && jobs.length >= MAX) break;
     }
-    if (MAX > 0 && jobs.length >= MAX) break;
+  } else {
+    for (const t of targets) {
+      for (const ch of t.chapters ?? []) {
+        jobs.push({ title: t, ch });
+        if (MAX > 0 && jobs.length >= MAX) break;
+      }
+      if (MAX > 0 && jobs.length >= MAX) break;
+    }
   }
-  log(`待抓 ${jobs.length} 話（已有 pages skip ${skipped} 話），concurrency=${CONCURRENCY}`);
+  log(`待抓 ${jobs.length} 話（${REFRESH ? 'refresh 模式；' : ''}已有 pages skip ${skipped} 話），concurrency=${CONCURRENCY}`);
 
   let done = 0;
   let failed = 0;

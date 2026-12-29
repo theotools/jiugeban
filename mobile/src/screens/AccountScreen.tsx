@@ -21,6 +21,7 @@ import {
   syncState,
 } from '../api';
 import { listOfflineChapters, type OfflineChapter } from '../offline';
+import { saveGuestState } from '../storage';
 import { colors } from '../theme';
 import type { AccountUser, MobileState } from '../types';
 
@@ -28,9 +29,9 @@ interface Props {
   token: string | null;
   user: AccountUser | null;
   state: MobileState;
-  onAuth: (token: string, user: AccountUser, state: MobileState) => void;
+  onAuth: (token: string, user: AccountUser, state: MobileState, rev?: number) => void;
   onLogout: () => void;
-  onStateApplied: (state: MobileState, user?: AccountUser) => void;
+  onStateApplied: (state: MobileState, user?: AccountUser, rev?: number) => void;
 }
 
 function formatPlus(user: AccountUser | null): string {
@@ -71,9 +72,10 @@ export default function AccountScreen({ token, user, state, onAuth, onLogout, on
     setBusy(true);
     setError('');
     try {
+      await saveGuestState(state);
       const auth = mode === 'register' ? await registerAccount(mail, password, displayName.trim()) : await loginAccount(mail, password);
       const merged = await syncState(auth.token, state, 'merge');
-      onAuth(auth.token, merged.user ?? auth.user, merged.state);
+      onAuth(auth.token, merged.user ?? auth.user, merged.state, merged.rev);
       Alert.alert(mode === 'register' ? '帳號已建立' : '登入成功', '本機書架、進度與金幣已同雲端合併。');
       setPassword('');
     } catch (err) {
@@ -88,7 +90,7 @@ export default function AccountScreen({ token, user, state, onAuth, onLogout, on
     setBusy(true);
     try {
       const res = await syncState(token, state, 'merge');
-      onStateApplied(res.state, res.user);
+      onStateApplied(res.state, res.user, res.rev);
       Alert.alert('同步完成', '已合併本機與雲端資料。');
     } catch (err) {
       Alert.alert('同步失敗', err instanceof Error ? err.message : String(err));
@@ -102,7 +104,7 @@ export default function AccountScreen({ token, user, state, onAuth, onLogout, on
     setBusy(true);
     try {
       const res = await syncState(token, state, 'replace');
-      onStateApplied(res.state, res.user);
+      onStateApplied(res.state, res.user, res.rev);
       Alert.alert('已上傳', '已用目前裝置狀態覆寫雲端。');
     } catch (err) {
       Alert.alert('上傳失敗', err instanceof Error ? err.message : String(err));

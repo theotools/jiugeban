@@ -556,14 +556,32 @@ const l2Chapters = titles.reduce((n, t) => n + internalChapterCount(t), 0);
       return;
     }
     const now = Math.floor(Date.now() / 1000);
-    plusWrap.innerHTML = `<table class="admin-table"><thead><tr><th>Email</th><th>狀態</th><th>到期</th><th>來源</th><th>更新時間</th></tr></thead><tbody>${plusRows
+    plusWrap.innerHTML = `<table class="admin-table"><thead><tr><th>Email</th><th>狀態</th><th>到期</th><th>來源</th><th>更新時間</th><th>操作</th></tr></thead><tbody>${plusRows
       .map((p) => {
         const active = p.active_until === null || p.active_until > now;
         const until = p.active_until === null ? '永久' : new Date(p.active_until * 1000).toLocaleString('zh-HK', { hour12: false });
-        return `<tr><td>${escapeHtml(p.email)}</td><td>${active ? 'Plus 生效中' : '已過期'}</td><td>${escapeHtml(until)}</td><td>${escapeHtml(p.source || 'manual')}</td><td>${escapeHtml(new Date(p.updated_at * 1000).toLocaleString('zh-HK', { hour12: false }))}</td></tr>`;
+        return `<tr><td>${escapeHtml(p.email)}</td><td>${active ? 'Plus 生效中' : '已過期'}</td><td>${escapeHtml(until)}</td><td>${escapeHtml(p.source || 'manual')}</td><td>${escapeHtml(new Date(p.updated_at * 1000).toLocaleString('zh-HK', { hour12: false }))}</td><td><button type="button" class="btn btn-sm btn-ghost" data-plus-revoke="${escapeHtml(p.email)}">取消 Plus</button></td></tr>`;
       })
       .join('')}</tbody></table>`;
   }
+
+  plusWrap?.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-plus-revoke]');
+    if (!btn || !apiMode) return;
+    const email = btn.dataset.plusRevoke ?? '';
+    if (!email || !window.confirm(`確定取消 ${email} 的 Plus 權益？`)) return;
+    btn.disabled = true;
+    try {
+      const res = await apiFetch('/api/admin/plus', { method: 'POST', body: JSON.stringify({ email, revoke: true }) });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) throw new Error(data.error || `API ${res.status}`);
+      window.dispatchEvent(new CustomEvent('jgb:toast', { detail: `已取消 Plus：${email}` }));
+      await loadPlus();
+    } catch (err) {
+      window.dispatchEvent(new CustomEvent('jgb:toast', { detail: `取消失敗：${err instanceof Error ? err.message : String(err)}` }));
+      btn.disabled = false;
+    }
+  });
 
   plusGrantBtn?.addEventListener('click', async () => {
     if (!apiMode) {

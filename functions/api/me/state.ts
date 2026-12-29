@@ -11,5 +11,5 @@ export const onRequestGet: PagesFunction<AppEnv> = async ({ request, env }) => {
   const auth = await getAuth(request, env);
   if (!auth) return unauthorized();
   const state = await readState(db, auth.user.id);
-  return jsonResponse({ ok: true, user: publicUser(auth.user, auth.plus), state });
+  return jsonResponse({ ok: true, rev: Number(auth.user.state_rev ?? 0) || 0, user: publicUser(auth.user, auth.plus), state });
 };

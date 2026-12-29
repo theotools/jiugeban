@@ -141,15 +141,20 @@ export async function listCatalogTitles(
 
 export interface CatalogChapter {
   id: string;
+  canonicalId: string;
   title: string;
   titleHans: string;
   ord: number;
   pageCount: number;
   hasPages: boolean;
   source: string;
+  variantCount: number;
 }
 
-export async function getCatalogTitleDetail(db: D1Database, slug: string): Promise<{ title: CatalogTitle; chapters: CatalogChapter[] } | null> {
+export async function getCatalogTitleDetail(
+  db: D1Database,
+  slug: string,
+): Promise<{ title: CatalogTitle; chapters: CatalogChapter[]; latestReadableChapter: CatalogChapter | null } | null> {
   const row = await db
     .prepare(`${SELECT_TITLE} AND t.slug = ? LIMIT 1`)
     .bind(slug)
@@ -157,8 +162,10 @@ export async function getCatalogTitleDetail(db: D1Database, slug: string): Promi
   if (!row) return null;
   const chaptersRes = await db
     .prepare(
-      `SELECT id, title_hant, title_hans, ord, page_count, has_pages, COALESCE(NULLIF(source, ''), ?) AS source
-       FROM chapter WHERE title_id = ? ORDER BY has_pages DESC, ord ASC, id ASC`,
+      `SELECT id, title_hant, title_hans, ord, page_count, has_pages, is_alt,
+              COALESCE(NULLIF(canonical_chapter_id, ''), id) AS group_id,
+              COALESCE(NULLIF(source, ''), ?) AS source
+       FROM chapter WHERE title_id = ? ORDER BY ord ASC, id ASC`,
     )
     .bind(row.source, row.id)
     .all<{
@@ -168,18 +175,46 @@ export async function getCatalogTitleDetail(db: D1Database, slug: string): Promi
       ord: number;
       page_count: number;
       has_pages: number;
+      is_alt: number;
+      group_id: string;
       source: string;
     }>();
-  const chapters: CatalogChapter[] = (chaptersRes.results ?? []).map((c) => ({
-    id: c.id,
-    title: c.title_hant,
-    titleHans: c.title_hans || c.title_hant,
-    ord: Number(c.ord ?? 0),
-    pageCount: Number(c.page_count ?? 0),
-    hasPages: Number(c.has_pages ?? 0) === 1,
-    source: c.source,
-  }));
-  return { title: mapCatalogTitle(row), chapters };
+
+  // 將 canonical row + alt 版本 group 成同一話；揀最佳可讀 variant 做 reader target
+  const groups = new Map<string, NonNullable<typeof chaptersRes.results>>();
+  for (const r of chaptersRes.results ?? []) {
+    const list = groups.get(r.group_id);
+    if (list) list.push(r);
+    else groups.set(r.group_id, [r]);
+  }
+  const chapters: CatalogChapter[] = [];
+  for (const [canonicalId, list] of groups) {
+    const canonical = list.find((r) => Number(r.is_alt ?? 0) === 0) ?? list[0]!;
+    const readable = list.filter((r) => Number(r.has_pages ?? 0) === 1);
+    const best =
+      readable.find((r) => Number(r.is_alt ?? 0) === 0) ??
+      readable.slice().sort((a, b) => Number(b.page_count ?? 0) - Number(a.page_count ?? 0))[0] ??
+      canonical;
+    chapters.push({
+      id: best.id,
+      canonicalId,
+      title: canonical.title_hant,
+      titleHans: canonical.title_hans || canonical.title_hant,
+      ord: Number(canonical.ord ?? 0),
+      pageCount: Number(best.page_count ?? 0),
+      hasPages: Number(best.has_pages ?? 0) === 1,
+      source: best.source,
+      variantCount: list.length,
+    });
+  }
+  chapters.sort((a, b) => Number(b.hasPages) - Number(a.hasPages) || a.ord - b.ord || a.canonicalId.localeCompare(b.canonicalId));
+  const latestReadableChapter = chapters.filter((c) => c.hasPages).sort((a, b) => b.ord - a.ord)[0] ?? null;
+  const title: CatalogTitle = {
+    ...mapCatalogTitle(row),
+    chapterCount: chapters.length,
+    readableCount: chapters.filter((c) => c.hasPages).length,
+  };
+  return { title, chapters, latestReadableChapter };
 }
 
 export function parsePageUrls(raw: unknown): string[] {

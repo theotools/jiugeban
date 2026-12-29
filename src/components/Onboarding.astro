@@ -81,20 +81,32 @@ const { tags, titles } = Astro.props;
 
 <script>
   const KEY = 'jgb_onboarded_v2';
+  const INTERESTS_KEY = 'jgb_interests';
   const root = document.getElementById('jgbOnboard');
   const steps = Array.from(document.querySelectorAll<HTMLElement>('.onboard-step'));
   const dots = Array.from(document.querySelectorAll<HTMLElement>('.onboard-progress i'));
   const tagsWrap = document.getElementById('onboardTags');
   const grid = document.getElementById('onboardGrid');
   const selected = new Set<string>();
+  try {
+    const saved = JSON.parse(localStorage.getItem(INTERESTS_KEY) || '[]');
+    if (Array.isArray(saved)) for (const t of saved) if (typeof t === 'string' && t) selected.add(t);
+    tagsWrap?.querySelectorAll<HTMLButtonElement>('.chip').forEach((c) => {
+      if (c.dataset.tag && selected.has(c.dataset.tag)) c.classList.add('on');
+    });
+  } catch {
+    /* ignore */
+  }
 
   function finish() {
     try {
       localStorage.setItem(KEY, '1');
+      if (selected.size > 0) localStorage.setItem(INTERESTS_KEY, JSON.stringify([...selected]));
     } catch {
       /* ignore */
     }
     root?.classList.remove('is-open');
+    window.dispatchEvent(new CustomEvent('jgb:interests', { detail: { tags: [...selected] } }));
     window.setTimeout(() => {
       if (root) root.hidden = true;
     }, 220);
@@ -147,6 +159,11 @@ const { tags, titles } = Astro.props;
       if (selected.has(tag)) selected.delete(tag);
       else if (selected.size < 5) selected.add(tag);
       btn.classList.toggle('on', selected.has(tag));
+    });
+    window.addEventListener('jgb:onboard-open', () => {
+      go(1);
+      root.classList.add('is-open');
+      if (root) root.hidden = false;
     });
   }
 </script>

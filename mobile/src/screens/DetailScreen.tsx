@@ -25,6 +25,7 @@ export default function DetailScreen({ slug, state, onOpenChapter, onToggleBook 
   const { width } = useWindowDimensions();
   const [title, setTitle] = useState<Title | null>(null);
   const [chapters, setChapters] = useState<Chapter[]>([]);
+  const [latestReadable, setLatestReadable] = useState<Chapter | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [readableOnly, setReadableOnly] = useState(false);
@@ -36,6 +37,7 @@ export default function DetailScreen({ slug, state, onOpenChapter, onToggleBook 
       const data = await getTitleDetail(slug);
       setTitle(data.title);
       setChapters(data.chapters);
+      setLatestReadable(data.latestReadableChapter ?? null);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -98,6 +100,11 @@ export default function DetailScreen({ slug, state, onOpenChapter, onToggleBook 
                     titleHans: title.titleHans,
                     cover: title.cover,
                     author: title.author,
+                    group: '追緊',
+                    latestChapter: title.latestChapter,
+                    latestReadableId: latestReadable?.id ?? '',
+                    latestReadableTitle: latestReadable?.title ?? '',
+                    latestReadableOrd: latestReadable?.ord ?? 0,
                   })
                 }
                 style={[styles.bookBtn, booked && styles.bookBtnOn]}

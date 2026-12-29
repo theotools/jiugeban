@@ -104,6 +104,28 @@ test('帳號 API：註冊 → 合併訪客狀態 → 進度上傳 → 登出／�
 
   const mePlus = (await (await request.get('/api/auth/me')).json()) as { user: { plus: { active: boolean } } };
   expect(mePlus.user.plus.active).toBe(true);
+
+  // lifetime Plus 唔會被之後再開通有限日數降級
+  const lifetime = await request.post('/api/admin/plus', { data: { email, days: 0, note: 'lifetime test' } });
+  expect(lifetime.status()).toBe(200);
+  const lifetimeJson = (await lifetime.json()) as { plus: { active: boolean; lifetime: boolean; until: number | null } };
+  expect(lifetimeJson.plus.lifetime).toBe(true);
+  expect(lifetimeJson.plus.until).toBeNull();
+  const again = await request.post('/api/admin/plus', { data: { email, days: 30, note: 'should keep lifetime' } });
+  const againJson = (await again.json()) as { plus: { lifetime: boolean; until: number | null } };
+  expect(againJson.plus.lifetime).toBe(true);
+  expect(againJson.plus.until).toBeNull();
+
+  // state rev：舊 rev 的 replace 會自動 merge，唔會蓋走較新 server state
+  const stateNow = (await (await request.get('/api/me/state')).json()) as { rev: number; state: { books: unknown[] } };
+  expect(stateNow.rev).toBeGreaterThanOrEqual(0);
+  const stale = await request.post('/api/me/sync', {
+    data: { mode: 'replace', rev: Math.max(0, stateNow.rev - 1), books: [], history: [], daily: { coins: 0 } },
+  });
+  const staleJson = (await stale.json()) as { ok: boolean; conflict: boolean; state: { books: unknown[] } };
+  expect(staleJson.ok).toBe(true);
+  expect(staleJson.conflict).toBe(true);
+  expect(staleJson.state.books.length).toBe(1);
 });
 
 test('帳號 UI：訪客書架 → 註冊 → 自動合併上雲 → 書架仍在', async ({ page }) => {
@@ -143,4 +165,24 @@ test('帳號 UI：訪客書架 → 註冊 → 自動合併上雲 → 書架仍�
     return r.json();
   });
   expect((state as { state: { books: { id: string }[] } }).state.books.some((b) => b.id === 'copy-yiquanchaoren')).toBe(true);
+
+  // 登出後還原訪客快照，唔會將上一個帳號獨有嘅資料帶去下一個帳號
+  await page.evaluate(() => {
+    const books = JSON.parse(localStorage.getItem('jgb_books') || '[]');
+    books.push({
+      id: 'copy-woduzishenji',
+      slug: 'copy-woduzishenji',
+      title: '我獨自升級',
+      titleHans: '我独自升级',
+      cover: '',
+      author: '',
+      at: Date.now(),
+    });
+    localStorage.setItem('jgb_books', JSON.stringify(books));
+  });
+  await page.goto('/account/');
+  await page.locator('#logoutBtn').click();
+  const guestBooks = await page.evaluate(() => JSON.parse(localStorage.getItem('jgb_books') || '[]') as { id: string }[]);
+  expect(guestBooks.map((b) => b.id)).toContain('copy-yiquanchaoren');
+  expect(guestBooks.map((b) => b.id)).not.toContain('copy-woduzishenji');
 });

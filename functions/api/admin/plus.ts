@@ -74,6 +74,7 @@ export const onRequestPost: PagesFunction<AppEnv> = (ctx) =>
       .first<{ active_until: number | null }>();
     let activeUntil: number | null;
     if (days === 0) activeUntil = null;
+    else if (existing && existing.active_until === null) activeUntil = null; // 本身永久 Plus，再開通唔好降級成有限期
     else {
       const base = existing?.active_until === null ? now : Math.max(now, Number(existing?.active_until ?? 0));
       activeUntil = base + days * 86400;

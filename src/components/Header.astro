@@ -5,6 +5,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
   { href: '/', label: '首頁' },
   { href: '/rank', label: '排行' },
+  { href: '/follow', label: '追漫' },
   { href: '/me', label: '書架' },
 ];
 const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));

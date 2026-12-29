@@ -6,6 +6,8 @@ import type { DailyState, MobileState } from './types';
 const STATE_KEY = 'jgb_mobile_state_v1';
 const TOKEN_KEY = 'jgb_mobile_token';
 const USER_KEY = 'jgb_mobile_user_v1';
+const GUEST_KEY = 'jgb_mobile_guest_v1';
+const REV_KEY = 'jgb_mobile_rev_v1';
 
 export function emptyDaily(): DailyState {
   return {
@@ -61,6 +63,46 @@ export async function saveCachedUser(user: import('./types').AccountUser | null)
   try {
     if (user) await AsyncStorage.setItem(USER_KEY, JSON.stringify(user));
     else await AsyncStorage.removeItem(USER_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+export async function loadGuestState(): Promise<MobileState | null> {
+  try {
+    const raw = await AsyncStorage.getItem(GUEST_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<MobileState>;
+    return {
+      books: Array.isArray(parsed.books) ? parsed.books : [],
+      history: Array.isArray(parsed.history) ? parsed.history : [],
+      daily: { ...emptyDaily(), ...(parsed.daily ?? {}) },
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function saveGuestState(state: MobileState): Promise<void> {
+  try {
+    await AsyncStorage.setItem(GUEST_KEY, JSON.stringify(state));
+  } catch {
+    /* ignore */
+  }
+}
+
+export async function loadRev(): Promise<number> {
+  try {
+    const n = Number(await AsyncStorage.getItem(REV_KEY));
+    return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export async function saveRev(rev: number): Promise<void> {
+  try {
+    await AsyncStorage.setItem(REV_KEY, String(Math.max(0, Math.floor(rev))));
   } catch {
     /* ignore */
   }

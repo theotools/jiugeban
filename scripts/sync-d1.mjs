@@ -130,8 +130,14 @@ async function main() {
         `ON CONFLICT(id) DO UPDATE SET slug = excluded.slug, source = excluded.source, external_id = excluded.external_id, external_key = excluded.external_key, title_hant = excluded.title_hant, title_hans = excluded.title_hans, aliases = excluded.aliases, author_hant = excluded.author_hant, author_hans = excluded.author_hans, status = excluded.status, status_label = excluded.status_label, tags_hant = excluded.tags_hant, tags_hans = excluded.tags_hans, description_hant = excluded.description_hant, description_hans = excluded.description_hans, cover_url = excluded.cover_url, source_url = excluded.source_url, hot = excluded.hot, priority = excluded.priority, last_updated_at = excluded.last_updated_at, latest_chapter_hant = excluded.latest_chapter_hant, synced_at = excluded.synced_at, lines_json = excluded.lines_json, internal_chapters = excluded.internal_chapters, updated_at = excluded.updated_at;`,
     );
 
+    const titleChapterIds = [];
     for (const c of t.chapters ?? []) {
-      for (const variant of [c, ...(c.alt ?? [])]) {
+      const canonicalId = c.id;
+      const variants = [c, ...(c.alt ?? [])];
+      for (let vi = 0; vi < variants.length; vi++) {
+        const variant = variants[vi];
+        const isAlt = vi === 0 ? 0 : 1;
+        titleChapterIds.push(variant.id);
         const pageUrls = (variant.pages ?? []).map((p) => (typeof p === 'string' ? p : p?.url)).filter(Boolean);
         const pageCount = pageUrls.length;
         const hasPages = pageCount > 0 ? 1 : 0;
@@ -156,10 +162,12 @@ async function main() {
           q(variant.sourceExternalId ?? t.externalId ?? ''),
           q(JSON.stringify(pageUrls)),
           q(actualChapterId),
+          isAlt,
+          q(canonicalId),
         ];
         lines.push(
-          `INSERT INTO chapter (id, title_id, source_chapter_id, title_hant, title_hans, ord, published_at, page_count, has_pages, expires_at, source_url, fetched_at, updated_at, source, source_external_key, source_external_id, pages_json, actual_source_chapter_id) VALUES (${cvalues.join(', ')}) ` +
-            `ON CONFLICT(id) DO UPDATE SET title_id = excluded.title_id, source_chapter_id = excluded.source_chapter_id, title_hant = excluded.title_hant, title_hans = excluded.title_hans, ord = excluded.ord, published_at = excluded.published_at, page_count = excluded.page_count, has_pages = excluded.has_pages, expires_at = excluded.expires_at, source_url = excluded.source_url, fetched_at = COALESCE(excluded.fetched_at, chapter.fetched_at), updated_at = excluded.updated_at, source = excluded.source, source_external_key = excluded.source_external_key, source_external_id = excluded.source_external_id, pages_json = excluded.pages_json, actual_source_chapter_id = excluded.actual_source_chapter_id;`,
+          `INSERT INTO chapter (id, title_id, source_chapter_id, title_hant, title_hans, ord, published_at, page_count, has_pages, expires_at, source_url, fetched_at, updated_at, source, source_external_key, source_external_id, pages_json, actual_source_chapter_id, is_alt, canonical_chapter_id) VALUES (${cvalues.join(', ')}) ` +
+            `ON CONFLICT(id) DO UPDATE SET title_id = excluded.title_id, source_chapter_id = excluded.source_chapter_id, title_hant = excluded.title_hant, title_hans = excluded.title_hans, ord = excluded.ord, published_at = excluded.published_at, page_count = excluded.page_count, has_pages = excluded.has_pages, expires_at = excluded.expires_at, source_url = excluded.source_url, fetched_at = COALESCE(excluded.fetched_at, chapter.fetched_at), updated_at = excluded.updated_at, source = excluded.source, source_external_key = excluded.source_external_key, source_external_id = excluded.source_external_id, pages_json = excluded.pages_json, actual_source_chapter_id = excluded.actual_source_chapter_id, is_alt = excluded.is_alt, canonical_chapter_id = excluded.canonical_chapter_id;`,
         );
         chapterCount += 1;
 
@@ -173,6 +181,14 @@ async function main() {
           }
         }
       }
+    }
+    // 清走因章節配對／跨源合併而被移除嘅舊 duplicate rows（先清 page_cache 再清 chapter，避免 FK 問題）
+    if (titleChapterIds.length > 0) {
+      const keep = titleChapterIds.map((id) => q(id)).join(', ');
+      lines.push(
+        `DELETE FROM page_cache WHERE chapter_id IN (SELECT id FROM chapter WHERE title_id = ${q(t.id)} AND id NOT IN (${keep}));`,
+      );
+      lines.push(`DELETE FROM chapter WHERE title_id = ${q(t.id)} AND id NOT IN (${keep});`);
     }
   }
 
@@ -195,7 +211,7 @@ async function main() {
     `INSERT INTO audit_log (actor, action, target, payload) VALUES ('system', 'sync.d1', ${q(path.basename(LIB))}, ${q(JSON.stringify(stats))});`,
   );
   lines.push(
-    `INSERT INTO crawl_run (source, status, started_at, finished_at, stats) VALUES ('zaimanhua', 'ok', ${now}, ${now}, ${q(JSON.stringify(stats))});`,
+    `INSERT INTO crawl_run (source, status, started_at, finished_at, stats) VALUES ('sync', 'ok', ${now}, ${now}, ${q(JSON.stringify(stats))});`,
   );
 
 

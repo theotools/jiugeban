@@ -170,6 +170,7 @@ export function searchRows(): SearchRow[] {
     t.coverUrl,
     t.latestChapter ?? '',
     `${t.externalKey} ${t.slug} ${t.id}`,
+    internalChapterCount(t),
   ]);
 }
 

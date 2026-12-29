@@ -12,5 +12,11 @@ export const onRequestPost: PagesFunction<AppEnv> = async ({ request, env }) => 
   if (!auth) return unauthorized();
   const body = (await request.json().catch(() => null)) as { history?: unknown } | null;
   const entry = await upsertProgress(db, auth.user.id, body?.history ?? body);
-  return jsonResponse({ ok: true, entry });
+  const newRev = (Number(auth.user.state_rev ?? 0) || 0) + 1;
+  await db
+    .prepare('UPDATE user_account SET state_rev = ?, updated_at = unixepoch() WHERE id = ?')
+    .bind(newRev, auth.user.id)
+    .run()
+    .catch(() => {});
+  return jsonResponse({ ok: true, entry, rev: newRev });
 };

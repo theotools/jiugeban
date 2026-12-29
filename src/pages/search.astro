@@ -31,6 +31,15 @@ import Base from '../layouts/Base.astro';
       <button class="chip" type="button" data-status="ongoing">連載中</button>
       <button class="chip" type="button" data-status="completed">已完結</button>
       <button class="chip" type="button" data-status="oneshot">短篇</button>
+      <button class="chip" type="button" data-readable="1">只看可讀</button>
+    </div>
+    <div class="search-sort-row">
+      <label class="muted small" for="searchSort">排序</label>
+      <select id="searchSort" aria-label="搜尋結果排序">
+        <option value="relevance">相關度</option>
+        <option value="hot">熱度</option>
+        <option value="readable">可讀章節最多</option>
+      </select>
     </div>
 
     <div class="search-status" id="searchStatus" role="status" aria-live="polite">載入索引中…</div>
@@ -49,7 +58,7 @@ import Base from '../layouts/Base.astro';
 <script>
   import { getLang } from '../lib/zh';
 
-  type Row = [string, string, string, string, string, string, string, string, string, number, string, string, string];
+  type Row = [string, string, string, string, string, string, string, string, string, number, string, string, string, number];
 
   const STATUS_LABEL: Record<string, [string, string]> = {
     ongoing: ['連載中', '连载中'],
@@ -65,11 +74,14 @@ import Base from '../layouts/Base.astro';
   const emptyEl = document.getElementById('searchEmpty');
   const errorEl = document.getElementById('searchError');
   const chipsEl = document.getElementById('searchChips');
+  const sortEl = document.getElementById('searchSort') as HTMLSelectElement | null;
 
   let rows: Row[] = [];
   let loaded = false;
   let loadFailed = false;
   let statusFilter = 'all';
+  let readableOnly = false;
+  let sortMode: 'relevance' | 'hot' | 'readable' = 'relevance';
   let toHant: (s: string) => string = (s) => s;
   let toHans: (s: string) => string = (s) => s;
   let lang: 'tw' | 'cn' = getLang();
@@ -139,7 +151,7 @@ import Base from '../layouts/Base.astro';
   }
 
   function cardHtml(row: Row): string {
-    const [id, slug, tHant, tHans, , aHant, aHans, , status, , cover, latest] = row;
+    const [id, slug, tHant, tHans, , aHant, aHans, , status, , cover, latest, , readable] = row;
     const [labelTw, labelCn] = STATUS_LABEL[status] ?? STATUS_LABEL.unknown!;
     const fallback = esc(tHant.slice(0, 4));
     const img = cover
@@ -154,7 +166,7 @@ import Base from '../layouts/Base.astro';
       </a>
       <a class="card-title" href="${href}" data-no-i18n><span class="hant-only">${esc(tHant)}</span><span class="hans-only">${esc(tHans)}</span></a>
       <div class="card-sub" data-no-i18n>${esc(author)}</div>
-      ${latest ? `<div class="card-latest" data-no-i18n>${esc(latest)}</div>` : ''}
+      ${readable > 0 ? `<div class="card-latest" data-no-i18n>${L('可讀', '可读')} ${readable} ${L('話', '话')}${latest ? ` · ${esc(latest)}` : ''}</div>` : latest ? `<div class="card-latest" data-no-i18n>${esc(latest)}</div>` : ''}
     </article>`;
   }
 
@@ -180,21 +192,27 @@ import Base from '../layouts/Base.astro';
 
     const rawQuery = (input?.value ?? '').trim();
     const tokens = rawQuery.split(/\s+/).filter(Boolean);
+    const baseRows = rows.filter((r) => (statusFilter === 'all' || r[8] === statusFilter) && (!readableOnly || (r[13] ?? 0) > 0));
     let list: { row: Row; score: number }[];
     if (tokens.length === 0) {
-      list = rows
-        .filter((r) => statusFilter === 'all' || r[8] === statusFilter)
+      list = baseRows
         .slice()
-        .sort((a, b) => b[9] - a[9])
+        .sort((a, b) => {
+          if (sortMode === 'readable') return (b[13] ?? 0) - (a[13] ?? 0) || b[9] - a[9];
+          return b[9] - a[9];
+        })
         .slice(0, 12)
         .map((row) => ({ row, score: 0 }));
       setStatus(L(`熱門作品（${list.length} 部）— 輸入關鍵字即時搜尋`, `热门作品（${list.length} 部）— 输入关键字即时搜索`));
     } else {
-      list = rows
-        .filter((r) => statusFilter === 'all' || r[8] === statusFilter)
+      list = baseRows
         .map((row) => ({ row, score: scoreRow(row, tokens) }))
         .filter((x) => x.score >= 0)
-        .sort((a, b) => b.score - a.score || b.row[9] - a.row[9]);
+        .sort((a, b) => {
+          if (sortMode === 'hot') return b.row[9] - a.row[9] || b.score - a.score;
+          if (sortMode === 'readable') return (b.row[13] ?? 0) - (a.row[13] ?? 0) || b.score - a.score;
+          return b.score - a.score || b.row[9] - a.row[9];
+        });
       const n = list.length;
       setStatus(
         n > 0
@@ -229,10 +247,24 @@ import Base from '../layouts/Base.astro';
   });
 
   chipsEl?.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-status]');
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('button');
     if (!btn) return;
-    statusFilter = btn.dataset.status ?? 'all';
-    chipsEl.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c === btn));
+    if (btn.dataset.readable) {
+      readableOnly = !readableOnly;
+      btn.classList.toggle('on', readableOnly);
+      render();
+      return;
+    }
+    const status = btn.dataset.status;
+    if (!status) return;
+    statusFilter = status;
+    chipsEl.querySelectorAll<HTMLButtonElement>('[data-status]').forEach((c) => c.classList.toggle('on', c === btn));
+    render();
+  });
+
+  sortEl?.addEventListener('change', () => {
+    const v = sortEl.value;
+    sortMode = v === 'hot' || v === 'readable' ? v : 'relevance';
     render();
   });
 

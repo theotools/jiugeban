@@ -8,17 +8,17 @@
 
 ## ⭐ 接手狀態（handoff 時睇呢段先）
 
-**更新日期：2026-12-29（第七 slice：內容覆蓋＋帳號雲端同步＋Plus 骨架＋Expo App MVP；已部署）**
+**更新日期：2026-12-30（第八 slice：P0/P1 修復＋追漫主場／Reader 2.0／第九格半互動；已部署；GitHub remote 已設）**
 
-已建立／已設定：Cloudflare Pages project `jiugeban`；D1 `jiugeban`（remote apply 0001–0005＋sync-d1；210 部、55,109 章節版本、17,680 章節有 `pages_json`、601,221 條 page_cache、`user_*` 帳號／同步／Plus 表）；R2 `jiugeban-images`（image bytes cache；Komiic 72 張圖預熱）。Admin 用 Pages secret `ADMIN_TOKEN`（repo 外 `ADMIN_TOKEN.txt`）；Cloudflare Access 未設。
-**第七 slice 已 deploy：** ①`build-library` 章節配對加中文數字／Chapter N 正規化＋尾段去重（canonical 章節 51,734 → **47,824**，alt 7,285，總章節 id 55,109）；`crawl-pages` 新增 Mangabz／8comic／Manhuagui extractor，已抓 Zaimanhua 全 28 部（1,429 新頁）＋8comic 全 36 部（5,339 話，約 12 萬新頁），可讀由 10,901 → **17,680 話（37.0%）**；②`/account` email+密碼帳號、訪客資料合併上雲、書架／進度／每日 9½ 自動同步、Reader 進度 `/api/me/progress`；Plus entitlement 骨架＋admin 手動開通（真付款未接）；③`mobile/` Expo SDK 58 RN App MVP＋`/api/mobile/*`（首頁／排行／搜尋／詳情／Reader／書架／離線下載／Push token 骨架；未真機驗、未上架、AdMob 待接）。
+已建立／已設定：Cloudflare Pages project `jiugeban`；GitHub private repo `theotools/jiugeban`（master tracking origin；Actions 因帳號 billing 失敗未跑）；D1 `jiugeban`（remote apply 0001–0006＋sync-d1；210 部、55,109 章節版本＝47,824 canonical＋7,285 alt、17,680 可讀、601,607 page_cache、`user_*` 帳號／同步／Plus／`chapter_reaction`／`chapter_comment`）；R2 `jiugeban-images`。Admin 用 Pages secret `ADMIN_TOKEN`；Cloudflare Access 未設。
+**第八 slice 已 deploy：** 修 canonical chapter grouping／D1 stale 清理（Mobile detail 不再列 alt 重複）／Plus lifetime／跨帳號本機資料污染／sync `state_rev` 衝突 merge／`crawl-pages --refresh`；V8 起步：`/follow` 追漫分組、Reader 2.0（單頁／直向＋背景）、第九格半反應／短評、Onboarding 興趣→首頁推薦、搜尋可讀 filter／排序、隱藏番外、`/me` 閱讀報告、admin Plus 取消。
 
 ```text
-npm run check       → 0 errors / 0 warnings / 0 hints（91 files）
+npm run check       → 0 errors / 0 warnings / 0 hints（93 files）
 npm run test:smoke  → 19 項通過（10 個 parser／章節 key fixture + 210 部 canonical、55,109 章節 id、17,680 個站內版本、7,285 個 alt 線路）
-npm run build       → 219 pages（約 8s；prebuild = build-library + build-index）
-npm run test:e2e    → 12 項通過（Playwright：帳號 API／UI、mobile API／Bearer auth、admin L0／epoch、pending、8 源 L2、onboarding、每日9½、home/search/reader）
-cd mobile && npx tsc --noEmit && npx expo export --platform android → 通過（未真機跑 emulator）
+npm run build       → 220 pages（約 6–9s；prebuild = build-library + build-index）
+npm run test:e2e    → 14 項通過（Playwright：帳號 API／UI／跨帳號、Plus lifetime、sync rev、mobile API／Bearer、admin L0／epoch、pending、8 源 L2、onboarding、追漫、Reader 2.0＋反應、每日9½、home/search/reader）
+cd mobile && npx tsc --noEmit → 通過（未真機跑 emulator）
 ```
 
 **真實資料（8 個來源）：**

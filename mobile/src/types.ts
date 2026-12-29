@@ -51,6 +51,7 @@ export interface Chapter {
 export interface TitleDetail {
   title: Title;
   chapters: Chapter[];
+  latestReadableChapter?: Chapter | null;
 }
 
 export interface ReaderData {
@@ -80,6 +81,11 @@ export interface BookEntry {
   titleHans: string;
   cover: string;
   author?: string;
+  group?: string;
+  latestChapter?: string;
+  latestReadableId?: string;
+  latestReadableTitle?: string;
+  latestReadableOrd?: number;
   at: number;
 }
 
@@ -114,4 +120,6 @@ export interface SyncResponse {
   ok: boolean;
   user: AccountUser;
   state: MobileState;
+  rev?: number;
+  conflict?: boolean;
 }

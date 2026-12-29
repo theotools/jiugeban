@@ -30,6 +30,8 @@ export interface AccountState {
 }
 
 const USER_CACHE_KEY = 'jgb_account_user';
+const GUEST_STATE_KEY = 'jgb_guest_state';
+const ACCOUNT_REV_KEY = 'jgb_account_rev';
 const BOOKS_KEY = 'jgb_books';
 const HISTORY_KEY = 'jgb_history';
 const DAILY_KEY = 'jgb_daily_v2';
@@ -42,6 +44,62 @@ let queuedMode: 'replace' | 'merge' | null = null;
 let initialized = false;
 let lastSyncAt = 0;
 let lastSyncError = '';
+let stateRev = 0;
+
+function readStoredRev(): number {
+  try {
+    const n = Number(localStorage.getItem(ACCOUNT_REV_KEY) ?? 0);
+    return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function writeStoredRev(rev: number): void {
+  stateRev = Number.isFinite(rev) && rev > 0 ? Math.floor(rev) : 0;
+  try {
+    localStorage.setItem(ACCOUNT_REV_KEY, String(stateRev));
+  } catch {
+    /* ignore */
+  }
+}
+
+/** 登入前保留訪客狀態；登出時還原，避免上一個帳號資料污染下一個帳號 */
+function captureGuestSnapshot(): void {
+  try {
+    const saved = { ...stateSnapshot(), at: Date.now() };
+    localStorage.setItem(GUEST_STATE_KEY, JSON.stringify(saved));
+  } catch {
+    /* ignore */
+  }
+}
+
+function restoreGuestSnapshot(): void {
+  applyingRemote = true;
+  try {
+    const raw = localStorage.getItem(GUEST_STATE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw) as Partial<AccountState>;
+      if (Array.isArray(saved.books)) localStorage.setItem(BOOKS_KEY, JSON.stringify(saved.books));
+      else localStorage.removeItem(BOOKS_KEY);
+      if (Array.isArray(saved.history)) localStorage.setItem(HISTORY_KEY, JSON.stringify(saved.history));
+      else localStorage.removeItem(HISTORY_KEY);
+      if (saved.daily && typeof saved.daily === 'object') localStorage.setItem(DAILY_KEY, JSON.stringify(saved.daily));
+      else localStorage.removeItem(DAILY_KEY);
+    } else {
+      localStorage.removeItem(BOOKS_KEY);
+      localStorage.removeItem(HISTORY_KEY);
+      localStorage.removeItem(DAILY_KEY);
+    }
+    window.dispatchEvent(new CustomEvent('jgb:books'));
+    window.dispatchEvent(new CustomEvent('jgb:history'));
+    window.dispatchEvent(new CustomEvent('jgb:daily'));
+  } catch {
+    /* ignore */
+  } finally {
+    applyingRemote = false;
+  }
+}
 
 function readCachedUser(): AccountUser | null {
   try {
@@ -132,6 +190,12 @@ function updateAccountUI(): void {
     el.hidden = !user?.plus?.active;
     if (user?.plus?.active) el.textContent = formatPlus(user);
   });
+  document.querySelectorAll<HTMLElement>('[data-plus-promo-active]').forEach((el) => {
+    el.hidden = !user?.plus?.active;
+  });
+  document.querySelectorAll<HTMLElement>('[data-plus-promo-upcoming]').forEach((el) => {
+    el.hidden = Boolean(user?.plus?.active);
+  });
   document.querySelectorAll<HTMLElement>('[data-logged-in-only]').forEach((el) => {
     el.hidden = !user;
   });
@@ -155,11 +219,14 @@ async function pullState(): Promise<void> {
     if (res.status === 401) {
       currentUser = null;
       cacheUser(null);
+      writeStoredRev(0);
+      restoreGuestSnapshot();
       updateAccountUI();
       return;
     }
     if (!res.ok) return;
     const data = await readJson(res);
+    if (data.ok && typeof data.rev === 'number') writeStoredRev(data.rev);
     if (data.ok && data.state) applyRemoteState(data.state as Partial<AccountState>);
   } catch {
     /* 離線時保留本機資料 */
@@ -179,12 +246,14 @@ async function pushState(mode: 'replace' | 'merge' = 'replace'): Promise<void> {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...stateSnapshot(), mode }),
+      body: JSON.stringify({ ...stateSnapshot(), mode, rev: stateRev }),
     });
     if (res.status === 401) {
       currentUser = null;
       cacheUser(null);
       lastSyncError = '登入已過期';
+      writeStoredRev(0);
+      restoreGuestSnapshot();
       updateAccountUI();
       return;
     }
@@ -194,7 +263,8 @@ async function pushState(mode: 'replace' | 'merge' = 'replace'): Promise<void> {
       currentUser = data.user as AccountUser;
       cacheUser(currentUser);
     }
-    if (mode === 'merge' && data.state) applyRemoteState(data.state as Partial<AccountState>);
+    if (typeof data.rev === 'number') writeStoredRev(data.rev);
+    if ((mode === 'merge' || data.conflict) && data.state) applyRemoteState(data.state as Partial<AccountState>);
     lastSyncAt = Date.now();
   } catch (err) {
     lastSyncError = err instanceof Error ? err.message : String(err);
@@ -212,7 +282,10 @@ async function pushState(mode: 'replace' | 'merge' = 'replace'): Promise<void> {
 function schedulePush(mode: 'replace' | 'merge' = 'replace'): void {
   if (!currentUser || applyingRemote) return;
   window.clearTimeout(syncTimer);
-  syncTimer = window.setTimeout(() => void pushState(mode), 900);
+  syncTimer = window.setTimeout(() => {
+    syncTimer = undefined;
+    void pushState(mode);
+  }, 900);
 }
 
 /** 登入／註冊後：將訪客本機資料同 server 合併（server merge），再覆寫本機 */
@@ -223,7 +296,7 @@ export async function mergeLocalWithServer(): Promise<boolean> {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...stateSnapshot(), mode: 'merge' }),
+      body: JSON.stringify({ ...stateSnapshot(), mode: 'merge', rev: stateRev }),
     });
     const data = await readJson(res);
     if (!res.ok || !data.ok) throw new Error(String(data.error || `HTTP ${res.status}`));
@@ -231,6 +304,7 @@ export async function mergeLocalWithServer(): Promise<boolean> {
       currentUser = data.user as AccountUser;
       cacheUser(currentUser);
     }
+    if (typeof data.rev === 'number') writeStoredRev(data.rev);
     if (data.state) applyRemoteState(data.state as Partial<AccountState>);
     lastSyncAt = Date.now();
     lastSyncError = '';
@@ -246,15 +320,24 @@ export async function mergeLocalWithServer(): Promise<boolean> {
 export async function refreshAccount(pull = true): Promise<AccountUser | null> {
   try {
     const res = await fetch('/api/auth/me', { credentials: 'same-origin', cache: 'no-store' });
+    const hadUser = Boolean(currentUser || readCachedUser());
     if (!res.ok) {
       currentUser = null;
       cacheUser(null);
+      if (hadUser) {
+        writeStoredRev(0);
+        restoreGuestSnapshot();
+      }
       updateAccountUI();
       return null;
     }
     const data = await readJson(res);
     currentUser = (data.user as AccountUser | null) ?? null;
     cacheUser(currentUser);
+    if (!currentUser && hadUser) {
+      writeStoredRev(0);
+      restoreGuestSnapshot();
+    }
     updateAccountUI();
     if (currentUser && pull) await pullState();
     return currentUser;
@@ -281,6 +364,7 @@ export async function registerAccount(email: string, password: string, displayNa
     });
     const data = await readJson(res);
     if (!res.ok || !data.ok) return { ok: false, error: String(data.error || `HTTP ${res.status}`) };
+    if (!currentUser) captureGuestSnapshot();
     currentUser = data.user as AccountUser;
     cacheUser(currentUser);
     const merged = await mergeLocalWithServer();
@@ -300,6 +384,7 @@ export async function loginAccount(email: string, password: string): Promise<Aut
     });
     const data = await readJson(res);
     if (!res.ok || !data.ok) return { ok: false, error: String(data.error || `HTTP ${res.status}`) };
+    if (!currentUser) captureGuestSnapshot();
     currentUser = data.user as AccountUser;
     cacheUser(currentUser);
     const merged = await mergeLocalWithServer();
@@ -316,10 +401,13 @@ export async function logoutAccount(): Promise<void> {
     /* ignore */
   }
   window.clearTimeout(syncTimer);
+  syncTimer = undefined;
   currentUser = null;
   lastSyncAt = 0;
   lastSyncError = '';
+  writeStoredRev(0);
   cacheUser(null);
+  restoreGuestSnapshot();
   updateAccountUI();
 }
 
@@ -347,7 +435,7 @@ export function initAccount(): void {
     window.clearTimeout(syncTimer);
     syncTimer = undefined;
     try {
-      const blob = new Blob([JSON.stringify({ ...stateSnapshot(), mode: 'replace' })], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ ...stateSnapshot(), mode: 'replace', rev: stateRev })], { type: 'application/json' });
       navigator.sendBeacon('/api/me/sync', blob);
     } catch {
       /* ignore */
@@ -358,5 +446,6 @@ export function initAccount(): void {
     if (document.visibilityState === 'hidden') flushBeacon();
   });
 
+  stateRev = readStoredRev();
   void refreshAccount(true);
 }

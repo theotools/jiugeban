@@ -103,16 +103,21 @@ export async function syncState(
   token: string,
   state: MobileState,
   mode: 'replace' | 'merge' = 'replace',
+  rev?: number,
 ): Promise<SyncResponse> {
   return api<SyncResponse>('/api/me/sync', {
     method: 'POST',
     token,
-    body: { ...state, mode },
+    body: { ...state, mode, ...(rev !== undefined ? { rev } : {}) },
   });
 }
 
-export async function postProgress(token: string, history: unknown): Promise<void> {
-  await api('/api/me/progress', { method: 'POST', token, body: { history } }).catch(() => {});
+export async function postProgress(token: string, history: unknown): Promise<{ rev?: number } | null> {
+  try {
+    return await api<{ rev?: number }>('/api/me/progress', { method: 'POST', token, body: { history } });
+  } catch {
+    return null;
+  }
 }
 
 export async function postPushToken(token: string, pushToken: string, platform: string): Promise<void> {

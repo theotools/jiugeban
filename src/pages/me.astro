@@ -16,6 +16,22 @@ import AccountBar from '../components/AccountBar.astro';
     <DailyReward />
     <PlusPromo />
 
+    <section class="section" aria-labelledby="reportTitle" style="margin-top:10px">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="reportTitle">我的閱讀報告</h2>
+          <p class="section-sub">根據你的書架、閱讀紀錄與每日 9½ 即時統計（登入後跨裝置保留）</p>
+        </div>
+      </div>
+      <div class="stats-strip" aria-label="閱讀統計">
+        <div class="stat"><b id="reportLevel">Lv.1</b><span>閱讀等級</span></div>
+        <div class="stat"><b id="reportChapters">0</b><span>已讀章節</span></div>
+        <div class="stat"><b id="reportCoins">0</b><span>累積金幣</span></div>
+        <div class="stat"><b id="reportStreak">0</b><span>連續簽到日數</span></div>
+      </div>
+      <p class="muted small" id="reportSummary" style="margin-top:12px">未有閱讀紀錄。</p>
+    </section>
+
     <section class="section" aria-labelledby="booksTitle" style="margin-top:10px">
       <div class="section-head">
         <div>
@@ -60,6 +76,34 @@ import AccountBar from '../components/AccountBar.astro';
     type BookEntry,
     type HistoryEntry,
   } from '../lib/store';
+  import { getDaily, dailySummary } from '../lib/gamify';
+
+  const reportLevel = document.getElementById('reportLevel');
+  const reportChapters = document.getElementById('reportChapters');
+  const reportCoins = document.getElementById('reportCoins');
+  const reportStreak = document.getElementById('reportStreak');
+  const reportSummary = document.getElementById('reportSummary');
+
+  function renderReport(): void {
+    const summary = dailySummary(getDaily());
+    const books = readBooks();
+    const history = readHistory();
+    if (reportLevel) reportLevel.textContent = `Lv.${summary.level}`;
+    if (reportChapters) reportChapters.textContent = String(summary.chaptersRead);
+    if (reportCoins) reportCoins.textContent = String(summary.state.coins);
+    if (reportStreak) reportStreak.textContent = String(summary.state.streak);
+    if (reportSummary) {
+      if (books.length === 0 && history.length === 0 && summary.chaptersRead === 0) {
+        reportSummary.textContent = '未有閱讀紀錄；開始睇第一章或者每日簽到，呢度就會累積你嘅足跡。';
+      } else {
+        const topChapter = history[0];
+        reportSummary.textContent =
+          `書架 ${books.length} 部 · 閱讀等級 Lv.${summary.level} · 已讀章節 ${summary.chaptersRead} 話` +
+          (topChapter ? ` · 最近睇到：${topChapter.title} ${topChapter.chapterTitle}` : '') +
+          ` · 每日 9½ 連續簽到 ${summary.state.streak} 日。`;
+      }
+    }
+  }
 
   const booksGrid = document.getElementById('booksGrid');
   const historyGrid = document.getElementById('historyGrid');
@@ -137,6 +181,8 @@ import AccountBar from '../components/AccountBar.astro';
 
   renderBooks();
   renderHistory();
-  window.addEventListener('jgb:books', renderBooks);
-  window.addEventListener('jgb:history', renderHistory);
+  renderReport();
+  window.addEventListener('jgb:books', () => { renderBooks(); renderReport(); });
+  window.addEventListener('jgb:history', () => { renderHistory(); renderReport(); });
+  window.addEventListener('jgb:daily', renderReport);
 </script>

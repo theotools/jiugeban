@@ -1,0 +1,242 @@
+---
+import Base from '../layouts/Base.astro';
+import AccountBar from '../components/AccountBar.astro';
+import { titles, bestReaderChapter, isReadable } from '../data/library';
+
+interface FollowReadable {
+  id: string;
+  title: string;
+  titleHans: string;
+  order: number;
+}
+
+const followData: Record<
+  string,
+  {
+    slug: string;
+    title: string;
+    titleHans: string;
+    cover: string;
+    author: string;
+    latestChapter: string;
+    readableCount: number;
+    firstReadable: FollowReadable | null;
+    latestReadable: FollowReadable | null;
+  }
+> = {};
+
+for (const t of titles) {
+  const readables: FollowReadable[] = [];
+  for (const c of t.chapters) {
+    const best = bestReaderChapter(c);
+    if (isReadable(best)) {
+      readables.push({ id: best.id, title: c.title, titleHans: c.titleHans, order: c.order });
+    }
+  }
+  readables.sort((a, b) => a.order - b.order);
+  followData[t.id] = {
+    slug: t.slug,
+    title: t.title,
+    titleHans: t.titleHans,
+    cover: t.coverUrl,
+    author: t.author,
+    latestChapter: t.latestChapter ?? '',
+    readableCount: readables.length,
+    firstReadable: readables[0] ?? null,
+    latestReadable: readables[readables.length - 1] ?? null,
+  };
+}
+---
+
+<Base title="我的追漫" description="九格半追漫主場：分組追蹤、最新可讀章節、未讀提示與一鍵續讀。" noindex>
+  <div class="container follow-page">
+    <header class="page-head">
+      <div class="follow-head-row">
+        <div>
+          <h1>我的追漫</h1>
+          <p>將收藏分組，一眼睇到「邊套有新話」、「上次讀到邊」；所有追漫同書架、進度一齊跨裝置同步。</p>
+        </div>
+        <a class="btn btn-sm btn-ghost" href="/me">書架與閱讀紀錄 →</a>
+      </div>
+    </header>
+
+    <AccountBar />
+
+    <div class="follow-summary" id="followSummary" aria-live="polite">載入追漫中…</div>
+
+    <div class="chips follow-chips" id="followChips" role="group" aria-label="追漫分組">
+      <button class="chip" type="button" data-filter="all">全部</button>
+      <button class="chip on" type="button" data-filter="追緊">追緊</button>
+      <button class="chip" type="button" data-filter="養肥">養肥</button>
+      <button class="chip" type="button" data-filter="完結">完結</button>
+      <button class="chip" type="button" data-filter="updates">有新話</button>
+    </div>
+
+    <div id="followList" class="follow-list"></div>
+    <div class="empty-state" id="followEmpty" hidden>
+      <b>未有追漫作品</b>
+      <span>去 <a class="accent" href="/">首頁</a>、<a class="accent" href="/rank">排行</a> 或 <a class="accent" href="/search">搜尋</a>，喺作品頁按「加入書架」就會出現喺度。</span>
+    </div>
+  </div>
+  <script id="followData" type="application/json" set:html={JSON.stringify(followData)} />
+</Base>
+
+<script>
+  import {
+    escapeHtml,
+    readBooks,
+    readHistory,
+    titleHtml,
+    updateBookGroup,
+    type BookEntry,
+    type HistoryEntry,
+  } from '../lib/store';
+
+  interface FollowTitle {
+    slug: string;
+    title: string;
+    titleHans: string;
+    cover: string;
+    author: string;
+    latestChapter: string;
+    readableCount: number;
+    firstReadable: { id: string; title: string; titleHans: string; order: number } | null;
+    latestReadable: { id: string; title: string; titleHans: string; order: number } | null;
+  }
+
+  const dataEl = document.getElementById('followData');
+  const catalog: Record<string, FollowTitle> = dataEl ? (JSON.parse(dataEl.textContent || '{}') as Record<string, FollowTitle>) : {};
+  const listEl = document.getElementById('followList');
+  const summaryEl = document.getElementById('followSummary');
+  const emptyEl = document.getElementById('followEmpty');
+  const chipsEl = document.getElementById('followChips');
+  const GROUPS = ['追緊', '養肥', '完結'];
+  let filter = '追緊';
+
+  function groupOf(b: BookEntry): string {
+    return GROUPS.includes(b.group ?? '') ? b.group! : '追緊';
+  }
+
+  function latestHistoryForTitle(titleId: string, history: HistoryEntry[]): HistoryEntry | undefined {
+    return history.find((h) => h.id === titleId);
+  }
+
+  function hasUpdate(b: BookEntry, info: FollowTitle | undefined, history: HistoryEntry[]): boolean {
+    const latest = info?.latestReadable;
+    if (!latest) return false;
+    const last = latestHistoryForTitle(b.id, history);
+    if (!last) return true; // 未開始都可以提示有可讀章節
+    return last.chapterId !== latest.id && last.at > 0 && (latest.order ?? 0) > 0;
+  }
+
+  function coverHtml(cover: string, title: string): string {
+    const img = cover
+      ? `<img src="${escapeHtml(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />`
+      : '';
+    return `<div class="cover"><div class="cover-fallback" aria-hidden="true"><span>${escapeHtml(title.slice(0, 2))}</span><small>9½</small></div>${img}</div>`;
+  }
+
+  function render(): void {
+    if (!listEl) return;
+    const books = readBooks();
+    const history = readHistory();
+    const updateIds = new Set(books.filter((b) => hasUpdate(b, catalog[b.id], history)).map((b) => b.id));
+    const counts: Record<string, number> = { all: books.length, 追緊: 0, 養肥: 0, 完結: 0, updates: updateIds.size };
+    for (const b of books) counts[groupOf(b)] = (counts[groupOf(b)] ?? 0) + 1;
+    chipsEl?.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn) => {
+      const key = btn.dataset.filter ?? 'all';
+      const base = key === 'updates' ? '有新話' : key === 'all' ? '全部' : key;
+      btn.textContent = `${base} ${counts[key] ?? 0}`;
+      btn.classList.toggle('on', key === filter);
+    });
+    if (summaryEl) {
+      summaryEl.textContent =
+        books.length > 0
+          ? `追緊 ${counts['追緊'] ?? 0} 部 · 養肥 ${counts['養肥'] ?? 0} 部 · 完結 ${counts['完結'] ?? 0} 部 · 有新話 ${updateIds.size} 部`
+          : '登入後追漫清單、分組與進度會自動同步到雲端。';
+    }
+
+    const visible = books.filter((b) => {
+      if (filter === 'updates') return updateIds.has(b.id);
+      if (filter === 'all') return true;
+      return groupOf(b) === filter;
+    });
+
+    if (visible.length === 0) {
+      listEl.innerHTML = '';
+      if (emptyEl) emptyEl.hidden = false;
+      return;
+    }
+    if (emptyEl) emptyEl.hidden = true;
+
+    listEl.innerHTML = visible
+      .map((b) => {
+        const info = catalog[b.id];
+        const hist = latestHistoryForTitle(b.id, history);
+        const latest = info?.latestReadable;
+        const first = info?.firstReadable;
+        const primaryTarget = hist?.chapterId ?? first?.id ?? latest?.id ?? '';
+        const primaryLabel = hist
+          ? `續讀 ${hist.chapterTitle} · ${hist.page}/${hist.total || '?'} 頁`
+          : latest
+            ? `開始閱讀 ${first?.title ?? latest.title}`
+            : '查看章節';
+        const pct = hist && hist.total > 0 ? Math.min(100, Math.round((hist.page / hist.total) * 100)) : 0;
+        const update = updateIds.has(b.id);
+        const latestHref = `/read/${encodeURIComponent(latest?.id ?? primaryTarget)}`;
+        return `<article class="follow-card${update ? ' has-update' : ''}" data-id="${escapeHtml(b.id)}">
+          <div class="follow-main">
+            <a href="/manga/${encodeURIComponent(b.slug)}" aria-label="${escapeHtml(b.title)}">${coverHtml(b.cover, b.title)}</a>
+            <div class="follow-info">
+              <div class="follow-title-row">
+                <a href="/manga/${encodeURIComponent(b.slug)}" data-no-i18n><b>${titleHtml(b.title, b.titleHans)}</b></a>
+                ${update ? '<span class="follow-new">有新話</span>' : ''}
+              </div>
+              <span class="follow-author" data-no-i18n>${escapeHtml(b.author || info?.author || '作者不詳')}</span>
+              ${
+                hist
+                  ? `<span class="follow-progress">上次：${titleHtml(hist.chapterTitle, hist.chapterTitleHans)} · ${hist.page}/${hist.total || '?'} 頁（${pct}%）</span>`
+                  : `<span class="follow-progress">尚未開始 · 已可讀 ${info?.readableCount ?? 0} 話</span>`
+              }
+              ${
+                latest
+                  ? `<span class="follow-latest">最新可讀：${titleHtml(latest.title, latest.titleHans)}${info?.latestChapter ? ` · 作品更新：${escapeHtml(info.latestChapter)}` : ''}</span>`
+                  : `<span class="follow-latest">未有可讀章節，章節整理中</span>`
+              }
+            </div>
+          </div>
+          <div class="follow-actions">
+            <label class="follow-group">分組
+              <select data-group data-id="${escapeHtml(b.id)}" aria-label="分組">
+                ${GROUPS.map((g) => `<option value="${g}"${groupOf(b) === g ? ' selected' : ''}>${g}</option>`).join('')}
+              </select>
+            </label>
+            ${primaryTarget ? `<a class="btn btn-sm btn-primary" href="/read/${encodeURIComponent(primaryTarget)}">${escapeHtml(primaryLabel)}</a>` : ''}
+            ${latest && latest.id !== primaryTarget ? `<a class="btn btn-sm btn-soft" href="${latestHref}">看最新可讀</a>` : ''}
+            <a class="btn btn-sm btn-ghost" href="/manga/${encodeURIComponent(b.slug)}#chapters">目錄</a>
+          </div>
+        </article>`;
+      })
+      .join('');
+  }
+
+  chipsEl?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-filter]');
+    if (!btn) return;
+    filter = btn.dataset.filter ?? 'all';
+    render();
+  });
+
+  listEl?.addEventListener('change', (e) => {
+    const target = e.target as HTMLElement | null;
+    const sel = target?.closest('[data-group]') as HTMLSelectElement | null;
+    if (!sel || !sel.dataset.id) return;
+    updateBookGroup(sel.dataset.id, sel.value);
+    render();
+    window.dispatchEvent(new CustomEvent('jgb:toast', { detail: `已移至分組：${sel.value}` }));
+  });
+
+  render();
+  window.addEventListener('jgb:books', render);
+  window.addEventListener('jgb:history', render);
+</script>

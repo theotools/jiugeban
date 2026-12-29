@@ -129,8 +129,18 @@ export default function ShelfScreen({
               <CoverImage uri={b.cover} title={b.title} style={styles.thumb} />
               <View style={styles.info}>
                 <Text style={styles.itemTitle} numberOfLines={2}>{b.title}</Text>
-                <Text style={styles.itemMeta} numberOfLines={1}>{b.author || '作者不詳'}</Text>
+                <Text style={styles.itemMeta} numberOfLines={1}>
+                  {b.author || '作者不詳'}{b.group ? ` · ${b.group}` : ''}
+                </Text>
+                {b.latestReadableTitle ? (
+                  <Text style={styles.itemMeta} numberOfLines={1}>最新可讀：{b.latestReadableTitle}</Text>
+                ) : null}
               </View>
+              {b.latestReadableId ? (
+                <Pressable onPress={() => onOpenChapter(b.latestReadableId!)} style={styles.latestBtn}>
+                  <Text style={styles.latestBtnText}>最新</Text>
+                </Pressable>
+              ) : null}
               <Pressable onPress={() => onRemoveBook(b.id)} hitSlop={10} style={styles.removeBtn}>
                 <Text style={styles.removeText}>✕</Text>
               </Pressable>
@@ -231,6 +241,15 @@ const styles = StyleSheet.create({
   itemMeta: { color: colors.muted, fontSize: 12, marginTop: 3 },
   removeBtn: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
   removeText: { color: colors.muted2, fontSize: 15 },
+  latestBtn: {
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,178,62,0.14)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,178,62,0.3)',
+  },
+  latestBtnText: { color: colors.acc2, fontSize: 10, fontWeight: '800' },
   progressTrack: { height: 4, backgroundColor: 'rgba(255,255,255,0.09)', borderRadius: 99, marginTop: 8, overflow: 'hidden' },
   progressFill: { height: 4, backgroundColor: colors.acc, borderRadius: 99 },
   progressText: { color: colors.muted2, fontSize: 10, marginTop: 4 },

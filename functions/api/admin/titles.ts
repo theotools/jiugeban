@@ -24,7 +24,7 @@ interface TitleApiRow {
 
 const SELECT_TITLES = `SELECT t.id, t.slug, t.title_hant, t.title_hans, t.author_hant, t.source, t.external_id, t.external_key,
   t.mode, t.hidden, t.epoch, t.hot, t.latest_chapter_hant, t.internal_chapters,
-  (SELECT COUNT(*) FROM chapter c WHERE c.title_id = t.id) AS chapter_count
+  (SELECT COUNT(*) FROM chapter c WHERE c.title_id = t.id AND c.is_alt = 0) AS chapter_count
   FROM title t`;
 
 export const onRequestGet: PagesFunction<AppEnv> = async ({ request, env }) =>

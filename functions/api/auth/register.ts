@@ -44,7 +44,7 @@ export const onRequestPost: PagesFunction<AppEnv> = async ({ request, env }) => 
     return jsonResponse({ ok: false, error: '此 email 已註冊' }, 409);
   }
   const session = await createSession(db, id, request);
-  const user: UserRow = { id, email, display_name: displayName, password_hash: passwordHash, created_at: now, updated_at: now };
+  const user: UserRow = { id, email, display_name: displayName, password_hash: passwordHash, state_rev: 0, created_at: now, updated_at: now };
   return jsonResponse(
     {
       ok: true,
