@@ -19,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 import * as OpenCC from 'opencc-js';
 import { createHttpClient, SourceError } from './lib/http.mjs';
 import { createCopymangaAdapter, COPYMANGA, mapStatus } from './adapters/copymanga.mjs';
+import { mergeExistingSource } from './lib/source-preserve.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -252,7 +253,7 @@ async function main() {
   const lib = {
     generatedAt: nowSec,
     source: 'copymanga',
-    titles,
+    titles: await mergeExistingSource(OUT, titles),
   };
   await mkdir(path.dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(lib, null, 1) + '\n', 'utf8');

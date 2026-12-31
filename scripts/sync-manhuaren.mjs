@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import * as OpenCC from 'opencc-js';
 import { createHttpClient, SourceError } from './lib/http.mjs';
 import { createManhuarenAdapter, MANHUAREN, mapStatus } from './adapters/manhuaren.mjs';
+import { mergeExistingSource } from './lib/source-preserve.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -187,7 +188,7 @@ async function main() {
   }
 
   await mkdir(path.dirname(OUT), { recursive: true });
-  await writeFile(OUT, JSON.stringify({ generatedAt: nowSec, source: 'manhuaren', titles }, null, 1) + '\n', 'utf8');
+  await writeFile(OUT, JSON.stringify({ generatedAt: nowSec, source: 'manhuaren', titles: await mergeExistingSource(OUT, titles) }, null, 1) + '\n', 'utf8');
   const l2Chapters = titles.reduce((n, t) => n + t.chapters.filter((c) => c.pages?.length).length, 0);
   log(`完成：${titles.length}/${tried} 部、${titles.reduce((n, t) => n + t.chapters.length, 0)} 話（${l2Chapters} 話有內頁可站內閱讀）`);
   log(`HTTP stats: ${JSON.stringify(http.stats)}`);
