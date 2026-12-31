@@ -1,7 +1,10 @@
 name: Sync manga sources
 
 # 每 6 小時同步一次；亦可以喺 Actions 頁手動撳 Run workflow。
-# 會 commit src/data/generated/sources/*.json 同 library.json 嘅變動；Cloudflare Pages 如果連咗 GitHub 會自動 redeploy。
+# 會 commit src/data/generated/sources/*.json 同 library.json 嘅變動；
+# 有變動時直接 call deploy.yml（用新 commit SHA）做 migrate + sync-d1 + build + deploy，
+# 唔靠 DEPLOY_HOOK，亦唔怕 GITHUB_TOKEN push 唔觸發其他 workflow。
+# 需要 repo secrets：CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID。
 on:
   schedule:
     - cron: '17 */6 * * *'
@@ -19,22 +22,33 @@ concurrency:
   group: sync-manhua
   cancel-in-progress: false
 
+env:
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 50
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      DEPLOY_HOOK: ${{ secrets.DEPLOY_HOOK }}
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+      - name: Check required secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID repo secret."
+            exit 1
+          fi
       - run: npm ci
       - name: Sync zaimanhua
         run: node scripts/sync.mjs --limit=28 --categories=3 --pages-titles=4 --chapters-per-title=2
@@ -56,26 +70,31 @@ jobs:
         run: node scripts/sync-komiic.mjs --limit=24 --pages=1
       - name: Merge + search index + smoke test
         run: npm run library && npm run index && npm run test:smoke
-      - name: Upload L2 page lists to R2 (optional — needs Cloudflare secrets)
-        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+      - name: Upload L2 page lists to R2
         run: npm run pages:upload
-      - name: Sync D1 (optional — needs Cloudflare secrets)
-        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
-        run: npx wrangler d1 migrations apply jiugeban --remote && node scripts/sync-d1.mjs
       - name: Commit if changed
+        id: commit
         run: |
           git config user.name "jiugeban-sync-bot"
           git config user.email "sync@jiugeban.com"
           git add src/data/generated/sources src/data/generated/library.json
           if git diff --cached --quiet; then
             echo "No library changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore(sync): refresh manga sources [skip ci]"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
-      - name: Trigger Cloudflare deploy hook (optional)
-        if: ${{ env.DEPLOY_HOOK != '' }}
-        run: curl -fsS -X POST "$DEPLOY_HOOK" > /dev/null
       - name: Notify Telegram on failure
         if: failure()
         run: node scripts/notify.mjs "⚠️ 九格半 sync 失敗：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.sync.outputs.sha }}
+    secrets: inherit
