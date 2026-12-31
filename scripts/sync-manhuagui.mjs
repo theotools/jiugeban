@@ -134,7 +134,7 @@ async function main() {
     log(`  ✓ ${titleHant}（${chapters.length} 話 / ${raw.statusLabel || '?'}）`);
   }
   await mkdir(path.dirname(OUT), { recursive: true });
-  await writeFile(OUT, JSON.stringify({ generatedAt: nowSec, source: 'manhuagui', titles: await mergeExistingSource(OUT, titles) }, null, 1) + '\n', 'utf8');
+  await writeFile(OUT, JSON.stringify({ generatedAt: nowSec, source: 'manhuagui', titles: await mergeExistingSource(OUT, titles) }) + '\n', 'utf8');
   log(`完成：${titles.length}/${tried} 部、${titles.reduce((n, t) => n + t.chapters.length, 0)} 話`);
   log(`HTTP stats: ${JSON.stringify(http.stats)}`);
   log(`耗時 ${((Date.now() - t0) / 1000).toFixed(1)}s → ${path.relative(ROOT, OUT)}`);

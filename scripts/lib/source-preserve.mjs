@@ -41,7 +41,10 @@ export async function mergeExistingSource(outFile, titles) {
 
   const seen = new Set(titles.map((t) => t.id));
   for (const oldTitle of oldTitles) {
-    if (oldTitle?.id && !seen.has(oldTitle.id)) {
+    if (!oldTitle?.id || seen.has(oldTitle.id)) continue;
+    // 保留已抓內頁嘅舊作品（唔好因熱門榜輪替失去可讀章節）；純 L1 舊作品可以自然輪替，避免 source/library 無限膨脹。
+    const hasPages = (oldTitle.chapters ?? []).some((ch) => Array.isArray(ch.pages) && ch.pages.length > 0);
+    if (hasPages) {
       titles.push(oldTitle);
       seen.add(oldTitle.id);
     }

@@ -411,7 +411,7 @@ async function main() {
     sources: Object.keys(sourceStats),
     titles: outTitles,
   };
-  await writeFile(OUT, JSON.stringify(lib, null, 1) + '\n', 'utf8');
+  await writeFile(OUT, JSON.stringify(lib) + '\n', 'utf8');
 
   const totalLines = outTitles.reduce((n, t) => n + (t.lines?.length ?? 1), 0);
   const totalChapters = outTitles.reduce((n, t) => n + t.chapters.length, 0);

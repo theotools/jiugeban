@@ -256,7 +256,7 @@ async function main() {
     titles: await mergeExistingSource(OUT, titles),
   };
   await mkdir(path.dirname(OUT), { recursive: true });
-  await writeFile(OUT, JSON.stringify(lib, null, 1) + '\n', 'utf8');
+  await writeFile(OUT, JSON.stringify(lib) + '\n', 'utf8');
 
   const totalChapters = titles.reduce((n, t) => n + t.chapters.length, 0);
   const l2Chapters = titles.reduce((n, t) => n + t.chapters.filter((c) => c.pages?.length).length, 0);
