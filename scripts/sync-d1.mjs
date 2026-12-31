@@ -192,6 +192,16 @@ async function main() {
     }
   }
 
+  // 清走 library 已經冇咗嘅 stale titles／chapters／page_cache（例如 discovery 輪替或舊 sync 留低）
+  const keepTitleIds = titles.map((t) => q(t.id)).join(', ');
+  if (keepTitleIds) {
+    lines.push(
+      `DELETE FROM page_cache WHERE chapter_id IN (SELECT id FROM chapter WHERE title_id NOT IN (${keepTitleIds}));`,
+    );
+    lines.push(`DELETE FROM chapter WHERE title_id NOT IN (${keepTitleIds});`);
+    lines.push(`DELETE FROM title WHERE id NOT IN (${keepTitleIds});`);
+  }
+
   // page_cache ledger 用 multi-row batch，避免 40 萬條 INSERT 令 wrangler D1 execute 太慢
   for (let i = 0; i < pageCacheValues.length; i += 200) {
     const chunk = pageCacheValues.slice(i, i + 200);
