@@ -70,8 +70,8 @@ jobs:
         run: node scripts/sync-komiic.mjs --limit=24 --pages=1
       - name: Merge + search index + smoke test
         run: npm run library && npm run index && npm run test:smoke
-      - name: Upload L2 page lists to R2
-        run: npm run pages:upload
+      - name: Upload changed L2 page lists to R2 (copymanga/baozimh/manhuaren)
+        run: node scripts/upload-pages.mjs --source=copymanga,baozimh,manhuaren --changed --concurrency=8
       - name: Commit if changed
         id: commit
         run: |
