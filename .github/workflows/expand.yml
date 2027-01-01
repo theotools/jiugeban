@@ -61,7 +61,7 @@ jobs:
       - name: Crawl Mangabz pages
         run: node scripts/crawl-pages.mjs --source=mangabz --top=12 --max=40 --concurrency=2
       - name: Crawl Manhuagui pages
-        run: node scripts/crawl-pages.mjs --source=manhuagui --top=4 --max=20 --concurrency=1 --proxy=${{ vars.MANHUAGUI_PROXY || 'https://www-manhuagui-com.translate.goog/' }}
+        run: node scripts/crawl-pages.mjs --source=manhuagui --top=2 --max=5 --concurrency=1 --proxy=${{ vars.MANHUAGUI_PROXY || 'https://www-manhuagui-com.translate.goog/' }}
       - name: Resolve crawl_job queue
         run: |
           node scripts/crawl-queue.mjs --resolve --source=manhuaren --status=done
