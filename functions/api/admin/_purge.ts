@@ -33,7 +33,9 @@ export async function purgeTitleAssets(
   lines: PurgeLine[],
   titleId: string,
 ): Promise<PurgeResult> {
-  const prefixes = [...new Set(lines.map((l) => `img/${l.source}/${l.externalKey}/`))];
+  const prefixes = [
+    ...new Set(lines.flatMap((l) => [`img/${l.source}/${l.externalKey}/`, `l3/${l.source}/${l.externalKey}/`])),
+  ];
   const bucket = env.IMAGES;
   let keysDeleted = 0;
   if (bucket) {

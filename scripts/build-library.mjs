@@ -45,6 +45,8 @@ const SOURCE_PRIORITY = {
   dm5: 8,
   ykmh: 9,
   zaimanhua: 10,
+  cycomic: 11,
+  dongmanla: 12,
 };
 
 const AGE_OVERRIDES_FILE = path.join(ROOT, 'src', 'data', 'age-ratings.json');

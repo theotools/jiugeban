@@ -54,6 +54,9 @@ const BAOZI_HOST_SUFFIXES = ['6wm.top'];
 const MHR_HOST_SUFFIXES = ['cdndm5.com'];
 /** Komiic 圖片 CDN（komiic.com / public.komiic.com） */
 const KOMIIC_HOST_SUFFIXES = ['komiic.com'];
+const DM5_HOST_SUFFIXES = ['cdndm5.com', 'dm5.com'];
+const CYCOMIC_HOST_SUFFIXES = ['kakeno.xyz', 'tomoya.xyz', '2cycomic.com'];
+const DONGMANLA_HOST_SUFFIXES = ['dongman.la'];
 
 function decodeBaozimhImages(input: string): { url: string; order?: number }[] {
   const PREFIX = 'J7r';
@@ -271,29 +274,54 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
     resolvePages = async () => {
       throw new Error('manhuagui page list missing in D1');
     };
+  } else if (source === 'dm5') {
+    imgReferer = 'https://m.dm5.com/';
+    if (!/^[a-z0-9-]{3,120}$/i.test(key) || !/^[a-z0-9-]{3,120}$/i.test(comicId) || !/^\d{1,12}$/.test(chapterId)) {
+      return textResponse('Bad id', 400);
+    }
+    resolvePages = async () => {
+      throw new Error('dm5 page list missing in D1');
+    };
+  } else if (source === 'cycomic') {
+    imgReferer = 'https://2cycomic.com/';
+    if (!/^\d{1,12}$/.test(comicId) || !/^\d{1,12}$/.test(chapterId)) return textResponse('Bad id', 400);
+    resolvePages = async () => {
+      throw new Error('cycomic page list missing in D1');
+    };
+  } else if (source === 'dongmanla') {
+    imgReferer = 'https://www.dongman.la/';
+    if (!/^\d{1,12}$/.test(comicId) || !/^\d{1,12}$/.test(chapterId)) return textResponse('Bad id', 400);
+    resolvePages = async () => {
+      throw new Error('dongmanla page list missing in D1');
+    };
   } else {
     return textResponse('Unknown source', 404);
   }
 
-  const epoch = new URL(request.url).searchParams.get('v') || env.IMG_EPOCH || '1';
+  const reqUrl = new URL(request.url);
+  const epoch = reqUrl.searchParams.get('v') || env.IMG_EPOCH || '1';
+  const archiveMode = reqUrl.searchParams.get('archive') === '1';
   const r2Key = `img/${source}/${key}/${comicId}/${chapterId}/${idx}-${epoch}.webp`;
+  const l3Key = `l3/${source}/${key}/${comicId}/${chapterId}/${idx}.webp`;
   const bucket = env.IMAGES;
 
-  // 1. R2 hit
+  // 1. R2 hit（L3 永久層優先，其次 7 日 img 快取）
   if (bucket) {
-    try {
-      const obj = await bucket.get(r2Key);
-      if (obj) {
-        const headers = new Headers();
-        obj.writeHttpMetadata(headers);
-        headers.set('Cache-Control', CACHE_OK);
-        headers.set('X-JGB-Cache', 'HIT');
-        const storedType = headers.get('Content-Type') || '';
-        headers.set('Content-Type', /^image\//i.test(storedType) ? storedType : 'image/jpeg');
-        return new Response(obj.body, { headers });
+    for (const keyToTry of [l3Key, r2Key]) {
+      try {
+        const obj = await bucket.get(keyToTry);
+        if (obj) {
+          const headers = new Headers();
+          obj.writeHttpMetadata(headers);
+          headers.set('Cache-Control', CACHE_OK);
+          headers.set('X-JGB-Cache', keyToTry === l3Key ? 'HIT-L3' : 'HIT');
+          const storedType = headers.get('Content-Type') || '';
+          headers.set('Content-Type', /^image\//i.test(storedType) ? storedType : 'image/jpeg');
+          return new Response(obj.body, { headers });
+        }
+      } catch (err) {
+        console.warn('[img] R2 get failed', err);
       }
-    } catch (err) {
-      console.warn('[img] R2 get failed', err);
     }
   }
 
@@ -408,7 +436,13 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
                 ? hostMatches(targetHost, '8comic.com')
                 : source === 'manhuagui'
                   ? hostMatches(targetHost, 'hamreus.com') || hostMatches(targetHost, 'mhgui.com')
-                  : COPY_HOST_SUFFIXES.some((s) => hostMatches(targetHost, s));
+                  : source === 'dm5'
+                    ? DM5_HOST_SUFFIXES.some((s) => hostMatches(targetHost, s))
+                    : source === 'cycomic'
+                      ? CYCOMIC_HOST_SUFFIXES.some((s) => hostMatches(targetHost, s))
+                      : source === 'dongmanla'
+                        ? DONGMANLA_HOST_SUFFIXES.some((s) => hostMatches(targetHost, s))
+                        : COPY_HOST_SUFFIXES.some((s) => hostMatches(targetHost, s));
   if (!allowed) return textResponse('origin host not allowed', 502);
 
   // 3. Fetch image from origin
@@ -458,14 +492,24 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
   const buf = await imgRes.arrayBuffer();
   if (buf.byteLength === 0 || buf.byteLength > MAX_BYTES) return textResponse('origin image bad size', 502);
 
-  // 4. Store in R2（唔阻回應；失敗唔影響讀者）
+  // 4. Store in R2（唔阻回應；失敗唔影響讀者）；archive=1 會同時寫入永久 l3 層
   if (bucket) {
-    const put = bucket
-      .put(r2Key, buf, {
-        httpMetadata: { contentType, cacheControl: CACHE_OK },
-        customMetadata: { source, chapterId, idx: String(idx), origin: target },
-      })
-      .catch((err) => console.warn('[img] R2 put failed', err));
+    const put = (async () => {
+      try {
+        await bucket.put(r2Key, buf, {
+          httpMetadata: { contentType, cacheControl: CACHE_OK },
+          customMetadata: { source, chapterId, idx: String(idx), origin: target },
+        });
+        if (archiveMode) {
+          await bucket.put(l3Key, buf, {
+            httpMetadata: { contentType, cacheControl: CACHE_OK },
+            customMetadata: { source, chapterId, idx: String(idx), origin: target, tier: 'l3' },
+          });
+        }
+      } catch (err) {
+        console.warn('[img] R2 put failed', err);
+      }
+    })();
     if (waitUntil) waitUntil(put);
     else await put;
   }

@@ -155,7 +155,13 @@ test('Reader 2.0：單頁模式／背景設定持久化 + 第九格半反應', a
   await page.goto(`/read/${chapterId}`);
   await expect(page.locator('#readerModeBtn')).toBeVisible();
   await expect(page.locator('#readerBgBtn')).toBeVisible();
+  await expect(page.locator('#readerAutoBtn')).toBeVisible();
+  await expect(page.locator('#readerSpeedBtn')).toBeVisible();
   await expect(page.locator('#readerInteract')).toBeVisible();
+  await page.locator('#readerAutoBtn').click();
+  await expect(page.locator('#readerAutoBtn')).toContainText('開');
+  await page.locator('#readerAutoBtn').click();
+  await expect(page.locator('#readerAutoBtn')).toContainText('關');
 
   await page.locator('#readerModeBtn').click();
   await expect(page.locator('body')).toHaveClass(/mode-single/);

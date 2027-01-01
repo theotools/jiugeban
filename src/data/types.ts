@@ -1,4 +1,4 @@
-export type SourceKey = 'zaimanhua' | 'copymanga' | 'mangabz' | 'manhuagui' | 'manhuaren' | 'baozimh' | '8comic' | 'komiic' | 'dm5' | 'ykmh';
+export type SourceKey = 'zaimanhua' | 'copymanga' | 'mangabz' | 'manhuagui' | 'manhuaren' | 'baozimh' | '8comic' | 'komiic' | 'dm5' | 'cycomic' | 'dongmanla' | 'ykmh';
 
 export type ContentMode = 'L1' | 'L2' | 'L3';
 

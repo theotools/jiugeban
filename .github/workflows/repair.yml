@@ -69,7 +69,9 @@ jobs:
             echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
       - name: Warm hot chapter first images
-        run: node scripts/warm-hot.mjs --limit=12
+        run: node scripts/warm-hot.mjs --limit=16
+      - name: Archive Top titles to L3 (permanent R2 l3/ layer)
+        run: node scripts/l3-archive.mjs --limit-titles=6 --max-chapters=2
       - name: Health probe production /i/ and update D1
         run: node scripts/repair-pages.mjs --limit=24
       - name: Notify Telegram on failure

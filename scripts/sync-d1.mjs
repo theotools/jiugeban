@@ -46,7 +46,9 @@ const SOURCE_BASE = {
   baozimh: ['包子漫畫', 'https://baozimh.org/'],
   '8comic': ['8comic 無限動漫', 'https://www.8comic.com/'],
   komiic: ['Komiic', 'https://komiic.com/'],
-  dm5: ['DM5', 'https://www.dm5.com/'],
+  dm5: ['動漫屋 DM5', 'https://www.dm5.com/'],
+  cycomic: ['次元漫畫', 'https://2cycomic.com/'],
+  dongmanla: ['動漫啦', 'https://www.dongman.la/'],
   ykmh: ['優酷漫畫', 'https://www.ykmh.net/'],
 };
 

@@ -287,7 +287,7 @@ if (!existsSync(LIB)) {
 }
 const lib = JSON.parse(await readFile(LIB, 'utf8'));
 
-const ALLOWED_SOURCES = new Set(['zaimanhua', 'copymanga', 'mangabz', 'manhuagui', 'manhuaren', 'baozimh', '8comic', 'komiic', 'dm5', 'ykmh']);
+const ALLOWED_SOURCES = new Set(['zaimanhua', 'copymanga', 'mangabz', 'manhuagui', 'manhuaren', 'baozimh', '8comic', 'komiic', 'dm5', 'cycomic', 'dongmanla', 'ykmh']);
 
 await test('library.json：有作品、canonical id/slug 唯一、lines 合法', () => {
   assert.ok(Array.isArray(lib.titles) && lib.titles.length > 0, 'titles empty');

@@ -23,6 +23,9 @@ import { buildManhuaguiPages, MANHUAGUI } from './adapters/manhuagui.mjs';
 import { createManhuarenAdapter } from './adapters/manhuaren.mjs';
 import { createBaozimhAdapter } from './adapters/baozimh.mjs';
 import { createKomiicAdapter } from './adapters/komiic.mjs';
+import { createDm5Adapter } from './adapters/dm5.mjs';
+import { createCycomicAdapter } from './adapters/cycomic.mjs';
+import { createDongmanlaAdapter } from './adapters/dongmanla.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -159,6 +162,23 @@ async function komiicPagesFor(sourceTitle, ch) {
   return kmcAdapter.getPages({ externalId: sourceTitle.externalId }, { sourceChapterId: ch.sourceChapterId });
 }
 
+let dm5Adapter = null;
+let cycomicAdapter = null;
+let dongmanlaAdapter = null;
+
+async function dm5PagesFor(sourceTitle, ch) {
+  if (!dm5Adapter) dm5Adapter = createDm5Adapter({ log });
+  return dm5Adapter.getPages({ externalId: sourceTitle.externalId, externalKey: sourceTitle.externalKey }, { sourceChapterId: ch.sourceChapterId });
+}
+async function cycomicPagesFor(sourceTitle, ch) {
+  if (!cycomicAdapter) cycomicAdapter = createCycomicAdapter({ log });
+  return cycomicAdapter.getPages({ externalId: sourceTitle.externalId, externalKey: sourceTitle.externalKey }, { sourceChapterId: ch.sourceChapterId });
+}
+async function dongmanlaPagesFor(sourceTitle, ch) {
+  if (!dongmanlaAdapter) dongmanlaAdapter = createDongmanlaAdapter({ log });
+  return dongmanlaAdapter.getPages({ externalId: sourceTitle.externalId, externalKey: sourceTitle.externalKey }, { sourceChapterId: ch.sourceChapterId });
+}
+
 let mhgBrowser = null;
 let mhgPage = null;
 let mhgChain = Promise.resolve();
@@ -249,6 +269,9 @@ async function pagesFor(sourceTitle, ch) {
   if (SOURCE === 'manhuaren') return manhuarenPagesFor(sourceTitle, ch);
   if (SOURCE === 'baozimh') return baozimhPagesFor(sourceTitle, ch);
   if (SOURCE === 'komiic') return komiicPagesFor(sourceTitle, ch);
+  if (SOURCE === 'dm5') return dm5PagesFor(sourceTitle, ch);
+  if (SOURCE === 'cycomic') return cycomicPagesFor(sourceTitle, ch);
+  if (SOURCE === 'dongmanla') return dongmanlaPagesFor(sourceTitle, ch);
   throw new Error(`crawl-pages: unsupported source ${SOURCE}`);
 }
 

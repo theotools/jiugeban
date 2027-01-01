@@ -22,6 +22,9 @@ import { createManhuaguiAdapter, MANHUAGUI } from './adapters/manhuagui.mjs';
 import { createBaozimhAdapter, BAOZIMH } from './adapters/baozimh.mjs';
 import { createManhuarenAdapter, MANHUAREN } from './adapters/manhuaren.mjs';
 import { createKomiicAdapter, KOMIIC } from './adapters/komiic.mjs';
+import { createDm5Adapter, DM5 } from './adapters/dm5.mjs';
+import { createCycomicAdapter, CYCOMIC } from './adapters/cycomic.mjs';
+import { createDongmanlaAdapter, DONGMANLA } from './adapters/dongmanla.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -70,8 +73,11 @@ const SOURCE_META = {
   mangabz: { prefix: 'mbz', name: 'Mangabz', adapter: createMangabzAdapter, const: MANGABZ, pages: false },
   manhuagui: { prefix: 'mhg', name: '看漫畫', adapter: createManhuaguiAdapter, const: MANHUAGUI, pages: false },
   '8comic': { prefix: '8c', name: '8comic 無限動漫', adapter: create8comicAdapter, const: EIGHTCOMIC, pages: false },
+  dm5: { prefix: 'dm5', name: '動漫屋 DM5', adapter: createDm5Adapter, const: DM5, pages: true },
+  cycomic: { prefix: 'cyc', name: '次元漫畫', adapter: createCycomicAdapter, const: CYCOMIC, pages: true },
+  dongmanla: { prefix: 'dml', name: '動漫啦', adapter: createDongmanlaAdapter, const: DONGMANLA, pages: true },
 };
-const SEARCH_ORDER = ['copymanga', 'zaimanhua', 'manhuaren', 'baozimh', 'komiic', 'mangabz', 'manhuagui', '8comic'];
+const SEARCH_ORDER = ['copymanga', 'zaimanhua', 'manhuaren', 'dm5', 'cycomic', 'dongmanla', 'baozimh', 'komiic', 'mangabz', 'manhuagui', '8comic'];
 const adapters = new Map();
 
 function adapterFor(source) {
@@ -310,6 +316,52 @@ async function main() {
       if (title) done.push(`${title.source}:${title.externalKey}`);
     }
   }
+  if (args.popular) {
+    const popularLimit = Math.max(1, Number(args['popular-limit'] ?? 12) || 12);
+    const specs = String(args.popular)
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .map((s) => {
+        const [source, pages] = s.split(':');
+        return { source: String(source ?? '').trim(), pages: Math.max(1, Number(pages ?? 1) || 1) };
+      });
+    for (const spec of specs) {
+      if (!SOURCE_META[spec.source]) continue;
+      try {
+        const adapter = adapterFor(spec.source);
+        const list = [];
+        for (let p = 1; p <= spec.pages; p += 1) {
+          const items = searchItems(await adapter.listPopular(p));
+          for (const it of items) if (it.externalKey || it.externalId) list.push(it);
+          if (items.length === 0) break;
+        }
+        let added = 0;
+        for (const it of list) {
+          if (added >= popularLimit) break;
+          const key = String(it.externalKey || it.externalId);
+          const titleNorm = norm(it.title || '');
+          if (!key || (titleNorm && known.has(titleNorm))) continue;
+          try {
+            const raw = await adapter.getTitle(key);
+            const title = await saveTarget(spec.source, raw);
+            if (title) {
+              known.add(norm(title.title));
+              known.add(norm(title.titleHans));
+              done.push(`${title.source}:${title.externalKey}`);
+              added += 1;
+            }
+          } catch (err) {
+            log(`✗ popular ${spec.source}:${key}：${err instanceof Error ? err.message : String(err)}`);
+          }
+        }
+        log(`熱門 discovery ${spec.source}：新增 ${added} 部`);
+      } catch (err) {
+        log(`popular ${spec.source} 失敗：${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+  }
+
   log(`完成：處理 ${done.length} 個目標（${done.join(', ') || '冇新增'}）`);
 }
 

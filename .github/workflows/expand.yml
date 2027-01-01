@@ -47,6 +47,8 @@ jobs:
         run: node scripts/process-title-requests.mjs
       - name: Discover classic / requested titles by keyword
         run: node scripts/sync-targets.mjs --keywords-file=src/data/discovery-keywords.json --limit-keywords=10 --chapters-per-title=2
+      - name: Discover new Tier1 sources (次元漫畫 / 動漫啦)
+        run: node scripts/sync-targets.mjs --popular=cycomic:1,dongmanla:1 --popular-limit=8 --chapters-per-title=2
       - name: Enqueue expansion jobs (crawl_job)
         run: |
           node scripts/crawl-queue.mjs --enqueue --source=manhuaren --limit=80
@@ -62,6 +64,11 @@ jobs:
         run: node scripts/crawl-pages.mjs --source=mangabz --top=12 --max=40 --concurrency=2
       - name: Crawl Manhuagui pages
         run: node scripts/crawl-pages.mjs --source=manhuagui --top=2 --max=5 --concurrency=1 --proxy=${{ vars.MANHUAGUI_PROXY || 'https://www-manhuagui-com.translate.goog/' }}
+      - name: Crawl Tier1 new sources pages
+        run: |
+          node scripts/crawl-pages.mjs --source=dm5 --top=4 --max=10 --concurrency=1
+          node scripts/crawl-pages.mjs --source=cycomic --top=4 --max=10 --concurrency=1
+          node scripts/crawl-pages.mjs --source=dongmanla --top=4 --max=10 --concurrency=1
       - name: Resolve crawl_job queue
         run: |
           node scripts/crawl-queue.mjs --resolve --source=manhuaren --status=done
@@ -71,6 +78,8 @@ jobs:
         run: npm run library && npm run index && npm run test:smoke
       - name: Upload changed L2 page lists to R2
         run: node scripts/upload-pages.mjs --source=copymanga,baozimh,manhuaren --changed --concurrency=8
+      - name: Warm hot chapter first images
+        run: node scripts/warm-hot.mjs --limit=20
       - name: Commit if changed
         id: commit
         run: |

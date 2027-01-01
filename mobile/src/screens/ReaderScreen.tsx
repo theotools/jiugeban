@@ -76,6 +76,10 @@ export default function ReaderScreen({ chapterId, initialPage = 1, onOpenChapter
   const [pageIndex, setPageIndex] = useState(Math.max(0, initialPage - 1));
   const [mode, setMode] = useState<'vertical' | 'single'>('vertical');
   const [bg, setBg] = useState<'dark' | 'sepia' | 'black'>('dark');
+  const [autoPlay, setAutoPlay] = useState(false);
+  const [autoSpeed, setAutoSpeed] = useState(1);
+  const [autoNext, setAutoNext] = useState(true);
+  const listRef = useRef<FlatList<string>>(null);
   const progressRef = useRef(onProgress);
   progressRef.current = onProgress;
 
@@ -112,6 +116,34 @@ export default function ReaderScreen({ chapterId, initialPage = 1, onOpenChapter
     const first = info.viewableItems[0];
     if (first && typeof first.index === 'number') setPageIndex(first.index);
   }).current;
+
+  useEffect(() => {
+    if (!reader || reader.pending) return;
+    const urls = offline ? pages : pages.map((p) => assetUrl(p));
+    for (let i = 1; i <= 2; i += 1) {
+      const next = urls[pageIndex + i];
+      if (next) void Image.prefetch(next).catch(() => {});
+    }
+  }, [reader, pages, pageIndex, offline]);
+
+  useEffect(() => {
+    if (!autoPlay || !reader || reader.pending || pages.length === 0) return;
+    const delay = Math.max(1200, Math.round(5000 / autoSpeed));
+    const timer = setTimeout(() => {
+      if (pageIndex < pages.length - 1) {
+        const next = pageIndex + 1;
+        setPageIndex(next);
+        if (mode === 'vertical') {
+          listRef.current?.scrollToIndex({ index: next, animated: true });
+        }
+      } else if (autoNext && reader.nextId) {
+        onOpenChapter(reader.nextId);
+      } else {
+        setAutoPlay(false);
+      }
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [autoPlay, autoSpeed, autoNext, pageIndex, pages.length, mode, reader, offline, onOpenChapter]);
 
   useEffect(() => {
     if (!reader || reader.pending || pages.length === 0) return;
@@ -229,6 +261,20 @@ export default function ReaderScreen({ chapterId, initialPage = 1, onOpenChapter
         </Pressable>
       </View>
 
+      {!reader.pending ? (
+        <View style={styles.autoBar}>
+          <Pressable onPress={() => setAutoPlay((v) => !v)} style={[styles.autoBtn, autoPlay && styles.autoBtnOn]}>
+            <Text style={styles.autoBtnText}>{autoPlay ? '⏸ 暫停自動' : '▶ 自動播放'}</Text>
+          </Pressable>
+          <Pressable onPress={() => setAutoSpeed((s) => (s >= 3 ? 0.5 : s === 0.5 ? 1 : s === 1 ? 1.5 : s === 1.5 ? 2 : 3))} style={styles.autoBtn}>
+            <Text style={styles.autoBtnText}>速度 {autoSpeed}x</Text>
+          </Pressable>
+          <Pressable onPress={() => setAutoNext((v) => !v)} style={[styles.autoBtn, autoNext && styles.autoBtnOn]}>
+            <Text style={styles.autoBtnText}>自動下一話：{autoNext ? '開' : '關'}</Text>
+          </Pressable>
+        </View>
+      ) : null}
+
       {mode === 'single' ? (
         <View style={[styles.singleWrap, { backgroundColor: bgColor }]}>
           <View style={styles.singleImageWrap}>
@@ -265,6 +311,7 @@ export default function ReaderScreen({ chapterId, initialPage = 1, onOpenChapter
         </View>
       ) : (
       <FlatList
+        ref={listRef}
         data={sourcePages}
         keyExtractor={(_, idx) => `${reader.chapterId}-${idx}`}
         initialScrollIndex={Math.max(0, Math.min(sourcePages.length - 1, initialPage - 1))}
@@ -379,6 +426,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   adultCircleText: { color: '#fff', fontSize: 18, fontWeight: '900' },
+  autoBar: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingHorizontal: 12, paddingVertical: 7, borderBottomWidth: 1, borderBottomColor: colors.line },
+  autoBtn: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
+  autoBtnOn: { backgroundColor: 'rgba(255,90,54,0.16)', borderColor: 'rgba(255,90,54,0.4)' },
+  autoBtnText: { color: colors.text, fontSize: 11, fontWeight: '700' },
   singleWrap: { flex: 1, alignItems: 'center', paddingTop: 10, paddingBottom: 20 },
   singleImageWrap: { flex: 1, justifyContent: 'center' },
   singleBar: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 10 },
