@@ -179,7 +179,20 @@ export async function listTrendingTitles(db: D1Database, limitRaw: unknown, offs
     .bind(...ids)
     .all<CatalogTitleRow>();
   const byId = new Map((res.results ?? []).map((r) => [r.id, mapCatalogTitle(r)]));
-  return ids.map((id) => byId.get(id)).filter((t): t is CatalogTitle => Boolean(t));
+  const out = ids.map((id) => byId.get(id)).filter((t): t is CatalogTitle => Boolean(t));
+  if (out.length < limit) {
+    // 少過 limit 時用熱門榜補齊，令飆升榜仍然有足夠推薦
+    const hot = await listCatalogTitles(db, { limit, offset: 0, sort: 'hot' });
+    const seen = new Set(out.map((t) => t.id));
+    for (const t of hot) {
+      if (out.length >= limit) break;
+      if (!seen.has(t.id)) {
+        out.push(t);
+        seen.add(t.id);
+      }
+    }
+  }
+  return out;
 }
 
 export interface CatalogChapter {
