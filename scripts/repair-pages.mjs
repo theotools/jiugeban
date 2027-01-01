@@ -117,12 +117,21 @@ async function main() {
   if (args['dry-run']) {
     console.log(`[repair] dry-run：${samples.length} samples，${failedIds.length} failed`);
   } else {
-    execFileSync(process.execPath, [WRANGLER, 'd1', 'execute', DB, LOCAL ? '--local' : '--remote', '--file', SQL_FILE], {
-      cwd: ROOT,
-      encoding: 'utf8',
-      maxBuffer: 16 * 1024 * 1024,
-      env: { ...process.env, WRANGLER_HIDE_BANNER: 'true' },
-    });
+    for (let attempt = 1; attempt <= 5; attempt += 1) {
+      try {
+        execFileSync(process.execPath, [WRANGLER, 'd1', 'execute', DB, LOCAL ? '--local' : '--remote', '--file', SQL_FILE], {
+          cwd: ROOT,
+          encoding: 'utf8',
+          maxBuffer: 16 * 1024 * 1024,
+          env: { ...process.env, WRANGLER_HIDE_BANNER: 'true' },
+        });
+        break;
+      } catch (err) {
+        const text = `${err?.stdout ?? ''}\n${err?.stderr ?? ''}\n${err?.message ?? ''}`;
+        if (attempt === 5 || !/long-running import|another import|timeout/i.test(text)) throw err;
+        await new Promise((r) => setTimeout(r, 8000 * attempt));
+      }
+    }
   }
   const summary = {};
   for (const [source, stat] of bySource.entries()) summary[source] = { ok: stat.ok, fail: stat.fail };

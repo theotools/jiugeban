@@ -38,23 +38,35 @@ const LIMIT = Number(args.limit ?? 200);
 
 const q = (v) => `'${String(v).replace(/'/g, "''")}'`;
 
+const sleepSync = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+
+function runWrangler(args) {
+  let lastErr;
+  for (let attempt = 1; attempt <= 5; attempt += 1) {
+    try {
+      return execFileSync(process.execPath, [WRANGLER, ...args], {
+        cwd: ROOT,
+        encoding: 'utf8',
+        maxBuffer: 64 * 1024 * 1024,
+        env: { ...process.env, WRANGLER_HIDE_BANNER: 'true' },
+      });
+    } catch (err) {
+      lastErr = err;
+      const text = `${err?.stdout ?? ''}\n${err?.stderr ?? ''}\n${err?.message ?? ''}`;
+      if (!/long-running import|another import|timeout/i.test(text) || attempt === 5) throw err;
+      sleepSync(8000 * attempt);
+    }
+  }
+  throw lastErr;
+}
+
 function d1(sql) {
   const base = ['d1', 'execute', DB, LOCAL ? '--local' : '--remote'];
   if (sql.startsWith('SELECT') || sql.startsWith('WITH')) {
-    const out = execFileSync(process.execPath, [WRANGLER, ...base, '--json', '--command', sql], {
-      cwd: ROOT,
-      encoding: 'utf8',
-      maxBuffer: 64 * 1024 * 1024,
-      env: { ...process.env, WRANGLER_HIDE_BANNER: 'true' },
-    });
+    const out = runWrangler([...base, '--json', '--command', sql]);
     return JSON.parse(out.slice(out.indexOf('[')));
   }
-  const r = execFileSync(process.execPath, [WRANGLER, ...base, '--file', SQL_FILE], {
-    cwd: ROOT,
-    encoding: 'utf8',
-    maxBuffer: 16 * 1024 * 1024,
-    env: { ...process.env, WRANGLER_HIDE_BANNER: 'true' },
-  });
+  const r = runWrangler([...base, '--file', SQL_FILE]);
   return [{ results: [], output: r }];
 }
 
