@@ -49,6 +49,10 @@ test('health + home + search', async ({ page, request }) => {
   await page.goto('/search?q=' + encodeURIComponent('鬼滅之刃'));
   await expect(page.locator('#results .card').first()).toBeVisible();
   await expect(page.locator('#searchStatus')).toContainText(/找到/);
+
+  await page.goto('/search?q=' + encodeURIComponent('火影忍者'));
+  await expect(page.locator('#results .card').first()).toContainText('火影忍者');
+  await expect(page.locator('#searchStatus')).toContainText(/找到/);
 });
 
 test('manga detail + reader', async ({ page, request }) => {

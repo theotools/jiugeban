@@ -41,6 +41,12 @@ jobs:
             exit 1
           fi
       - run: npm ci
+      - name: Install Playwright Chromium (Manhuagui)
+        run: npx playwright install --with-deps chromium
+      - name: Process user title requests (D1)
+        run: node scripts/process-title-requests.mjs
+      - name: Discover classic / requested titles by keyword
+        run: node scripts/sync-targets.mjs --keywords-file=src/data/discovery-keywords.json --limit-keywords=10 --chapters-per-title=2
       - name: Enqueue expansion jobs (crawl_job)
         run: |
           node scripts/crawl-queue.mjs --enqueue --source=manhuaren --limit=80
@@ -52,6 +58,10 @@ jobs:
         run: node scripts/crawl-pages.mjs --source=baozimh --top=6 --max=60 --concurrency=2
       - name: Crawl Komiic pages
         run: node scripts/crawl-pages.mjs --source=komiic --top=12 --max=60 --concurrency=2
+      - name: Crawl Mangabz pages
+        run: node scripts/crawl-pages.mjs --source=mangabz --top=12 --max=40 --concurrency=2
+      - name: Crawl Manhuagui pages
+        run: node scripts/crawl-pages.mjs --source=manhuagui --top=4 --max=20 --concurrency=1 --proxy=${{ vars.MANHUAGUI_PROXY || 'https://www-manhuagui-com.translate.goog/' }}
       - name: Resolve crawl_job queue
         run: |
           node scripts/crawl-queue.mjs --resolve --source=manhuaren --status=done

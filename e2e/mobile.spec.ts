@@ -55,6 +55,15 @@ test('Mobile catalog API：home / rank / search / detail / read（含 pending）
   const plansJson = (await plans.json()) as { ok: boolean; plans: { id: string }[] };
   expect(plansJson.plans.map((p) => p.id)).toEqual(['monthly', 'yearly', 'lifetime']);
 
+  const searchNaruto = await request.get('/api/mobile/search?q=' + encodeURIComponent('火影忍者'));
+  expect(searchNaruto.status()).toBe(200);
+  expect(((await searchNaruto.json()) as { titles: { title: string }[] }).titles.some((t) => t.title.includes('火影忍者'))).toBe(true);
+  const req = await request.post('/api/title-request', { data: { keyword: '火影忍者' } });
+  expect(req.status()).toBe(200);
+  expect(((await req.json()) as { ok: boolean }).ok).toBe(true);
+  const ext = await request.get('/api/search/external?q=');
+  expect(ext.status()).toBe(200);
+
   // 揀一部有可讀章節嘅作品測 detail + read
   let picked: { title: Title; chapterId: string } | null = null;
   for (const t of lib.titles) {

@@ -88,6 +88,24 @@ export async function searchTitles(q: string): Promise<Title[]> {
   return data.titles;
 }
 
+export interface ExternalSearchItem {
+  source: string;
+  externalKey: string;
+  title: string;
+  author: string;
+  cover: string;
+  statusLabel: string;
+}
+
+export async function searchExternal(q: string): Promise<ExternalSearchItem[]> {
+  const data = await api<{ items: ExternalSearchItem[] }>(`/api/search/external?q=${encodeURIComponent(q)}`);
+  return data.items;
+}
+
+export async function requestTitle(payload: { keyword?: string; source?: string; externalKey?: string }): Promise<void> {
+  await api('/api/title-request', { method: 'POST', body: payload });
+}
+
 export async function getTitleDetail(slug: string): Promise<TitleDetail> {
   return api<TitleDetail>(`/api/mobile/manga/${encodeURIComponent(slug)}`);
 }

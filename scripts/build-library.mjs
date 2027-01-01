@@ -88,6 +88,10 @@ function norm(s) {
   if (hit !== undefined) return hit;
   hit = toHans(raw)
     .toLowerCase()
+    .replace(/斉/g, '齐')
+    .replace(/髙/g, '高')
+    .replace(/﨑/g, '崎')
+    .replace(/嶋/g, '岛')
     .replace(/[^\p{L}\p{N}]+/gu, '');
   normCache.set(raw, hit);
   return hit;
