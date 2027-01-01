@@ -312,6 +312,7 @@ export default function ReaderScreen({ chapterId, initialPage = 1, onOpenChapter
       ) : (
       <FlatList
         ref={listRef}
+        onScrollBeginDrag={() => { if (autoPlay) setAutoPlay(false); }}
         data={sourcePages}
         keyExtractor={(_, idx) => `${reader.chapterId}-${idx}`}
         initialScrollIndex={Math.max(0, Math.min(sourcePages.length - 1, initialPage - 1))}
