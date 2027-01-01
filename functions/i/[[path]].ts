@@ -309,6 +309,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
         if (!/\/mkimg\.|\/picbed\/|\.(?:jpe?g|png|webp)(?:\?|$)/i.test(src)) continue;
         if (src.startsWith('//')) src = `https:${src}`;
         if (!/^https?:\/\//i.test(src)) src = `${CYCOMIC_HOME}${src.replace(/^\/+/, '')}`;
+        // mkimg host 對帶 UA/Referer 請求回 403；pic.tomoya.xyz 同一 path 正常
+        src = src.replace(/^https:\/\/mkimg\.kakeno\.xyz\//i, 'https://pic.tomoya.xyz/');
         if (!urls.includes(src)) urls.push(src);
       }
       if (urls.length === 0) throw new Error('cycomic images empty');

@@ -100,7 +100,7 @@ export function parseCycomicImages(html) {
     if (!src || /\/static\/|cover\/co\d+|logo|banner/i.test(src)) continue;
     if (!/\.(?:jpe?g|png|webp)(?:\?|$)/i.test(src)) continue;
     while (src.includes('&amp;')) src = src.replace(/&amp;/g, '&');
-    src = abs(src);
+    src = abs(src).replace(/^https:\/\/mkimg\.kakeno\.xyz\//i, 'https://pic.tomoya.xyz/');
     if (seen.has(src)) continue;
     seen.add(src);
     images.push({ url: src });
@@ -111,7 +111,7 @@ export function parseCycomicImages(html) {
     while ((m = re2.exec(chunk))) {
       let raw = m[1];
       while (raw.includes('&amp;')) raw = raw.replace(/&amp;/g, '&');
-      const u = abs(raw);
+      const u = abs(raw).replace(/^https:\/\/mkimg\.kakeno\.xyz\//i, 'https://pic.tomoya.xyz/');
       if (/\/static\/|cover\/co\d+/i.test(u) || seen.has(u)) continue;
       seen.add(u);
       images.push({ url: u });
