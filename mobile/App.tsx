@@ -3,7 +3,7 @@ import { ActivityIndicator, Pressable, SafeAreaView, StatusBar, StyleSheet, Text
 
 import AgeGateModal from './src/components/AgeGateModal';
 import BottomTab, { type TabKey } from './src/components/BottomTab';
-import { getMe, postProgress, syncState } from './src/api';
+import { getMe, postEvent, postProgress, syncState } from './src/api';
 import AccountScreen from './src/screens/AccountScreen';
 import CategoryScreen from './src/screens/CategoryScreen';
 import DetailScreen from './src/screens/DetailScreen';
@@ -137,10 +137,12 @@ export default function App() {
   }, []);
 
   const openDetail = useCallback((slug: string) => {
+    void postEvent('view', { slug });
     setStack((s) => [...s, { name: 'detail', slug }]);
   }, []);
 
   const openReader = useCallback((chapterId: string) => {
+    void postEvent('read', { chapterId });
     setStack((s) => [...s, { name: 'reader', chapterId }]);
   }, []);
 

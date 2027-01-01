@@ -60,6 +60,23 @@ function d1(sql) {
 
 async function main() {
   await mkdir(TMP_DIR, { recursive: true });
+  if (args.resolve) {
+    if (!SOURCE) {
+      console.error('--resolve requires --source=<source>');
+      process.exit(1);
+    }
+    const status = String(args.status ?? 'done');
+    if (!['done', 'failed', 'skipped'].includes(status)) {
+      console.error('--resolve status must be done|failed|skipped');
+      process.exit(1);
+    }
+    const err = String(args.error ?? '').slice(0, 300);
+    const sql = `UPDATE crawl_job SET status = ${q(status)}, finished_at = unixepoch(), error = ${q(err)} WHERE source = ${q(SOURCE)} AND status IN ('queued','running');`;
+    await writeFile(SQL_FILE, sql + '\n', 'utf8');
+    d1(sql);
+    console.log(`crawl_job: 已將 ${SOURCE} 的 queued/running 標記為 ${status}（${LOCAL ? 'local' : 'remote'}）`);
+    return;
+  }
   if (args.stats || (!args.enqueue && !args.next)) {
     const res = d1('SELECT status, COUNT(*) AS count FROM crawl_job GROUP BY status ORDER BY status');
     const rows = res?.[0]?.results ?? [];

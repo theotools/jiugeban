@@ -51,6 +51,10 @@ export const onRequestGet: PagesFunction<AppEnv> = async ({ request, env }) =>
     const crawlJobs = await db
       .prepare('SELECT status, COUNT(*) AS count FROM crawl_job GROUP BY status')
       .all<{ status: string; count: number }>();
+    const sourceHealth = await db
+      .prepare('SELECT source, last_ok_at, last_fail_at, success_count, fail_count, last_error, updated_at FROM source_health ORDER BY source')
+      .all()
+      .catch(() => ({ results: [] }));
     return jsonResponse({
       ok: true,
       titles: res.results ?? [],
@@ -58,6 +62,7 @@ export const onRequestGet: PagesFunction<AppEnv> = async ({ request, env }) =>
       audit: audit.results ?? [],
       crawlRuns: crawlRuns.results ?? [],
       crawlJobs: crawlJobs.results ?? [],
+      sourceHealth: sourceHealth.results ?? [],
     });
   });
 

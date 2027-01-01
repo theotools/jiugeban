@@ -1,0 +1,85 @@
+name: Repair pages & source health
+
+# 每 2 小時：refresh signed page list 源（Manhuaren／Mangabz／Manhuagui），預熱熱門圖，探測 production /i/ 健康寫入 D1。
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repair-pages
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check required secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID repo secret."
+            exit 1
+          fi
+      - run: npm ci
+      - name: Install Playwright Chromium (Manhuagui refresh)
+        run: npx playwright install --with-deps chromium
+      - name: Refresh Manhuaren signed page lists
+        run: node scripts/crawl-pages.mjs --source=manhuaren --refresh --existing --top=24 --max=80 --concurrency=2
+      - name: Refresh Mangabz page lists
+        run: node scripts/crawl-pages.mjs --source=mangabz --refresh --existing --top=40 --concurrency=1
+      - name: Refresh Manhuagui signed page lists
+        run: node scripts/crawl-pages.mjs --source=manhuagui --refresh --existing --top=12 --proxy=${{ vars.MANHUAGUI_PROXY || 'https://www-manhuagui-com.translate.goog/' }} --concurrency=1
+      - name: Merge + search index + smoke test
+        run: npm run library && npm run index && npm run test:smoke
+      - name: Upload changed L2 page lists to R2
+        run: node scripts/upload-pages.mjs --source=copymanga,baozimh,manhuaren --changed --concurrency=8
+      - name: Commit if changed
+        id: commit
+        run: |
+          git config user.name "jiugeban-repair-bot"
+          git config user.email "sync@jiugeban.com"
+          git add src/data/generated/sources src/data/generated/library.json
+          if git diff --cached --quiet; then
+            echo "No library changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore(repair): refresh signed page lists [skip ci]"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Warm hot chapter first images
+        run: node scripts/warm-hot.mjs --limit=12
+      - name: Health probe production /i/ and update D1
+        run: node scripts/repair-pages.mjs --limit=24
+      - name: Notify Telegram on failure
+        if: failure()
+        run: node scripts/notify.mjs "⚠️ 九格半 repair 失敗：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+  deploy:
+    needs: repair
+    if: needs.repair.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.repair.outputs.sha }}
+    secrets: inherit

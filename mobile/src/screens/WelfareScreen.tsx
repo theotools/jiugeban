@@ -100,6 +100,23 @@ export default function WelfareScreen({ state, onUpdateState }: Props) {
           <Text style={styles.taskTitle}>閱讀領獎</Text>
           <Text style={styles.taskSub}>已讀 {state.daily.rewardedChapters.length} 章 · 每章 +5 金幣</Text>
         </View>
+        <Pressable
+          onPress={() => {
+            if (state.daily.coins < 100) {
+              Alert.alert('金幣不足', '需要 100 金幣兌換 1 張免廣告券。');
+              return;
+            }
+            onUpdateState({
+              ...state,
+              daily: { ...state.daily, coins: state.daily.coins - 100, tickets: state.daily.tickets + 1 },
+            });
+            Alert.alert('兌換成功', '已用 100 金幣兌換 1 張免廣告券。');
+          }}
+          style={[styles.taskCard, styles.taskSoft, state.daily.coins < 100 && styles.disabled]}
+        >
+          <Text style={styles.taskTitle}>金幣商店</Text>
+          <Text style={styles.taskSub}>100 金幣 → 免廣告券 ×1</Text>
+        </Pressable>
         <View style={[styles.taskCard, styles.taskSoft]}>
           <Text style={styles.taskTitle}>邀請好友</Text>
           <Text style={styles.taskSub}>即將推出</Text>

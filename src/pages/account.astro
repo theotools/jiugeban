@@ -54,6 +54,29 @@ import AccountBar from '../components/AccountBar.astro';
       <p class="account-hint">「合併」會保留雲端與本機兩邊的書架／進度（以較新時間為準）；「立即上傳」會以目前裝置狀態覆寫雲端，適合確定這邊是最新版本時使用。</p>
     </section>
 
+    <section class="account-card" id="plusPlans" data-logged-in-only hidden>
+      <h2 class="section-title">9½ Plus 會員</h2>
+      <p class="account-hint">全免廣告、高清閱讀、離線下載、跨裝置同步、18+ 專區；付款經 Stripe 安全處理，開通後即時生效。</p>
+      <div class="account-benefits" style="margin-top:12px">
+        <article>
+          <b>月費 HK$28</b>
+          <span>隨時取消，適合試用</span>
+          <button class="btn btn-soft" type="button" data-checkout-plan="monthly">開通月費</button>
+        </article>
+        <article>
+          <b>年費 HK$228</b>
+          <span>平均每月 HK$19，最抵玩</span>
+          <button class="btn btn-primary" type="button" data-checkout-plan="yearly">開通年費</button>
+        </article>
+        <article>
+          <b>永久 HK$498</b>
+          <span>一次付款，永久 Plus</span>
+          <button class="btn btn-ghost" type="button" data-checkout-plan="lifetime">開通永久</button>
+        </article>
+      </div>
+      <p class="account-hint" id="plusCheckoutMsg" role="status"></p>
+    </section>
+
     <section class="section" aria-labelledby="whyTitle">
       <div class="section-head">
         <div>
@@ -165,6 +188,36 @@ import AccountBar from '../components/AccountBar.astro';
     setMode('login');
     await refreshAccount(false);
   });
+
+  const checkoutMsg = document.getElementById('plusCheckoutMsg');
+  document.querySelectorAll<HTMLButtonElement>('[data-checkout-plan]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const plan = btn.dataset.checkoutPlan || 'monthly';
+      btn.disabled = true;
+      if (checkoutMsg) checkoutMsg.textContent = '正在建立付款頁…';
+      try {
+        const res = await fetch('/api/billing/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ plan }),
+        });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; url?: string; error?: string; message?: string };
+        if (res.ok && data.ok && data.url) {
+          window.location.href = data.url;
+          return;
+        }
+        if (checkoutMsg) checkoutMsg.textContent = data.message || data.error || `付款未設定（HTTP ${res.status}）`;
+      } catch (err) {
+        if (checkoutMsg) checkoutMsg.textContent = err instanceof Error ? err.message : '建立付款頁失敗';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+  const checkoutState = new URLSearchParams(location.search).get('checkout');
+  if (checkoutState === 'success' && checkoutMsg) checkoutMsg.textContent = '付款完成，Plus 權益會即時開通（如未即時顯示請重新整理）。';
+  if (checkoutState === 'cancel' && checkoutMsg) checkoutMsg.textContent = '已取消付款。';
 
   setMode('login');
   // Base 的 initAccount 會同步更新 UI；這裡再 refresh 一次確保表單狀態正確

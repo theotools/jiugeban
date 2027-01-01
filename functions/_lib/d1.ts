@@ -10,6 +10,9 @@ export interface AppEnv {
   ADMIN_TOKEN?: string;
   CF_ZONE_ID?: string;
   CF_API_TOKEN?: string;
+  STRIPE_SECRET_KEY?: string;
+  STRIPE_WEBHOOK_SECRET?: string;
+  PUBLIC_SITE?: string;
 }
 
 export interface TitleStateRow {

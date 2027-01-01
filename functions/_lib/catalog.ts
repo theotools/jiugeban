@@ -154,6 +154,34 @@ export async function listCatalogTitles(
   return (res.results ?? []).map(mapCatalogTitle);
 }
 
+export async function listTrendingTitles(db: D1Database, limitRaw: unknown, offsetRaw?: unknown): Promise<CatalogTitle[]> {
+  const limit = clampLimit(limitRaw, 50, 60);
+  const offsetRawN = Number(offsetRaw ?? 0);
+  const offset = Number.isFinite(offsetRawN) && offsetRawN > 0 ? Math.floor(offsetRawN) : 0;
+  let ids: string[] = [];
+  try {
+    const ev = await db
+      .prepare(
+        `SELECT title_id, COUNT(*) AS score FROM title_event
+         WHERE created_at >= unixepoch() - 7 * 86400 AND title_id != ''
+         GROUP BY title_id ORDER BY score DESC, MAX(created_at) DESC LIMIT ? OFFSET ?`,
+      )
+      .bind(limit, offset)
+      .all<{ title_id: string }>();
+    ids = (ev.results ?? []).map((r) => r.title_id);
+  } catch {
+    ids = [];
+  }
+  if (ids.length === 0) return listCatalogTitles(db, { limit, offset, sort: 'hot' });
+  const placeholders = ids.map(() => '?').join(', ');
+  const res = await db
+    .prepare(`${SELECT_TITLE} AND t.id IN (${placeholders})`)
+    .bind(...ids)
+    .all<CatalogTitleRow>();
+  const byId = new Map((res.results ?? []).map((r) => [r.id, mapCatalogTitle(r)]));
+  return ids.map((id) => byId.get(id)).filter((t): t is CatalogTitle => Boolean(t));
+}
+
 export interface CatalogChapter {
   id: string;
   canonicalId: string;

@@ -20,8 +20,9 @@ interface Props {
   adultOk: boolean;
 }
 
-const SORTS: { key: 'hot' | 'updated' | 'readable'; label: string; sub: string }[] = [
+const SORTS: { key: 'hot' | 'updated' | 'readable' | 'trending'; label: string; sub: string }[] = [
   { key: 'hot', label: '人氣榜', sub: '按九格半收錄熱度排序' },
+  { key: 'trending', label: '飆升榜', sub: '按過去 7 日真實閱讀／點擊變化（冇數據時回退人氣）' },
   { key: 'updated', label: '更新榜', sub: '最近有更新／新收錄作品' },
   { key: 'readable', label: '可讀榜', sub: '站內已整理章節最多' },
 ];
@@ -29,7 +30,7 @@ const SORTS: { key: 'hot' | 'updated' | 'readable'; label: string; sub: string }
 export default function RankScreen({ onOpen, adultOk }: Props) {
   const { width } = useWindowDimensions();
   const cardW = Math.floor((width - 32 - 16) / 3);
-  const [sort, setSort] = useState<'hot' | 'updated' | 'readable'>('hot');
+  const [sort, setSort] = useState<'hot' | 'updated' | 'readable' | 'trending'>('hot');
   const [items, setItems] = useState<Title[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);

@@ -45,6 +45,16 @@ test('Mobile catalog API：home / rank / search / detail / read（含 pending）
   expect(browse.status()).toBe(200);
   expect(((await browse.json()) as { titles: unknown[] }).titles.length).toBeGreaterThan(0);
 
+  const ev = await request.post('/api/events', { data: { event: 'view', slug: 'copy-yiquanchaoren' } });
+  expect(ev.status()).toBe(200);
+  const trending = await request.get('/api/mobile/rank?sort=trending&limit=3');
+  expect(trending.status()).toBe(200);
+  expect(((await trending.json()) as { titles: unknown[] }).titles.length).toBe(3);
+  const plans = await request.get('/api/billing/plans');
+  expect(plans.status()).toBe(200);
+  const plansJson = (await plans.json()) as { ok: boolean; plans: { id: string }[] };
+  expect(plansJson.plans.map((p) => p.id)).toEqual(['monthly', 'yearly', 'lifetime']);
+
   // 揀一部有可讀章節嘅作品測 detail + read
   let picked: { title: Title; chapterId: string } | null = null;
   for (const t of lib.titles) {

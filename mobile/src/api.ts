@@ -54,9 +54,13 @@ export async function getHome(limit = 60): Promise<Title[]> {
   return data.titles;
 }
 
-export async function getRank(limit = 50, sort: 'hot' | 'updated' | 'readable' = 'hot'): Promise<Title[]> {
+export async function getRank(limit = 50, sort: 'hot' | 'updated' | 'readable' | 'trending' = 'hot'): Promise<Title[]> {
   const data = await api<{ titles: Title[] }>(`/api/mobile/rank?limit=${limit}&sort=${encodeURIComponent(sort)}`);
   return data.titles;
+}
+
+export async function postEvent(event: 'view' | 'read' | 'shelf' | 'search', payload: { titleId?: string; slug?: string; chapterId?: string }): Promise<void> {
+  await api('/api/events', { method: 'POST', body: { event, ...payload } }).catch(() => {});
 }
 
 export async function getUpdates(limit = 50): Promise<Title[]> {

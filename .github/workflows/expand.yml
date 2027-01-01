@@ -1,0 +1,89 @@
+name: Expand L2 coverage
+
+# 每日：將 L1 章節排入 crawl_job、批量補抓 Manhuaren／Baozimh／Komiic page list，再 commit + deploy。
+on:
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: expand-l2
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check required secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID repo secret."
+            exit 1
+          fi
+      - run: npm ci
+      - name: Enqueue expansion jobs (crawl_job)
+        run: |
+          node scripts/crawl-queue.mjs --enqueue --source=manhuaren --limit=80
+          node scripts/crawl-queue.mjs --enqueue --source=baozimh --limit=60
+          node scripts/crawl-queue.mjs --enqueue --source=komiic --limit=60
+      - name: Crawl Manhuaren pages
+        run: node scripts/crawl-pages.mjs --source=manhuaren --top=10 --max=80 --concurrency=2
+      - name: Crawl Baozimh pages
+        run: node scripts/crawl-pages.mjs --source=baozimh --top=6 --max=60 --concurrency=2
+      - name: Crawl Komiic pages
+        run: node scripts/crawl-pages.mjs --source=komiic --top=12 --max=60 --concurrency=2
+      - name: Resolve crawl_job queue
+        run: |
+          node scripts/crawl-queue.mjs --resolve --source=manhuaren --status=done
+          node scripts/crawl-queue.mjs --resolve --source=baozimh --status=done
+          node scripts/crawl-queue.mjs --resolve --source=komiic --status=done
+      - name: Merge + search index + smoke test
+        run: npm run library && npm run index && npm run test:smoke
+      - name: Upload changed L2 page lists to R2
+        run: node scripts/upload-pages.mjs --source=copymanga,baozimh,manhuaren --changed --concurrency=8
+      - name: Commit if changed
+        id: commit
+        run: |
+          git config user.name "jiugeban-expand-bot"
+          git config user.email "sync@jiugeban.com"
+          git add src/data/generated/sources src/data/generated/library.json
+          if git diff --cached --quiet; then
+            echo "No library changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore(expand): grow L2 page coverage [skip ci]"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Notify Telegram on failure
+        if: failure()
+        run: node scripts/notify.mjs "⚠️ 九格半 expand 失敗：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+  deploy:
+    needs: expand
+    if: needs.expand.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.expand.outputs.sha }}
+    secrets: inherit

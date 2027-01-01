@@ -294,9 +294,10 @@ export default function AccountScreen({ token, user, state, onAuth, onLogout, on
         <Text style={styles.hint}>
           {user.plus?.active ? `${formatPlus(user)} · 特權已生效` : '免費版 · 可升級 Plus 享無廣告、高清、離線與跨裝置權益（付款即將開放）。'}
         </Text>
+        <Text style={styles.bullet}>· 月費 HK$28 ｜ 年費 HK$228 ｜ 永久 HK$498</Text>
         <Text style={styles.bullet}>· 無廣告閱讀（章節內不插廣告）</Text>
         <Text style={styles.bullet}>· 高清圖片／優先整理熱門章節</Text>
-        <Text style={styles.bullet}>· 跨裝置同步與更多主題</Text>
+        <Text style={styles.bullet}>· 跨裝置同步與更多主題；可於網頁版 /account 開通</Text>
       </View>
 
       <View style={styles.card}>

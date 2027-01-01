@@ -16,6 +16,8 @@ export async function mergeExistingSource(outFile, titles) {
   }
   const oldTitles = Array.isArray(old?.titles) ? old.titles : [];
   if (oldTitles.length === 0) return titles;
+  // 來源今次 discovery 完全失敗（0 部）時，保留舊檔全部作品，避免一次 transient 失敗洗走 source
+  if (titles.length === 0) return oldTitles;
 
   /** @type {Map<string, any>} */
   const oldChapterById = new Map();
