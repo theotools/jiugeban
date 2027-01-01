@@ -99,6 +99,7 @@ export function parseCycomicImages(html) {
     let src = m[0].match(/\bdata-src="([^"]+)"/i)?.[1] || m[0].match(/\bsrc="([^"]+)"/i)?.[1] || '';
     if (!src || /\/static\/|cover\/co\d+|logo|banner/i.test(src)) continue;
     if (!/\.(?:jpe?g|png|webp)(?:\?|$)/i.test(src)) continue;
+    while (src.includes('&amp;')) src = src.replace(/&amp;/g, '&');
     src = abs(src);
     if (seen.has(src)) continue;
     seen.add(src);
@@ -108,7 +109,9 @@ export function parseCycomicImages(html) {
     // regex fallback
     const re2 = /(?:data-src|src)="([^"]+\.(?:jpe?g|png|webp)(?:\?[^"]*)?)"/gi;
     while ((m = re2.exec(chunk))) {
-      const u = abs(m[1]);
+      let raw = m[1];
+      while (raw.includes('&amp;')) raw = raw.replace(/&amp;/g, '&');
+      const u = abs(raw);
       if (/\/static\/|cover\/co\d+/i.test(u) || seen.has(u)) continue;
       seen.add(u);
       images.push({ url: u });

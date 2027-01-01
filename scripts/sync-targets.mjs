@@ -176,7 +176,7 @@ async function fetchSamplePages(source, raw, title) {
   let ok = 0;
   for (const ch of targets) {
     const chapterOut = title.chapters.find((c) => c.sourceChapterId === String(ch.sourceChapterId));
-    if (!chapterOut || chapterOut.pages?.length) {
+    if (!chapterOut || (chapterOut.pages?.length && chapterOut.pages.every((p) => !String(p?.url ?? '').includes('&amp;')))) {
       ok += 1;
       continue;
     }
@@ -219,7 +219,7 @@ async function saveTarget(source, rawTitle) {
     for (const ch of title.chapters) {
       const cached = oldChById.get(ch.sourceChapterId);
       if (cached?.pages?.length) {
-        ch.pages = cached.pages;
+        ch.pages = cached.pages.map((p) => ({ ...p, url: String(p?.url ?? '').replace(/&amp;/g, '&') }));
         ch.expiresAt = cached.expiresAt ?? null;
       }
     }

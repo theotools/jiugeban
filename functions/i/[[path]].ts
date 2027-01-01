@@ -32,6 +32,8 @@ const BAOZI_API = 'https://api-get-v3.mgsearcher.com';
 const MANGABZ_HOME = 'https://mangabz.com/';
 const EIGHTCOMIC_READER = 'https://articles.onemoreplace.tw/';
 const MANHUAGUI_HOME = 'https://www.manhuagui.com/';
+const CYCOMIC_HOME = 'https://2cycomic.com/';
+const cycomicPagesCache = new Map<string, { urls: string[]; at: number }>();
 const MAX_BYTES = 15 * 1024 * 1024;
 const CACHE_OK = 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400';
 // R2 物件 7 日 lifecycle 喺 bucket 設定；cache header 七日。
@@ -283,10 +285,35 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
       throw new Error('dm5 page list missing in D1');
     };
   } else if (source === 'cycomic') {
-    imgReferer = 'https://2cycomic.com/';
+    imgReferer = CYCOMIC_HOME;
     if (!/^\d{1,12}$/.test(comicId) || !/^\d{1,12}$/.test(chapterId)) return textResponse('Bad id', 400);
     resolvePages = async () => {
-      throw new Error('cycomic page list missing in D1');
+      const cacheKey = `${comicId}:${chapterId}`;
+      const cached = cycomicPagesCache.get(cacheKey);
+      if (cached && Date.now() - cached.at < 30000) return cached.urls;
+      const url = `${CYCOMIC_HOME}chapter/${comicId}/${chapterId}.html`;
+      const res = await fetchWithTimeout(url, {
+        headers: { 'User-Agent': UA, Accept: 'text/html,*/*', 'Accept-Language': 'zh-CN,zh;q=0.9', Referer: `${CYCOMIC_HOME}book/${comicId}/` },
+      });
+      if (!res.ok) throw new Error(`cycomic chapter ${res.status}`);
+      const html = await res.text();
+      const chunk = html.match(/id="img-box"([\s\S]*?)(?:id="js_footMenu"|class="read-footer|<\/body>)/i)?.[1] ?? html;
+      const urls: string[] = [];
+      const re = /<img\b[^>]*>/gi;
+      let m: RegExpExecArray | null;
+      while ((m = re.exec(chunk))) {
+        let src = m[0].match(/\bdata-km-pace-url="([^"]+)"/i)?.[1] || m[0].match(/\bdata-src="([^"]+)"/i)?.[1] || m[0].match(/\bsrc="([^"]+)"/i)?.[1] || '';
+        if (!src) continue;
+        while (src.includes('&amp;')) src = src.replace(/&amp;/g, '&');
+        if (/\/static\/|cover\/co\d+|logo|banner/i.test(src)) continue;
+        if (!/\/mkimg\.|\/picbed\/|\.(?:jpe?g|png|webp)(?:\?|$)/i.test(src)) continue;
+        if (src.startsWith('//')) src = `https:${src}`;
+        if (!/^https?:\/\//i.test(src)) src = `${CYCOMIC_HOME}${src.replace(/^\/+/, '')}`;
+        if (!urls.includes(src)) urls.push(src);
+      }
+      if (urls.length === 0) throw new Error('cycomic images empty');
+      cycomicPagesCache.set(cacheKey, { urls, at: Date.now() });
+      return urls;
     };
   } else if (source === 'dongmanla') {
     imgReferer = 'https://www.dongman.la/';
@@ -329,7 +356,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
   //    copymanga / baozimh / manhuaren 先讀 R2 預先上傳嘅 page list；
   //    （copymanga Worker 直接 fetch 漫畫站會收到 "error" 5 bytes；manhuaren 要簽名；baozimh 可直接解碼但讀 R2 更快）
   async function readD1PageUrls(): Promise<string[] | undefined> {
-    if (!env.DB || source === 'zaimanhua') return undefined;
+    if (!env.DB || source === 'zaimanhua' || source === 'cycomic') return undefined;
     try {
       const row = await env.DB.prepare(
         `SELECT pages_json FROM chapter
