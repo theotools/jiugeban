@@ -41,6 +41,8 @@ const desc = description.replace(/\s+/g, ' ').trim().slice(0, 160);
     <script is:inline>
       try {
         if (localStorage.getItem('jgb_lang') === 'cn') document.documentElement.dataset.lang = 'cn';
+        var age = localStorage.getItem('jgb_age');
+        document.documentElement.dataset.age = age === 'ok' || age === 'no' ? age : '';
       } catch (e) {}
     </script>
     <title>{pageTitle}</title>
@@ -72,14 +74,28 @@ const desc = description.replace(/\s+/g, ' ').trim().slice(0, 160);
     </main>
     {!reader && <Footer />}
     {!reader && <MobileDock />}
+    <div class="age-gate-modal" id="ageGateModal" hidden role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+      <div class="age-gate-card">
+        <div class="age-gate-badge">18+</div>
+        <h2 id="ageGateTitle">成人內容確認</h2>
+        <p>以下作品含 18 禁／成人內容。請確認你已年滿 18 歲。</p>
+        <div class="age-gate-actions">
+          <button class="btn btn-primary" type="button" id="ageGateConfirm">我已滿 18 歲</button>
+          <button class="btn btn-ghost" type="button" id="ageGateUnder">未滿 18 歲</button>
+        </div>
+        <span class="age-gate-hint">確認後會記住於此裝置，可在「我的」設定重新驗證。</span>
+      </div>
+    </div>
     <script>
       import { initLang } from '../lib/zh';
       import { initBookButtons, initToast } from '../lib/store';
       import { initAccount } from '../lib/account';
+      import { initAgeGate } from '../lib/age';
       initLang();
       initBookButtons();
       initToast();
       initAccount();
+      initAgeGate();
 
       // Header search：已有 ?q= 時預填
       const headerQ = document.getElementById('headerQ') as HTMLInputElement | null;

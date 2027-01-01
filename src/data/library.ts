@@ -171,6 +171,7 @@ export function searchRows(): SearchRow[] {
     t.latestChapter ?? '',
     `${t.externalKey} ${t.slug} ${t.id}`,
     internalChapterCount(t),
+    t.ageRating ?? 'general',
   ]);
 }
 

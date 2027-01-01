@@ -36,6 +36,7 @@ export interface Title {
   readableCount: number;
   chapterCount: number;
   lines: { source: string; sourceName: string }[];
+  ageRating: 'general' | 'r15' | 'r18';
 }
 
 export interface Chapter {
@@ -67,6 +68,7 @@ export interface ReaderData {
   chapterTitle: string;
   chapterTitleHans: string;
   ord: number;
+  ageRating?: 'general' | 'r15' | 'r18';
   pages: string[];
   total?: number;
   prevId?: string | null;

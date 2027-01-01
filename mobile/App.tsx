@@ -1,22 +1,28 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, SafeAreaView, StatusBar, StyleSheet, Text, View } from 'react-native';
 
+import AgeGateModal from './src/components/AgeGateModal';
 import BottomTab, { type TabKey } from './src/components/BottomTab';
 import { getMe, postProgress, syncState } from './src/api';
 import AccountScreen from './src/screens/AccountScreen';
+import CategoryScreen from './src/screens/CategoryScreen';
 import DetailScreen from './src/screens/DetailScreen';
+import FollowScreen from './src/screens/FollowScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import RankScreen from './src/screens/RankScreen';
 import ReaderScreen from './src/screens/ReaderScreen';
 import SearchScreen from './src/screens/SearchScreen';
-import ShelfScreen from './src/screens/ShelfScreen';
+import UpdatesScreen from './src/screens/UpdatesScreen';
+import WelfareScreen from './src/screens/WelfareScreen';
 import {
   emptyState,
+  loadAgeConsent,
   loadCachedUser,
   loadGuestState,
   loadRev,
   loadState,
   loadToken,
+  saveAgeConsent,
   saveCachedUser,
   saveRev,
   saveState,
@@ -25,7 +31,13 @@ import {
 import { colors } from './src/theme';
 import type { AccountUser, BookEntry, HistoryEntry, MobileState } from './src/types';
 
-type Route = { name: 'tabs' } | { name: 'detail'; slug: string } | { name: 'reader'; chapterId: string };
+type Route =
+  | { name: 'tabs' }
+  | { name: 'detail'; slug: string }
+  | { name: 'reader'; chapterId: string }
+  | { name: 'search' }
+  | { name: 'rank' }
+  | { name: 'category'; tag?: string };
 
 export default function App() {
   const [ready, setReady] = useState(false);
@@ -34,11 +46,15 @@ export default function App() {
   const [token, setToken] = useState<string | null>(null);
   const [user, setUser] = useState<AccountUser | null>(null);
   const [state, setState] = useState<MobileState>(emptyState());
+  const [ageConsent, setAgeConsent] = useState<'ok' | 'no' | ''>('');
+  const [ageGateVisible, setAgeGateVisible] = useState(false);
 
   const tokenRef = useRef<string | null>(null);
   const stateRef = useRef<MobileState>(emptyState());
   const stateRev = useRef(0);
   const syncTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const ageConsentRef = useRef<'ok' | 'no' | ''>('');
+  const pendingAdultAction = useRef<(() => void) | null>(null);
 
   const flushState = useCallback((next: MobileState, push = true) => {
     stateRef.current = next;
@@ -72,15 +88,18 @@ export default function App() {
 
   useEffect(() => {
     (async () => {
-      const [savedState, savedToken, cachedUser, savedRev] = await Promise.all([
+      const [savedState, savedToken, cachedUser, savedRev, savedAge] = await Promise.all([
         loadState(),
         loadToken(),
         loadCachedUser(),
         loadRev(),
+        loadAgeConsent(),
       ]);
       stateRev.current = savedRev;
       stateRef.current = savedState;
       setState(savedState);
+      ageConsentRef.current = savedAge;
+      setAgeConsent(savedAge);
       if (savedToken) {
         tokenRef.current = savedToken;
         setToken(savedToken);
@@ -125,8 +144,47 @@ export default function App() {
     setStack((s) => [...s, { name: 'reader', chapterId }]);
   }, []);
 
+  const openSearch = useCallback(() => setStack((s) => [...s, { name: 'search' }]), []);
+  const openRank = useCallback(() => setStack((s) => [...s, { name: 'rank' }]), []);
+  const openCategory = useCallback((tag?: string) => setStack((s) => [...s, { name: 'category', tag }]), []);
+
   const goBack = useCallback(() => {
     setStack((s) => (s.length > 1 ? s.slice(0, -1) : s));
+  }, []);
+
+  const requireAdult = useCallback((action: () => void) => {
+    if (ageConsentRef.current === 'ok') {
+      action();
+      return;
+    }
+    pendingAdultAction.current = action;
+    setAgeGateVisible(true);
+  }, []);
+
+  const confirmAge = useCallback(() => {
+    ageConsentRef.current = 'ok';
+    setAgeConsent('ok');
+    void saveAgeConsent('ok');
+    setAgeGateVisible(false);
+    const action = pendingAdultAction.current;
+    pendingAdultAction.current = null;
+    if (action) action();
+  }, []);
+
+  const underAge = useCallback(() => {
+    ageConsentRef.current = 'no';
+    setAgeConsent('no');
+    void saveAgeConsent('no');
+    setAgeGateVisible(false);
+    pendingAdultAction.current = null;
+  }, []);
+
+  const reverifyAge = useCallback(() => {
+    ageConsentRef.current = '';
+    setAgeConsent('');
+    void saveAgeConsent('');
+    pendingAdultAction.current = null;
+    setAgeGateVisible(true);
   }, []);
 
   const toggleBook = useCallback(
@@ -134,7 +192,7 @@ export default function App() {
       const books = stateRef.current.books;
       const exists = books.some((b) => b.id === entry.id);
       const nextBooks = exists
-        ? books.filter((b) => b.id !== entry.id)
+        ? books.map((b) => (b.id === entry.id ? { ...entry, at: Date.now() } : b))
         : [{ ...entry, at: Date.now() }, ...books].slice(0, 200);
       flushState({ ...stateRef.current, books: nextBooks }, true);
     },
@@ -226,6 +284,17 @@ export default function App() {
   }
 
   const route = stack[stack.length - 1]!;
+  const adultOk = ageConsent === 'ok';
+  const routeTitle =
+    route.name === 'detail'
+      ? '作品詳情'
+      : route.name === 'reader'
+        ? '閱讀'
+        : route.name === 'search'
+          ? '搜尋'
+          : route.name === 'rank'
+            ? '排行榜'
+            : '分類題材';
 
   return (
     <SafeAreaView style={styles.root}>
@@ -233,20 +302,31 @@ export default function App() {
       {route.name === 'tabs' ? (
         <View style={styles.flex}>
           <View style={styles.flex}>
-            {tab === 'home' ? <HomeScreen onOpen={openDetail} /> : null}
-            {tab === 'rank' ? <RankScreen onOpen={openDetail} /> : null}
-            {tab === 'search' ? <SearchScreen onOpen={openDetail} /> : null}
-            {tab === 'shelf' ? (
-              <ShelfScreen
+            {tab === 'home' ? (
+              <HomeScreen
+                onOpen={openDetail}
+                onOpenSearch={openSearch}
+                onOpenRank={openRank}
+                onOpenCategory={() => openCategory()}
+                adultOk={adultOk}
+                plusActive={Boolean(user?.plus?.active)}
+              />
+            ) : null}
+            {tab === 'follow' ? (
+              <FollowScreen
                 state={state}
                 onOpenTitle={openDetail}
                 onOpenChapter={openReader}
                 onRemoveBook={removeBook}
                 onClearHistory={clearHistory}
-                onUpdateState={(next) => flushState(next, true)}
                 onBrowse={() => setTab('home')}
+                onOpenWelfare={() => setTab('welfare')}
               />
             ) : null}
+            {tab === 'welfare' ? (
+              <WelfareScreen state={state} onUpdateState={(next) => flushState(next, true)} />
+            ) : null}
+            {tab === 'updates' ? <UpdatesScreen onOpen={openDetail} state={state} adultOk={adultOk} /> : null}
             {tab === 'account' ? (
               <AccountScreen
                 token={token}
@@ -255,6 +335,8 @@ export default function App() {
                 onAuth={(t, u, s, rev) => void onAuth(t, u, s, rev)}
                 onLogout={onLogout}
                 onStateApplied={onStateApplied}
+                ageConsent={ageConsent}
+                onReverifyAge={reverifyAge}
               />
             ) : null}
           </View>
@@ -266,22 +348,38 @@ export default function App() {
             <Pressable onPress={goBack} hitSlop={10} style={styles.backBtn}>
               <Text style={styles.backText}>‹ 返回</Text>
             </Pressable>
-            <Text style={styles.topTitle}>{route.name === 'detail' ? '作品詳情' : '閱讀'}</Text>
+            <Text style={styles.topTitle}>{routeTitle}</Text>
             <View style={styles.topSpacer} />
           </View>
           {route.name === 'detail' ? (
-            <DetailScreen slug={route.slug} state={state} onOpenChapter={openReader} onToggleBook={toggleBook} />
-          ) : (
+            <DetailScreen
+              slug={route.slug}
+              state={state}
+              onOpenChapter={openReader}
+              onToggleBook={toggleBook}
+              adultOk={adultOk}
+              requireAdult={requireAdult}
+            />
+          ) : route.name === 'reader' ? (
             <ReaderScreen
               key={route.chapterId}
               chapterId={route.chapterId}
               initialPage={state.history.find((h) => h.chapterId === route.chapterId)?.page ?? 1}
               onOpenChapter={openReader}
               onProgress={onProgress}
+              adultOk={adultOk}
+              requireAdult={requireAdult}
             />
+          ) : route.name === 'search' ? (
+            <SearchScreen onOpen={openDetail} adultOk={adultOk} />
+          ) : route.name === 'rank' ? (
+            <RankScreen onOpen={openDetail} adultOk={adultOk} />
+          ) : (
+            <CategoryScreen onOpen={openDetail} adultOk={adultOk} initialTag={route.tag} />
           )}
         </View>
       )}
+      <AgeGateModal visible={ageGateVisible} onConfirm={confirmAge} onUnder={underAge} onClose={() => setAgeGateVisible(false)} />
     </SafeAreaView>
   );
 }

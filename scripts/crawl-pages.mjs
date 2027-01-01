@@ -20,6 +20,9 @@ import { parseChapterPages, ZAIMANHUA } from './adapters/zaimanhua.mjs';
 import { MANGABZ, parseMangabzChapterMeta, parseMangabzImagePayload } from './adapters/mangabz.mjs';
 import { parse8comicChapterPages, EIGHTCOMIC } from './adapters/8comic.mjs';
 import { buildManhuaguiPages, MANHUAGUI } from './adapters/manhuagui.mjs';
+import { createManhuarenAdapter } from './adapters/manhuaren.mjs';
+import { createBaozimhAdapter } from './adapters/baozimh.mjs';
+import { createKomiicAdapter } from './adapters/komiic.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -41,6 +44,8 @@ const MAX = Number(args.max ?? 0);
 const KEYS = args.keys ? String(args.keys).split(',').map((s) => s.trim()).filter(Boolean) : null;
 const PROXY = String(args.proxy ?? process.env.MANHUAGUI_PROXY ?? '').trim();
 const REFRESH = Boolean(args.refresh);
+const IDS = args.ids ? new Set(String(args.ids).split(',').map((s) => s.trim()).filter(Boolean)) : null;
+const EXISTING = Boolean(args.existing);
 const OUT = path.join(OUT_DIR, `${SOURCE}.json`);
 const log = (m) => console.log(`[crawl:${SOURCE}] ${m}`);
 
@@ -134,6 +139,26 @@ async function eightcomicPagesFor(sourceTitle, ch) {
   return { pages: urls.map((u) => ({ url: u })), expiresAt: null };
 }
 
+let mhrAdapter = null;
+
+async function manhuarenPagesFor(_sourceTitle, ch) {
+  if (!mhrAdapter) mhrAdapter = createManhuarenAdapter({ log });
+  return mhrAdapter.getPages({ externalId: '' }, { sourceChapterId: ch.sourceChapterId });
+}
+
+let bzmAdapter = null;
+let kmcAdapter = null;
+
+async function baozimhPagesFor(sourceTitle, ch) {
+  if (!bzmAdapter) bzmAdapter = createBaozimhAdapter({ log });
+  return bzmAdapter.getPages({ externalId: sourceTitle.externalId, externalKey: sourceTitle.externalKey }, { sourceChapterId: ch.sourceChapterId });
+}
+
+async function komiicPagesFor(sourceTitle, ch) {
+  if (!kmcAdapter) kmcAdapter = createKomiicAdapter({ log });
+  return kmcAdapter.getPages({ externalId: sourceTitle.externalId }, { sourceChapterId: ch.sourceChapterId });
+}
+
 let mhgBrowser = null;
 let mhgPage = null;
 let mhgChain = Promise.resolve();
@@ -221,6 +246,9 @@ async function pagesFor(sourceTitle, ch) {
   if (SOURCE === 'mangabz') return mangabzPagesFor(sourceTitle, ch);
   if (SOURCE === '8comic') return eightcomicPagesFor(sourceTitle, ch);
   if (SOURCE === 'manhuagui') return manhuaguiPagesFor(sourceTitle, ch);
+  if (SOURCE === 'manhuaren') return manhuarenPagesFor(sourceTitle, ch);
+  if (SOURCE === 'baozimh') return baozimhPagesFor(sourceTitle, ch);
+  if (SOURCE === 'komiic') return komiicPagesFor(sourceTitle, ch);
   throw new Error(`crawl-pages: unsupported source ${SOURCE}`);
 }
 
@@ -250,9 +278,10 @@ async function main() {
   /** @type {{ title: any, ch: any }[]} */
   const jobs = [];
   let skipped = 0;
-  if (!args.refresh) {
+  if (!REFRESH) {
     for (const t of targets) {
       for (const ch of t.chapters ?? []) {
+        if (IDS && !IDS.has(String(ch.sourceChapterId))) continue;
         if (Array.isArray(ch.pages) && ch.pages.length > 0) {
           skipped += 1;
           continue;
@@ -265,6 +294,8 @@ async function main() {
   } else {
     for (const t of targets) {
       for (const ch of t.chapters ?? []) {
+        if (IDS && !IDS.has(String(ch.sourceChapterId))) continue;
+        if (EXISTING && !(Array.isArray(ch.pages) && ch.pages.length > 0)) continue;
         jobs.push({ title: t, ch });
         if (MAX > 0 && jobs.length >= MAX) break;
       }
@@ -286,7 +317,7 @@ async function main() {
       t.mode = (t.chapters ?? []).some((c) => Array.isArray(c.pages) && c.pages.length > 0) ? 'L2' : 'L1';
     }
     src.titles = sourceTitles;
-    await writeFile(OUT, JSON.stringify(src, null, 1) + '\n', 'utf8');
+    await writeFile(OUT, JSON.stringify(src) + '\n', 'utf8');
     lastSave = Date.now();
   }
 

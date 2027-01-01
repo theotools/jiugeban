@@ -16,6 +16,8 @@ interface TitleApiRow {
   mode: string;
   hidden: number;
   epoch: number;
+  age_rating: string;
+  age_rating_source: string;
   hot: number;
   latest_chapter_hant: string | null;
   chapter_count: number;
@@ -23,7 +25,7 @@ interface TitleApiRow {
 }
 
 const SELECT_TITLES = `SELECT t.id, t.slug, t.title_hant, t.title_hans, t.author_hant, t.source, t.external_id, t.external_key,
-  t.mode, t.hidden, t.epoch, t.hot, t.latest_chapter_hant, t.internal_chapters,
+  t.mode, t.hidden, t.epoch, t.age_rating, t.age_rating_source, t.hot, t.latest_chapter_hant, t.internal_chapters,
   (SELECT COUNT(*) FROM chapter c WHERE c.title_id = t.id AND c.is_alt = 0) AS chapter_count
   FROM title t`;
 
@@ -63,14 +65,21 @@ export const onRequestPatch: PagesFunction<AppEnv> = async ({ request, env }) =>
   withAuth(request, env, async (ctx) => {
     const db = env.DB;
     if (!db) return jsonResponse({ ok: false, error: 'DB binding missing' }, 503);
-    const body = (await request.json().catch(() => null)) as { id?: string; mode?: string; hidden?: boolean } | null;
+    const body = (await request.json().catch(() => null)) as {
+      id?: string;
+      mode?: string;
+      hidden?: boolean;
+      ageRating?: string;
+    } | null;
     const id = String(body?.id ?? '').trim();
     if (!id) return jsonResponse({ ok: false, error: 'id required' }, 400);
-    const before = await db.prepare('SELECT id, mode, hidden, epoch FROM title WHERE id = ?').bind(id).first<{
+    const before = await db.prepare('SELECT id, mode, hidden, epoch, age_rating, age_rating_source FROM title WHERE id = ?').bind(id).first<{
       id: string;
       mode: string;
       hidden: number;
       epoch: number;
+      age_rating: string;
+      age_rating_source: string;
     }>();
     if (!before) return jsonResponse({ ok: false, error: 'title not found' }, 404);
 
@@ -78,14 +87,25 @@ export const onRequestPatch: PagesFunction<AppEnv> = async ({ request, env }) =>
     if (!['L0', 'L1', 'L2', 'L3'].includes(mode)) return jsonResponse({ ok: false, error: 'bad mode' }, 400);
     const hidden = body?.hidden !== undefined ? (body.hidden ? 1 : 0) : mode === 'L0' ? 1 : 0;
     const epoch = before.mode !== 'L0' && mode === 'L0' ? Number(before.epoch ?? 1) + 1 : Number(before.epoch ?? 1);
+    const ageRating = body?.ageRating !== undefined ? String(body.ageRating) : before.age_rating;
+    if (!['general', 'r15', 'r18'].includes(ageRating)) return jsonResponse({ ok: false, error: 'bad ageRating' }, 400);
+    const ageSource = body?.ageRating !== undefined ? 'manual' : before.age_rating_source;
 
     await db
-      .prepare('UPDATE title SET mode = ?, hidden = ?, epoch = ?, updated_at = unixepoch() WHERE id = ?')
-      .bind(mode, hidden, epoch, id)
+      .prepare('UPDATE title SET mode = ?, hidden = ?, epoch = ?, age_rating = ?, age_rating_source = ?, updated_at = unixepoch() WHERE id = ?')
+      .bind(mode, hidden, epoch, ageRating, ageSource, id)
       .run();
     await db
-      .prepare("INSERT INTO audit_log (actor, action, target, payload) VALUES (?, 'title.mode', ?, ?)")
-      .bind(ctx.actor, id, JSON.stringify({ from: { mode: before.mode, hidden: before.hidden, epoch: before.epoch }, to: { mode, hidden, epoch } }))
+      .prepare("INSERT INTO audit_log (actor, action, target, payload) VALUES (?, ?, ?, ?)")
+      .bind(
+        ctx.actor,
+        body?.ageRating !== undefined ? 'title.rating' : 'title.mode',
+        id,
+        JSON.stringify({
+          from: { mode: before.mode, hidden: before.hidden, epoch: before.epoch, ageRating: before.age_rating },
+          to: { mode, hidden, epoch, ageRating },
+        }),
+      )
       .run();
-    return jsonResponse({ ok: true, id, mode, hidden, epoch });
+    return jsonResponse({ ok: true, id, mode, hidden, epoch, ageRating, ageSource });
   });

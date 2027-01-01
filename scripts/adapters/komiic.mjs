@@ -152,11 +152,13 @@ export function createKomiicAdapter(opts = {}) {
     return data.data;
   }
 
-  async function listPopular(page = 1) {
-    const limit = 24;
+  async function listPopular(page = 1, opts = {}) {
+    const limit = Number(opts.limit ?? 24) || 24;
+    const adult = opts.adult === true;
+    const contentType = opts.contentType === 'H_MANGA' ? 'H_MANGA' : 'REGULAR';
     const data = await gql(
       `query hotComics($pagination: Pagination!) {
-        hotComics(pagination: $pagination, adult: false, contentType: REGULAR) { ${COMIC_FIELDS} }
+        hotComics(pagination: $pagination, adult: ${adult ? 'true' : 'false'}, contentType: ${contentType}) { ${COMIC_FIELDS} }
       }`,
       { pagination: { limit, offset: limit * (page - 1), orderBy: 'MONTH_VIEWS', asc: false } },
     );
@@ -174,12 +176,13 @@ export function createKomiicAdapter(opts = {}) {
     return (data.recentUpdate ?? []).map(parseKomiicComic);
   }
 
-  async function search(q) {
+  async function search(q, opts = {}) {
     const keyword = clean(q);
     if (!keyword) return [];
+    const adult = opts.adult === true;
     const data = await gql(
       `query searchComicAndAuthorQuery($keyword: String!) {
-        searchComicsAndAuthors(keyword: $keyword, adult: false, contentType: REGULAR) {
+        searchComicsAndAuthors(keyword: $keyword, adult: ${adult ? 'true' : 'false'}, contentType: REGULAR) {
           comics { ${COMIC_FIELDS} }
         }
       }`,

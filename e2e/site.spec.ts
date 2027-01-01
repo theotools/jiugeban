@@ -14,6 +14,7 @@ interface Title {
   title: string;
   titleHans: string;
   mode: string;
+  ageRating?: string;
   chapters: Chapter[];
 }
 
@@ -64,4 +65,26 @@ test('manga detail + reader', async ({ page, request }) => {
   await expect(imgs).toHaveCount(pageCount);
   const firstSrc = await imgs.first().getAttribute('src');
   expect(firstSrc).toMatch(/^\/i\//);
+});
+
+test('18+ age gate：成人作品需確認滿 18 歲', async ({ page }) => {
+  const adult = lib.titles.find((t) => t.ageRating === 'r18');
+  expect(adult).toBeTruthy();
+  await page.goto('/');
+  await page.evaluate(() => localStorage.removeItem('jgb_age'));
+  await page.goto(`/manga/${adult!.slug}/`);
+  await expect(page.locator('.detail.adult-card')).toBeVisible();
+  await expect(page.locator('.adult-pill').first()).toContainText('18+');
+  await page.locator('a[data-adult-link]').first().click();
+  await expect(page.locator('#ageGateModal')).toBeVisible();
+  await page.locator('#ageGateUnder').click();
+  await expect(page.locator('html')).toHaveAttribute('data-age', 'no');
+  await page.locator('a[data-adult-link]').first().click();
+  await expect(page.locator('#ageGateModal')).toBeVisible();
+  await page.locator('#ageGateConfirm').click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('jgb_age'))).toBe('ok');
+  if (page.url().includes('/read/')) {
+    const gate = page.locator('#readerAgeGate');
+    if ((await gate.count()) > 0) await expect(gate).toBeHidden();
+  }
 });

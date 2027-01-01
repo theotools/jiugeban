@@ -26,6 +26,7 @@ const args = Object.fromEntries(
     }),
 );
 const LIMIT = Number(args.limit ?? 24);
+const ADULT_LIMIT = Number(args['adult-limit'] ?? 12);
 const LIST_PAGES = Number(args.pages ?? 1);
 const PAGES_TITLES = Number(args['pages-titles'] ?? 6);
 const CHAPTERS_PER_TITLE = Number(args['chapters-per-title'] ?? 2);
@@ -60,13 +61,13 @@ async function main() {
   const http = createHttpClient({ source: KOMIIC.key, minDelayMs: MIN_DELAY, jitterMs: 300, log });
   const adapter = createKomiicAdapter({ http, log });
 
-  /** @type {Map<string, { title: string, score: number, hot: number }>} */
+  /** @type {Map<string, { title: string, score: number, hot: number, adult: boolean }>} */
   const cands = new Map();
   for (let p = 1; p <= LIST_PAGES; p++) {
     try {
-      const items = await adapter.listPopular(p);
+      const items = await adapter.listPopular(p, { adult: false });
       items.forEach((it, i) => {
-        if (!cands.has(it.externalKey)) cands.set(it.externalKey, { title: it.title, score: (LIST_PAGES - p + 1) * 1000 - i * 5, hot: it.hot });
+        if (!cands.has(it.externalKey)) cands.set(it.externalKey, { title: it.title, score: (LIST_PAGES - p + 1) * 1000 - i * 5, hot: it.hot, adult: false });
       });
       log(`熱門 p${p}: ${items.length} 部`);
       if (items.length === 0) break;
@@ -74,8 +75,37 @@ async function main() {
       log(`熱門 p${p} 失敗：${err instanceof Error ? err.message : String(err)}`);
     }
   }
-  const ordered = [...cands.entries()].sort((a, b) => b[1].hot - a[1].hot || b[1].score - a[1].score).map(([k, v]) => ({ key: k, ...v }));
-  log(`發現 ${ordered.length} 部，準備抓詳情（最多 ${LIMIT} 部）`);
+  const regular = [...cands.entries()]
+    .sort((a, b) => b[1].hot - a[1].hot || b[1].score - a[1].score)
+    .slice(0, LIMIT)
+    .map(([k, v]) => ({ key: k, ...v }));
+  /** @type {{ key: string, title: string, score: number, hot: number, adult: boolean }[]} */
+  const adultList = [];
+  if (ADULT_LIMIT > 0) {
+    /** @type {Map<string, { title: string, score: number, hot: number, adult: boolean }>} */
+    const adultCands = new Map();
+    for (let p = 1; p <= LIST_PAGES; p++) {
+      try {
+        const items = await adapter.listPopular(p, { adult: true, contentType: 'H_MANGA' });
+        items.forEach((it, i) => {
+          if (!adultCands.has(it.externalKey)) adultCands.set(it.externalKey, { title: it.title, score: (LIST_PAGES - p + 1) * 1000 - i * 5, hot: it.hot, adult: true });
+        });
+        log(`成人熱門 p${p}: ${items.length} 部`);
+        if (items.length === 0) break;
+      } catch (err) {
+        log(`成人熱門 p${p} 失敗：${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+    adultList.push(
+      ...[...adultCands.entries()]
+        .sort((a, b) => b[1].hot - a[1].hot || b[1].score - a[1].score)
+        .slice(0, ADULT_LIMIT)
+        .map(([k, v]) => ({ key: k, ...v })),
+    );
+  }
+  const seenKeys = new Set(regular.map((c) => c.key));
+  const ordered = [...regular, ...adultList.filter((c) => !seenKeys.has(c.key))];
+  log(`發現 ${ordered.length} 部（常規 ${regular.length}＋成人 ${adultList.length}），準備抓詳情`);
 
   const nowSec = Math.floor(Date.now() / 1000);
   const existingPages = await readExistingPages();
@@ -84,7 +114,6 @@ async function main() {
   const previews = [];
   let tried = 0;
   for (const c of ordered) {
-    if (titles.length >= LIMIT) break;
     tried += 1;
     let raw;
     try {
@@ -101,7 +130,7 @@ async function main() {
     const titleId = `kmc-${raw.externalId}`;
     const titleHant = toHantFromHant(raw.title);
     const titleHans = toHans(raw.title);
-    const tags = [...new Set((raw.tags ?? []).map(toHantFromHant).filter(Boolean))];
+    const tags = [...new Set([...(raw.tags ?? []).map(toHantFromHant).filter(Boolean), ...(c.adult ? ['成人'] : [])])];
     const tagsHans = [...new Set(tags.map(toHans).filter(Boolean))];
     const pairs = raw.chapters.map((ch) => {
       const key = `${raw.externalKey}:${ch.sourceChapterId}`;

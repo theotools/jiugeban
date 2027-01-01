@@ -32,6 +32,8 @@ interface Props {
   onAuth: (token: string, user: AccountUser, state: MobileState, rev?: number) => void;
   onLogout: () => void;
   onStateApplied: (state: MobileState, user?: AccountUser, rev?: number) => void;
+  ageConsent: 'ok' | 'no' | '';
+  onReverifyAge: () => void;
 }
 
 function formatPlus(user: AccountUser | null): string {
@@ -48,7 +50,7 @@ function formatPlus(user: AccountUser | null): string {
   return '9½ Plus';
 }
 
-export default function AccountScreen({ token, user, state, onAuth, onLogout, onStateApplied }: Props) {
+export default function AccountScreen({ token, user, state, onAuth, onLogout, onStateApplied, ageConsent, onReverifyAge }: Props) {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -219,6 +221,16 @@ export default function AccountScreen({ token, user, state, onAuth, onLogout, on
           <Text style={styles.bullet}>· 每日 9½ 金幣、連續日數跟住帳號走</Text>
           <Text style={styles.bullet}>· Plus entitlement 與日後 App 會員共用同一帳號</Text>
         </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>18+ 成人內容設定</Text>
+          <Text style={styles.hint}>
+            目前狀態：{ageConsent === 'ok' ? '已確認滿 18 歲' : ageConsent === 'no' ? '未滿 18 歲（成人內容已鎖）' : '未驗證'}
+          </Text>
+          <Pressable onPress={onReverifyAge} style={styles.ghostBtn}>
+            <Text style={styles.ghostText}>{ageConsent === 'ok' ? '重新驗證年齡' : '驗證是否已滿 18 歲'}</Text>
+          </Pressable>
+        </View>
       </ScrollView>
     );
   }
@@ -275,6 +287,26 @@ export default function AccountScreen({ token, user, state, onAuth, onLogout, on
           </Pressable>
         </View>
         <Text style={styles.hint}>「合併同步」會保留兩邊較新的書架／進度；「本機覆寫雲端」適合確定這部裝置是最新版本時使用。</Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>9½ Plus 會員</Text>
+        <Text style={styles.hint}>
+          {user.plus?.active ? `${formatPlus(user)} · 特權已生效` : '免費版 · 可升級 Plus 享無廣告、高清、離線與跨裝置權益（付款即將開放）。'}
+        </Text>
+        <Text style={styles.bullet}>· 無廣告閱讀（章節內不插廣告）</Text>
+        <Text style={styles.bullet}>· 高清圖片／優先整理熱門章節</Text>
+        <Text style={styles.bullet}>· 跨裝置同步與更多主題</Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>18+ 成人內容設定</Text>
+        <Text style={styles.hint}>
+          目前狀態：{ageConsent === 'ok' ? '已確認滿 18 歲' : ageConsent === 'no' ? '未滿 18 歲（成人內容已鎖）' : '未驗證'}
+        </Text>
+        <Pressable onPress={onReverifyAge} style={styles.ghostBtn}>
+          <Text style={styles.ghostText}>{ageConsent === 'ok' ? '重新驗證年齡' : '驗證是否已滿 18 歲'}</Text>
+        </Pressable>
       </View>
 
       <View style={styles.card}>

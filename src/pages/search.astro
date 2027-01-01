@@ -58,7 +58,7 @@ import Base from '../layouts/Base.astro';
 <script>
   import { getLang } from '../lib/zh';
 
-  type Row = [string, string, string, string, string, string, string, string, string, number, string, string, string, number];
+  type Row = [string, string, string, string, string, string, string, string, string, number, string, string, string, number, string?];
 
   const STATUS_LABEL: Record<string, [string, string]> = {
     ongoing: ['連載中', '连载中'],
@@ -151,7 +151,7 @@ import Base from '../layouts/Base.astro';
   }
 
   function cardHtml(row: Row): string {
-    const [id, slug, tHant, tHans, , aHant, aHans, , status, , cover, latest, , readable] = row;
+    const [id, slug, tHant, tHans, , aHant, aHans, , status, , cover, latest, , readable, ageRating] = row;
     const [labelTw, labelCn] = STATUS_LABEL[status] ?? STATUS_LABEL.unknown!;
     const fallback = esc(tHant.slice(0, 4));
     const img = cover
@@ -159,12 +159,14 @@ import Base from '../layouts/Base.astro';
       : '';
     const href = `/manga/${encodeURIComponent(slug)}`;
     const author = aHant || aHans || L('作者不詳', '作者不详');
-    return `<article class="card" data-id="${esc(id)}">
-      <a class="card-cover" href="${href}" aria-label="${esc(tHant)} 詳情">
+    const isAdult = ageRating === 'r18';
+    return `<article class="card${isAdult ? ' adult-card' : ''}" data-id="${esc(id)}" data-adult="${isAdult ? '1' : ''}">
+      <a class="card-cover" href="${href}" aria-label="${esc(tHant)} 詳情"${isAdult ? ' data-adult-link' : ''}>
         <div class="cover"><div class="cover-fallback" aria-hidden="true"><span>${fallback}</span><small>9½</small></div>${img}</div>
+        ${isAdult ? '<span class="adult-pill">18+</span>' : ageRating === 'r15' ? '<span class="adult-pill r15">15+</span>' : ''}
         <span class="pill card-badge pill-${esc(status)}" data-no-i18n><span class="hant-only">${labelTw}</span><span class="hans-only">${labelCn}</span></span>
       </a>
-      <a class="card-title" href="${href}" data-no-i18n><span class="hant-only">${esc(tHant)}</span><span class="hans-only">${esc(tHans)}</span></a>
+      <a class="card-title" href="${href}" data-no-i18n${isAdult ? ' data-adult-link' : ''}><span class="hant-only">${esc(tHant)}</span><span class="hans-only">${esc(tHans)}</span></a>
       <div class="card-sub" data-no-i18n>${esc(author)}</div>
       ${readable > 0 ? `<div class="card-latest" data-no-i18n>${L('可讀', '可读')} ${readable} ${L('話', '话')}${latest ? ` · ${esc(latest)}` : ''}</div>` : latest ? `<div class="card-latest" data-no-i18n>${esc(latest)}</div>` : ''}
     </article>`;

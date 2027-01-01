@@ -17,9 +17,10 @@ import type { Title } from '../types';
 
 interface Props {
   onOpen: (slug: string) => void;
+  adultOk: boolean;
 }
 
-export default function SearchScreen({ onOpen }: Props) {
+export default function SearchScreen({ onOpen, adultOk }: Props) {
   const { width } = useWindowDimensions();
   const cardW = Math.floor((width - 32 - 12) / 2);
   const [q, setQ] = useState('');
@@ -83,7 +84,9 @@ export default function SearchScreen({ onOpen }: Props) {
               {searched ? '搵唔到相關作品，試下其他關鍵字或簡體字。' : '輸入關鍵字開始搜尋。'}
             </Text>
           }
-          renderItem={({ item }) => <TitleCard item={item} width={cardW} onPress={() => onOpen(item.slug)} />}
+          renderItem={({ item }) => (
+            <TitleCard item={item} width={cardW} onPress={() => onOpen(item.slug)} adultLocked={item.ageRating === 'r18' && !adultOk} />
+          )}
         />
       )}
     </View>

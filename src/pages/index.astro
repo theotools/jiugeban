@@ -84,9 +84,9 @@ const jsonLd = {
     )}
 
     {hero && (
-      <section class="hero" aria-labelledby="heroTitle">
+      <section class:list={['hero', { 'adult-card': hero.ageRating === 'r18' }]} aria-labelledby="heroTitle">
         <div class="hero-inner">
-          <a class="hero-cover" href={`/manga/${hero.slug}`} aria-label={`${hero.title} 詳情`}>
+          <a class="hero-cover" href={`/manga/${hero.slug}`} aria-label={`${hero.title} 詳情`} data-adult-link={hero.ageRating === 'r18' ? '' : undefined}>
             <Cover title={hero.title} titleHans={hero.titleHans} coverUrl={hero.coverUrl} eager />
           </a>
           <div class="hero-info">
@@ -114,7 +114,7 @@ const jsonLd = {
             </div>
             <p class="hero-desc" data-no-i18n>{hero.description || '暫無簡介。'}</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href={heroHref}>
+              <a class="btn btn-primary" href={heroHref} data-adult-link={hero.ageRating === 'r18' ? '' : undefined}>
                 {heroStartLabel}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13l11-6.5z" /></svg>
               </a>

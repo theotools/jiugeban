@@ -22,6 +22,7 @@ export interface CatalogTitleRow {
   internal_chapters: number;
   lines_json: string;
   chapter_count?: number;
+  age_rating?: string;
 }
 
 function parseArray(raw: unknown): string[] {
@@ -70,6 +71,7 @@ export interface CatalogTitle {
   readableCount: number;
   chapterCount: number;
   lines: { source: string; sourceName: string }[];
+  ageRating: 'general' | 'r15' | 'r18';
 }
 
 export function mapCatalogTitle(r: CatalogTitleRow): CatalogTitle {
@@ -95,6 +97,7 @@ export function mapCatalogTitle(r: CatalogTitleRow): CatalogTitle {
     readableCount: Number(r.internal_chapters ?? 0),
     chapterCount: Number(r.chapter_count ?? 0),
     lines: parseLines(r.lines_json),
+    ageRating: r.age_rating === 'r18' ? 'r18' : r.age_rating === 'r15' ? 'r15' : 'general',
   };
 }
 
@@ -102,6 +105,7 @@ const SELECT_TITLE = `
   SELECT t.id, t.slug, t.source, t.title_hant, t.title_hans, t.author_hant, t.author_hans,
          t.status, t.status_label, t.tags_hant, t.tags_hans, t.description_hant, t.description_hans,
          t.cover_url, t.mode, t.hot, t.latest_chapter_hant, t.last_updated_at, t.internal_chapters, t.lines_json,
+         COALESCE(NULLIF(t.age_rating, ''), 'general') AS age_rating,
          (SELECT COUNT(*) FROM chapter c WHERE c.title_id = t.id) AS chapter_count
   FROM title t
   WHERE t.hidden = 0 AND t.mode != 'L0'
@@ -114,27 +118,38 @@ function clampLimit(raw: unknown, fallback = 30, max = 100): number {
 
 export async function listCatalogTitles(
   db: D1Database,
-  opts: { limit?: unknown; offset?: unknown; q?: string } = {},
+  opts: { limit?: unknown; offset?: unknown; q?: string; tag?: string; sort?: string } = {},
 ): Promise<CatalogTitle[]> {
   const limit = clampLimit(opts.limit, 30, 60);
   const offsetRaw = Number(opts.offset ?? 0);
   const offset = Number.isFinite(offsetRaw) && offsetRaw > 0 ? Math.floor(offsetRaw) : 0;
   const q = String(opts.q ?? '').trim();
+  const tag = String(opts.tag ?? '').trim();
+  const sort =
+    opts.sort === 'updated'
+      ? 't.last_updated_at DESC, t.hot DESC, t.id ASC'
+      : opts.sort === 'readable'
+        ? 't.internal_chapters DESC, t.hot DESC, t.id ASC'
+        : 't.hot DESC, t.id ASC';
+  const filters: string[] = [];
+  const binds: unknown[] = [];
   if (q) {
     const like = `%${q.replace(/[\\%_]/g, '\\$&')}%`;
-    const res = await db
-      .prepare(
-        `${SELECT_TITLE} AND (t.title_hant LIKE ? ESCAPE '\\' OR t.title_hans LIKE ? ESCAPE '\\'
-          OR t.author_hant LIKE ? ESCAPE '\\' OR t.author_hans LIKE ? ESCAPE '\\' OR t.aliases LIKE ? ESCAPE '\\')
-         ORDER BY t.hot DESC, t.id ASC LIMIT ? OFFSET ?`,
-      )
-      .bind(like, like, like, like, like, limit, offset)
-      .all<CatalogTitleRow>();
-    return (res.results ?? []).map(mapCatalogTitle);
+    filters.push(
+      `(t.title_hant LIKE ? ESCAPE '\\' OR t.title_hans LIKE ? ESCAPE '\\'
+        OR t.author_hant LIKE ? ESCAPE '\\' OR t.author_hans LIKE ? ESCAPE '\\' OR t.aliases LIKE ? ESCAPE '\\')`,
+    );
+    binds.push(like, like, like, like, like);
   }
+  if (tag) {
+    const tagLike = `%${tag.replace(/[\\%_]/g, '\\$&')}%`;
+    filters.push(`(t.tags_hant LIKE ? ESCAPE '\\' OR t.tags_hans LIKE ? ESCAPE '\\')`);
+    binds.push(tagLike, tagLike);
+  }
+  const where = filters.length ? ` AND ${filters.join(' AND ')}` : '';
   const res = await db
-    .prepare(`${SELECT_TITLE} ORDER BY t.hot DESC, t.id ASC LIMIT ? OFFSET ?`)
-    .bind(limit, offset)
+    .prepare(`${SELECT_TITLE}${where} ORDER BY ${sort} LIMIT ? OFFSET ?`)
+    .bind(...binds, limit, offset)
     .all<CatalogTitleRow>();
   return (res.results ?? []).map(mapCatalogTitle);
 }

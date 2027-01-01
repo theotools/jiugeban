@@ -94,6 +94,7 @@ async function main() {
       (n, c) => n + (c.pages?.length ? 1 : 0) + (c.alt ?? []).filter((a) => a.pages?.length).length,
       0,
     );
+    const ageRating = ['general', 'r15', 'r18'].includes(t.ageRating) ? t.ageRating : 'general';
     const values = [
       q(t.id),
       q(t.slug),
@@ -123,11 +124,13 @@ async function main() {
       Number(t.syncedAt ?? now) || now,
       json(linesJson),
       internal,
+      q(ageRating),
+      q('auto'),
       now,
     ];
     lines.push(
-      `INSERT INTO title (id, slug, source, external_id, external_key, title_hant, title_hans, aliases, author_hant, author_hans, status, status_label, tags_hant, tags_hans, description_hant, description_hans, cover_url, source_url, mode, hidden, epoch, hot, priority, last_updated_at, latest_chapter_hant, synced_at, lines_json, internal_chapters, updated_at) VALUES (${values.join(', ')}) ` +
-        `ON CONFLICT(id) DO UPDATE SET slug = excluded.slug, source = excluded.source, external_id = excluded.external_id, external_key = excluded.external_key, title_hant = excluded.title_hant, title_hans = excluded.title_hans, aliases = excluded.aliases, author_hant = excluded.author_hant, author_hans = excluded.author_hans, status = excluded.status, status_label = excluded.status_label, tags_hant = excluded.tags_hant, tags_hans = excluded.tags_hans, description_hant = excluded.description_hant, description_hans = excluded.description_hans, cover_url = excluded.cover_url, source_url = excluded.source_url, hot = excluded.hot, priority = excluded.priority, last_updated_at = excluded.last_updated_at, latest_chapter_hant = excluded.latest_chapter_hant, synced_at = excluded.synced_at, lines_json = excluded.lines_json, internal_chapters = excluded.internal_chapters, updated_at = excluded.updated_at;`,
+      `INSERT INTO title (id, slug, source, external_id, external_key, title_hant, title_hans, aliases, author_hant, author_hans, status, status_label, tags_hant, tags_hans, description_hant, description_hans, cover_url, source_url, mode, hidden, epoch, hot, priority, last_updated_at, latest_chapter_hant, synced_at, lines_json, internal_chapters, age_rating, age_rating_source, updated_at) VALUES (${values.join(', ')}) ` +
+        `ON CONFLICT(id) DO UPDATE SET slug = excluded.slug, source = excluded.source, external_id = excluded.external_id, external_key = excluded.external_key, title_hant = excluded.title_hant, title_hans = excluded.title_hans, aliases = excluded.aliases, author_hant = excluded.author_hant, author_hans = excluded.author_hans, status = excluded.status, status_label = excluded.status_label, tags_hant = excluded.tags_hant, tags_hans = excluded.tags_hans, description_hant = excluded.description_hant, description_hans = excluded.description_hans, cover_url = excluded.cover_url, source_url = excluded.source_url, hot = excluded.hot, priority = excluded.priority, last_updated_at = excluded.last_updated_at, latest_chapter_hant = excluded.latest_chapter_hant, synced_at = excluded.synced_at, lines_json = excluded.lines_json, internal_chapters = excluded.internal_chapters, age_rating = CASE WHEN title.age_rating_source = 'manual' THEN title.age_rating ELSE excluded.age_rating END, age_rating_source = CASE WHEN title.age_rating_source = 'manual' THEN title.age_rating_source ELSE excluded.age_rating_source END, updated_at = excluded.updated_at;`,
     );
 
     const titleChapterIds = [];

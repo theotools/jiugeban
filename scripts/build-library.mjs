@@ -47,6 +47,35 @@ const SOURCE_PRIORITY = {
   zaimanhua: 10,
 };
 
+const AGE_OVERRIDES_FILE = path.join(ROOT, 'src', 'data', 'age-ratings.json');
+let ageOverrides = { r18: new Set(), r15: new Set() };
+if (existsSync(AGE_OVERRIDES_FILE)) {
+  try {
+    const raw = JSON.parse(await readFile(AGE_OVERRIDES_FILE, 'utf8'));
+    ageOverrides = {
+      r18: new Set(Array.isArray(raw.r18) ? raw.r18 : []),
+      r15: new Set(Array.isArray(raw.r15) ? raw.r15 : []),
+    };
+  } catch {
+    /* ignore malformed override file */
+  }
+}
+
+const ADULT_TAG_RE = /^(成人|18禁|18\+|R-?18|エロ|Hentai|Erotica|情色|色情|工口|成人向|裏本)$/i;
+const ADULT_TEXT_RE = /性行為|性行为|色色|色情|情色|背德|sex|激情|推倒|露出|秘戲|秘戏|性慾|性欲|性倫理|性传染|性傳染|工口|18禁|成人向|童貞|童贞/i;
+const R15_TAG_RE = /^(後宮|后宫|Ecchi|節操|节操|耽美|TL|ゆり|百合|賣肉|卖肉|校園|校园)$/i;
+
+function detectAgeRating(title) {
+  const slug = String(title.slug ?? '');
+  if (ageOverrides.r18.has(slug)) return 'r18';
+  if (ageOverrides.r15.has(slug)) return 'r15';
+  const tags = [...(title.tags ?? []), ...(title.tagsHans ?? [])].map((s) => String(s ?? '').trim());
+  const text = `${title.title ?? ''} ${title.titleHans ?? ''} ${title.description ?? ''} ${title.descriptionHans ?? ''}`;
+  if (tags.some((t) => ADULT_TAG_RE.test(t)) || ADULT_TEXT_RE.test(text)) return 'r18';
+  if (tags.some((t) => R15_TAG_RE.test(t))) return 'r15';
+  return 'general';
+}
+
 const toHans = OpenCC.Converter({ from: 'tw', to: 'cn' });
 const log = (m) => console.log(`[library] ${m}`);
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
@@ -400,6 +429,15 @@ async function main() {
       latestChapter,
       chapters,
       lines,
+      ageRating: detectAgeRating({
+        slug,
+        tags,
+        tagsHans,
+        title: primaryRaw.title,
+        titleHans: primaryRaw.titleHans,
+        description,
+        descriptionHans,
+      }),
     });
   }
 

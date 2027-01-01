@@ -62,6 +62,7 @@ export interface ChapterStateRow {
   chapter_source_id: string;
   chapter_source_lookup_id: string;
   pages_json: string;
+  age_rating: string;
 }
 
 export async function getChapterTitleState(db: D1Database, chapterId: string): Promise<ChapterStateRow | null> {
@@ -69,7 +70,7 @@ export async function getChapterTitleState(db: D1Database, chapterId: string): P
     (await db
       .prepare(
         `SELECT c.id AS chapter_id, t.id AS title_id, t.slug AS slug, t.title_hant AS title_hant, t.title_hans AS title_hans,
-                t.author_hant AS author_hant, t.cover_url AS cover_url,
+                t.author_hant AS author_hant, t.cover_url AS cover_url, COALESCE(NULLIF(t.age_rating, ''), 'general') AS age_rating,
                 c.title_hant AS chapter_title_hant, c.title_hans AS chapter_title_hans, c.ord AS ord,
                 t.source AS source, t.external_key AS external_key, t.hidden AS hidden, t.mode AS mode, t.epoch AS epoch,
                 COALESCE(NULLIF(c.source, ''), t.source) AS chapter_source,

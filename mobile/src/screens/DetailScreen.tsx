@@ -19,16 +19,18 @@ interface Props {
   state: MobileState;
   onOpenChapter: (chapterId: string) => void;
   onToggleBook: (entry: Omit<BookEntry, 'at'>) => void;
+  adultOk: boolean;
+  requireAdult: (action: () => void) => void;
 }
 
-export default function DetailScreen({ slug, state, onOpenChapter, onToggleBook }: Props) {
-  const { width } = useWindowDimensions();
+export default function DetailScreen({ slug, state, onOpenChapter, onToggleBook, adultOk, requireAdult }: Props) {
   const [title, setTitle] = useState<Title | null>(null);
   const [chapters, setChapters] = useState<Chapter[]>([]);
   const [latestReadable, setLatestReadable] = useState<Chapter | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [readableOnly, setReadableOnly] = useState(false);
+  const [group, setGroup] = useState<'追緊' | '養肥' | '完結'>('追緊');
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -71,6 +73,11 @@ export default function DetailScreen({ slug, state, onOpenChapter, onToggleBook 
   const booked = state.books.some((b) => b.id === title.id);
   const visible = readableOnly ? chapters.filter((c) => c.hasPages) : chapters;
   const readableCount = chapters.filter((c) => c.hasPages).length;
+  const isAdult = title.ageRating === 'r18';
+  const gateOpenChapter = (chapterId: string) => {
+    if (isAdult && !adultOk) requireAdult(() => onOpenChapter(chapterId));
+    else onOpenChapter(chapterId);
+  };
 
   return (
     <FlatList
@@ -83,7 +90,10 @@ export default function DetailScreen({ slug, state, onOpenChapter, onToggleBook 
           <View style={styles.top}>
             <CoverImage uri={title.cover} title={title.title} style={{ width: 118, height: 164 }} />
             <View style={styles.topInfo}>
-              <Text style={styles.title}>{title.title}</Text>
+              <View style={styles.titleRow}>
+                <Text style={styles.title}>{title.title}</Text>
+                {isAdult ? <Text style={styles.adultBadge}>18+</Text> : title.ageRating === 'r15' ? <Text style={[styles.adultBadge, styles.r15Badge]}>15+</Text> : null}
+              </View>
               <Text style={styles.author}>{title.author || '作者不詳'}</Text>
               <Text style={styles.meta}>
                 {title.statusLabel || title.status} · {title.chapterCount} 話 · 可讀 {readableCount} 話
@@ -91,28 +101,49 @@ export default function DetailScreen({ slug, state, onOpenChapter, onToggleBook 
               <Text style={styles.meta}>
                 {title.lines.length > 1 ? `跨源整合：${title.lines.length} 個來源已合併` : `${title.lines[0]?.sourceName ?? title.source} 線路`}
               </Text>
-              <Pressable
-                onPress={() =>
-                  onToggleBook({
-                    id: title.id,
-                    slug: title.slug,
-                    title: title.title,
-                    titleHans: title.titleHans,
-                    cover: title.cover,
-                    author: title.author,
-                    group: '追緊',
-                    latestChapter: title.latestChapter,
-                    latestReadableId: latestReadable?.id ?? '',
-                    latestReadableTitle: latestReadable?.title ?? '',
-                    latestReadableOrd: latestReadable?.ord ?? 0,
-                  })
-                }
-                style={[styles.bookBtn, booked && styles.bookBtnOn]}
-              >
-                <Text style={styles.bookBtnText}>{booked ? '已加入書架' : '加入書架'}</Text>
-              </Pressable>
+              <View style={styles.bookActions}>
+                <Pressable
+                  onPress={() =>
+                    onToggleBook({
+                      id: title.id,
+                      slug: title.slug,
+                      title: title.title,
+                      titleHans: title.titleHans,
+                      cover: title.cover,
+                      author: title.author,
+                      group,
+                      latestChapter: title.latestChapter,
+                      latestReadableId: latestReadable?.id ?? '',
+                      latestReadableTitle: latestReadable?.title ?? '',
+                      latestReadableOrd: latestReadable?.ord ?? 0,
+                    })
+                  }
+                  style={[styles.bookBtn, booked && styles.bookBtnOn]}
+                >
+                  <Text style={styles.bookBtnText}>{booked ? '更新追漫設定' : '加入書架'}</Text>
+                </Pressable>
+                {latestReadable ? (
+                  <Pressable onPress={() => gateOpenChapter(latestReadable.id)} style={styles.readBtn}>
+                    <Text style={styles.readBtnText}>最新可讀</Text>
+                  </Pressable>
+                ) : null}
+              </View>
+              <View style={styles.groupRow}>
+                {(['追緊', '養肥', '完結'] as const).map((g) => (
+                  <Pressable key={g} onPress={() => setGroup(g)} style={[styles.groupChip, group === g && styles.groupChipOn]}>
+                    <Text style={[styles.groupChipText, group === g && styles.groupChipTextOn]}>{g}</Text>
+                  </Pressable>
+                ))}
+              </View>
             </View>
           </View>
+
+          {isAdult ? (
+            <View style={styles.adultNotice}>
+              <Text style={styles.adultNoticeTitle}>18 禁提示</Text>
+              <Text style={styles.adultNoticeText}>本作品含成人內容，請確認已年滿 18 歲（首次觀看會要求確認）。</Text>
+            </View>
+          ) : null}
 
           {title.tags.length > 0 ? (
             <View style={styles.tags}>
@@ -142,7 +173,7 @@ export default function DetailScreen({ slug, state, onOpenChapter, onToggleBook 
         </View>
       }
       renderItem={({ item }) => (
-        <Pressable onPress={() => onOpenChapter(item.id)} style={styles.chapterRow}>
+        <Pressable onPress={() => gateOpenChapter(item.id)} style={styles.chapterRow}>
           <View style={{ flex: 1 }}>
             <Text style={styles.chapterTitle} numberOfLines={2}>{item.title}</Text>
             <Text style={styles.chapterMeta}>
@@ -178,7 +209,46 @@ const styles = StyleSheet.create({
   retryText: { color: colors.white, fontWeight: '800' },
   top: { flexDirection: 'row', gap: 14 },
   topInfo: { flex: 1, minWidth: 0 },
-  title: { color: colors.text, fontSize: 21, fontWeight: '900', lineHeight: 28 },
+  titleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
+  title: { color: colors.text, fontSize: 21, fontWeight: '900', lineHeight: 28, flexShrink: 1 },
+  adultBadge: {
+    color: '#fff',
+    fontSize: 10,
+    fontWeight: '900',
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+    borderRadius: 6,
+    backgroundColor: '#ff3b30',
+    overflow: 'hidden',
+    marginTop: 4,
+  },
+  r15Badge: { backgroundColor: colors.acc2, color: '#1b1408' },
+  bookActions: { flexDirection: 'row', gap: 8, flexWrap: 'wrap', alignItems: 'center' },
+  readBtn: {
+    marginTop: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,178,62,0.14)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,178,62,0.3)',
+  },
+  readBtnText: { color: colors.acc2, fontSize: 12, fontWeight: '800' },
+  groupRow: { flexDirection: 'row', gap: 6, marginTop: 10 },
+  groupChip: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line },
+  groupChipOn: { backgroundColor: 'rgba(255,90,54,0.18)', borderColor: 'rgba(255,90,54,0.45)' },
+  groupChipText: { color: colors.muted, fontSize: 11, fontWeight: '700' },
+  groupChipTextOn: { color: colors.acc2 },
+  adultNotice: {
+    marginTop: 14,
+    padding: 12,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: 'rgba(255,90,54,0.35)',
+    backgroundColor: 'rgba(255,90,54,0.1)',
+  },
+  adultNoticeTitle: { color: colors.acc2, fontSize: 12, fontWeight: '800' },
+  adultNoticeText: { color: colors.muted, fontSize: 11, marginTop: 3, lineHeight: 17 },
   author: { color: colors.muted, fontSize: 12, marginTop: 4 },
   meta: { color: colors.muted2, fontSize: 11, marginTop: 4, lineHeight: 16 },
   bookBtn: {

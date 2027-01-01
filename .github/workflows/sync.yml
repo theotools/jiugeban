@@ -68,6 +68,10 @@ jobs:
         run: node scripts/sync-manhuaren.mjs --limit=24 --pages=2
       - name: Sync komiic (L1)
         run: node scripts/sync-komiic.mjs --limit=24 --pages=1
+      - name: Refresh existing Manhuaren signed page lists
+        run: node scripts/crawl-pages.mjs --source=manhuaren --refresh --existing --top=24 --max=80 --concurrency=2
+      - name: Enqueue crawl_job sample (Manhuaren pending chapters)
+        run: node scripts/crawl-queue.mjs --enqueue --source=manhuaren --limit=50
       - name: Merge + search index + smoke test
         run: npm run library && npm run index && npm run test:smoke
       - name: Upload changed L2 page lists to R2 (copymanga/baozimh/manhuaren)
@@ -87,6 +91,9 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
+      - name: Send Expo push for new chapters
+        if: steps.commit.outputs.changed == 'true'
+        run: node scripts/send-push.mjs
       - name: Notify Telegram on failure
         if: failure()
         run: node scripts/notify.mjs "⚠️ 九格半 sync 失敗：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

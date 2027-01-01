@@ -21,6 +21,8 @@ interface Props {
   initialPage?: number;
   onOpenChapter: (chapterId: string) => void;
   onProgress: (entry: HistoryEntry) => void;
+  adultOk: boolean;
+  requireAdult: (action: () => void) => void;
 }
 
 interface PageItemProps {
@@ -63,7 +65,7 @@ function PageImage({ uri, width, height }: PageItemProps) {
   );
 }
 
-export default function ReaderScreen({ chapterId, initialPage = 1, onOpenChapter, onProgress }: Props) {
+export default function ReaderScreen({ chapterId, initialPage = 1, onOpenChapter, onProgress, adultOk, requireAdult }: Props) {
   const { width } = useWindowDimensions();
   const pageHeight = Math.round(width * 1.42);
   const [reader, setReader] = useState<ReaderData | null>(null);
@@ -72,6 +74,8 @@ export default function ReaderScreen({ chapterId, initialPage = 1, onOpenChapter
   const [offline, setOffline] = useState(false);
   const [downloading, setDownloading] = useState<{ done: number; total: number } | null>(null);
   const [pageIndex, setPageIndex] = useState(Math.max(0, initialPage - 1));
+  const [mode, setMode] = useState<'vertical' | 'single'>('vertical');
+  const [bg, setBg] = useState<'dark' | 'sepia' | 'black'>('dark');
   const progressRef = useRef(onProgress);
   progressRef.current = onProgress;
 
@@ -184,10 +188,27 @@ export default function ReaderScreen({ chapterId, initialPage = 1, onOpenChapter
     );
   }
 
+  if (reader.ageRating === 'r18' && !adultOk) {
+    return (
+      <View style={styles.center}>
+        <View style={styles.pendingCard}>
+          <View style={styles.adultCircle}><Text style={styles.adultCircleText}>18+</Text></View>
+          <Text style={styles.pendingTitle}>{reader.title}</Text>
+          <Text style={styles.pendingText}>本作品含 18 禁／成人內容。請先確認你已年滿 18 歲。</Text>
+          <Pressable onPress={() => requireAdult(() => {})} style={styles.primaryBtn}>
+            <Text style={styles.primaryText}>確認已滿 18 歲</Text>
+          </Pressable>
+        </View>
+      </View>
+    );
+  }
+
   const sourcePages = offline ? pages : pages.map((p) => assetUrl(p));
+  const bgColor = bg === 'sepia' ? '#f2e8d5' : bg === 'black' ? '#000' : colors.bg;
+  const currentPage = Math.min(sourcePages.length, Math.max(0, pageIndex));
 
   return (
-    <View style={styles.wrap}>
+    <View style={[styles.wrap, { backgroundColor: bgColor }]}>
       <View style={styles.topBar}>
         <View style={{ flex: 1, minWidth: 0 }}>
           <Text style={styles.title} numberOfLines={1}>{reader.title}</Text>
@@ -195,6 +216,12 @@ export default function ReaderScreen({ chapterId, initialPage = 1, onOpenChapter
             {reader.chapterTitle} · {pages.length} 頁{offline ? ' · 離線' : ''}
           </Text>
         </View>
+        <Pressable onPress={() => setMode((m) => (m === 'vertical' ? 'single' : 'vertical'))} style={styles.dlBtn}>
+          <Text style={styles.dlText}>{mode === 'vertical' ? '單頁' : '直向'}</Text>
+        </Pressable>
+        <Pressable onPress={() => setBg((b) => (b === 'dark' ? 'sepia' : b === 'sepia' ? 'black' : 'dark'))} style={styles.dlBtn}>
+          <Text style={styles.dlText}>{bg === 'dark' ? '深墨' : bg === 'sepia' ? '暖紙' : '純黑'}</Text>
+        </Pressable>
         <Pressable onPress={() => void handleDownload()} disabled={Boolean(downloading)} style={styles.dlBtn}>
           <Text style={styles.dlText}>
             {downloading ? `${downloading.done}/${downloading.total}` : offline ? '已離線' : '下載本章'}
@@ -202,6 +229,41 @@ export default function ReaderScreen({ chapterId, initialPage = 1, onOpenChapter
         </Pressable>
       </View>
 
+      {mode === 'single' ? (
+        <View style={[styles.singleWrap, { backgroundColor: bgColor }]}>
+          <View style={styles.singleImageWrap}>
+            {sourcePages[currentPage] ? <PageImage uri={sourcePages[currentPage]!} width={width} height={pageHeight} /> : null}
+          </View>
+          <View style={styles.singleBar}>
+            <Pressable onPress={() => setPageIndex((i) => Math.max(0, i - 1))} disabled={currentPage <= 0} style={[styles.navBtn, currentPage <= 0 && styles.disabled]}>
+              <Text style={styles.navText}>‹ 上一頁</Text>
+            </Pressable>
+            <Text style={styles.singleCount}>{currentPage + 1} / {sourcePages.length}</Text>
+            <Pressable
+              onPress={() => {
+                if (currentPage >= sourcePages.length - 1) {
+                  if (reader.nextId) onOpenChapter(reader.nextId);
+                } else setPageIndex((i) => Math.min(sourcePages.length - 1, i + 1));
+              }}
+              style={styles.navBtn}
+            >
+              <Text style={styles.navText}>{currentPage >= sourcePages.length - 1 ? '下一話 ›' : '下一頁 ›'}</Text>
+            </Pressable>
+          </View>
+          <View style={styles.footerBtns}>
+            {reader.prevId ? (
+              <Pressable onPress={() => onOpenChapter(reader.prevId!)} style={styles.navBtn}>
+                <Text style={styles.navText}>← 上一話</Text>
+              </Pressable>
+            ) : null}
+            {reader.nextId ? (
+              <Pressable onPress={() => onOpenChapter(reader.nextId!)} style={[styles.navBtn, styles.navBtnAcc]}>
+                <Text style={styles.navText}>下一話 →</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        </View>
+      ) : (
       <FlatList
         data={sourcePages}
         keyExtractor={(_, idx) => `${reader.chapterId}-${idx}`}
@@ -232,6 +294,7 @@ export default function ReaderScreen({ chapterId, initialPage = 1, onOpenChapter
           </View>
         }
       />
+      )}
     </View>
   );
 }
@@ -307,6 +370,20 @@ const styles = StyleSheet.create({
   },
   pendingTitle: { color: colors.text, fontSize: 19, fontWeight: '900', marginTop: 14, textAlign: 'center' },
   pendingText: { color: colors.muted, fontSize: 13, lineHeight: 21, marginTop: 8, textAlign: 'center' },
+  adultCircle: {
+    width: 56,
+    height: 56,
+    borderRadius: 15,
+    backgroundColor: '#ff3b30',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  adultCircleText: { color: '#fff', fontSize: 18, fontWeight: '900' },
+  singleWrap: { flex: 1, alignItems: 'center', paddingTop: 10, paddingBottom: 20 },
+  singleImageWrap: { flex: 1, justifyContent: 'center' },
+  singleBar: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 10 },
+  singleCount: { color: colors.muted, fontSize: 12, fontWeight: '700' },
+  disabled: { opacity: 0.4 },
   primaryBtn: {
     marginTop: 18,
     paddingHorizontal: 18,

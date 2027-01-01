@@ -300,23 +300,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
   // 2. Resolve page URLs:
   //    copymanga / baozimh / manhuaren 先讀 R2 預先上傳嘅 page list；
   //    （copymanga Worker 直接 fetch 漫畫站會收到 "error" 5 bytes；manhuaren 要簽名；baozimh 可直接解碼但讀 R2 更快）
-  let pageUrls: string[] | undefined;
-  if (bucket && ['copymanga', 'baozimh', 'manhuaren'].includes(source)) {
-    try {
-      const meta = await bucket.get(`pages/${source}/${key}/${comicId}/${chapterId}.json`);
-      if (meta) {
-        const j = (await meta.json()) as { urls?: unknown };
-        if (Array.isArray(j.urls) && j.urls.length > 0 && j.urls.every((u) => typeof u === 'string')) {
-          pageUrls = j.urls as string[];
-        }
-      }
-    } catch (err) {
-      console.warn('[img] R2 page-list read failed', err);
-    }
-  }
-  // D1 pages_json fallback（新 crawler / sync-d1 會將 page list 存 D1；唔使逐個上傳 R2）
-  // zaimanhua 簽名 TTL 短：由 resolvePages 每次回源拎新鮮 URL，唔用 D1 存嘅舊簽名。
-  if (!pageUrls && env.DB && source !== 'zaimanhua') {
+  async function readD1PageUrls(): Promise<string[] | undefined> {
+    if (!env.DB || source === 'zaimanhua') return undefined;
     try {
       const row = await env.DB.prepare(
         `SELECT pages_json FROM chapter
@@ -328,12 +313,35 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
       if (row?.pages_json) {
         const arr = JSON.parse(row.pages_json) as unknown;
         if (Array.isArray(arr) && arr.length > 0 && arr.every((u) => typeof u === 'string')) {
-          pageUrls = arr as string[];
+          return arr as string[];
         }
       }
     } catch (err) {
       console.warn('[img] D1 page-list read failed', err);
     }
+    return undefined;
+  }
+
+  let pageUrls: string[] | undefined;
+  let pageUrlsFromR2 = false;
+  if (bucket && ['copymanga', 'baozimh', 'manhuaren'].includes(source)) {
+    try {
+      const meta = await bucket.get(`pages/${source}/${key}/${comicId}/${chapterId}.json`);
+      if (meta) {
+        const j = (await meta.json()) as { urls?: unknown };
+        if (Array.isArray(j.urls) && j.urls.length > 0 && j.urls.every((u) => typeof u === 'string')) {
+          pageUrls = j.urls as string[];
+          pageUrlsFromR2 = true;
+        }
+      }
+    } catch (err) {
+      console.warn('[img] R2 page-list read failed', err);
+    }
+  }
+  // D1 pages_json fallback（新 crawler / sync-d1 會將 page list 存 D1；唔使逐個上傳 R2）
+  // zaimanhua 簽名 TTL 短：由 resolvePages 每次回源拎新鮮 URL，唔用 D1 存嘅舊簽名。
+  if (!pageUrls) {
+    pageUrls = await readD1PageUrls();
   }
   if (!pageUrls) {
     try {
@@ -405,9 +413,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
 
   // 3. Fetch image from origin
   const ticket = source === 'komiic' ? komiicTickets.get(target) : undefined;
-  let imgRes: Response;
-  try {
-    imgRes = await fetchWithTimeout(target, {
+  const fetchOrigin = (u: string) =>
+    fetchWithTimeout(u, {
       headers: {
         'User-Agent': UA,
         Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
@@ -416,9 +423,31 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env, request, w
         ...(ticket ? { 'X-Image-Ticket': ticket } : {}),
       },
     });
+  let imgRes: Response;
+  try {
+    imgRes = await fetchOrigin(target);
   } catch (err) {
     console.warn('[img] origin fetch failed', err);
     return textResponse('origin image timeout', 502, { 'Retry-After': '10' });
+  }
+  if (!imgRes.ok && pageUrlsFromR2 && source === 'manhuaren') {
+    // 舊 R2 page list 簽名過期：試 D1 pages_json（sync-d1 更新後較新）
+    const d1Pages = await readD1PageUrls();
+    const alt = d1Pages?.[idx];
+    if (alt && alt !== target) {
+      try {
+        const altHost = new URL(alt).hostname;
+        if (MHR_HOST_SUFFIXES.some((s) => hostMatches(altHost, s))) {
+          const retry = await fetchOrigin(alt);
+          if (retry.ok) {
+            imgRes = retry;
+            target = alt;
+          }
+        }
+      } catch {
+        /* ignore */
+      }
+    }
   }
   if (!imgRes.ok) {
     return textResponse(`origin image ${imgRes.status}`, imgRes.status === 404 ? 404 : 502, { 'Retry-After': '20' });

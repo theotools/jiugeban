@@ -15,10 +15,11 @@ const latest = title.chapters.length > 0 ? title.chapters[title.chapters.length 
 const href = `/manga/${title.slug}`;
 ---
 
-<article class="card">
-  <a class="card-cover" href={href} aria-label={`${title.title} 詳情`}>
+<article class:list={['card', { 'adult-card': title.ageRating === 'r18' }]} data-adult={title.ageRating === 'r18' ? '1' : undefined}>
+  <a class="card-cover" href={href} aria-label={`${title.title} 詳情`} data-adult-link={title.ageRating === 'r18' ? '' : undefined}>
     <Cover title={title.title} titleHans={title.titleHans} coverUrl={title.coverUrl} />
     {rank ? <span class="card-rank" aria-label={`第 ${rank} 名`}>{rank}</span> : null}
+    {title.ageRating === 'r18' ? <span class="adult-pill">18+</span> : title.ageRating === 'r15' ? <span class="adult-pill r15">15+</span> : null}
     {showStatus && (
       <span class:list={['pill card-badge', `pill-${title.status}`]} data-no-i18n>
         <span class="hant-only">{statusLabel(title.status)}</span>
@@ -26,7 +27,7 @@ const href = `/manga/${title.slug}`;
       </span>
     )}
   </a>
-  <a class="card-title" href={href} data-no-i18n>
+  <a class="card-title" href={href} data-no-i18n data-adult-link={title.ageRating === 'r18' ? '' : undefined}>
     <span class="hant-only">{title.title}</span>
     <span class="hans-only">{title.titleHans}</span>
   </a>

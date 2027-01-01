@@ -31,8 +31,19 @@ test('Mobile catalog API：home / rank / search / detail / read（含 pending）
 
   const search = await request.get('/api/mobile/search?q=' + encodeURIComponent('鬼滅'));
   expect(search.status()).toBe(200);
-  const searchJson = (await search.json()) as { titles: { title: string }[] };
+  const searchJson = (await search.json()) as { titles: { title: string; ageRating?: string }[] };
   expect(searchJson.titles.some((t) => t.title.includes('鬼滅'))).toBe(true);
+  expect(searchJson.titles[0]?.ageRating).toMatch(/^(general|r15|r18)$/);
+
+  const updates = await request.get('/api/mobile/updates?limit=5');
+  expect(updates.status()).toBe(200);
+  expect(((await updates.json()) as { titles: unknown[] }).titles.length).toBeGreaterThan(0);
+  const tags = await request.get('/api/mobile/tags');
+  expect(tags.status()).toBe(200);
+  expect(((await tags.json()) as { tags: unknown[] }).tags.length).toBeGreaterThan(0);
+  const browse = await request.get('/api/mobile/browse?tag=' + encodeURIComponent('冒險') + '&limit=5');
+  expect(browse.status()).toBe(200);
+  expect(((await browse.json()) as { titles: unknown[] }).titles.length).toBeGreaterThan(0);
 
   // 揀一部有可讀章節嘅作品測 detail + read
   let picked: { title: Title; chapterId: string } | null = null;

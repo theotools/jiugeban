@@ -77,7 +77,7 @@ const jsonLd = {
       </span>
     </nav>
 
-    <section class="detail">
+    <section class:list={['detail', { 'adult-card': title.ageRating === 'r18' }]} data-adult={title.ageRating === 'r18' ? '1' : undefined}>
       <div class="detail-cover">
         <Cover title={title.title} titleHans={title.titleHans} coverUrl={title.coverUrl} eager />
       </div>
@@ -102,6 +102,8 @@ const jsonLd = {
             <span class="hant-only">{statusLabel(title.status)}</span>
             <span class="hans-only">{statusLabelHans(title.status)}</span>
           </span>
+          {title.ageRating === 'r18' && <span class="pill pill-acc">18+ 成人內容</span>}
+          {title.ageRating === 'r15' && <span class="pill">15+</span>}
           <span>作者：<b>{title.author || '不詳'}</b></span>
           <span>九格半書庫：<b>{lines.length > 1 ? `${lines.length} 源已整合` : '已收錄'}</b></span>
           <span>更新：<b>{relativeTime(title.lastUpdatedAt)}</b></span>
@@ -128,13 +130,20 @@ const jsonLd = {
           </div>
         )}
 
+        {title.ageRating === 'r18' && (
+          <div class="notice" style="margin:14px 0 0;border-color:rgba(255,90,54,.35)">
+            <b>18 禁提示</b>
+            <span>本作品含成人內容，請確認已年滿 18 歲（首次觀看會要求確認）。</span>
+          </div>
+        )}
+
         <p class="detail-desc" data-no-i18n>
           <span class="hant-only">{title.description || '暫無簡介。'}</span>
           <span class="hans-only">{title.descriptionHans || title.description || '暂无简介。'}</span>
         </p>
 
         <div class="detail-actions">
-          <a class="btn btn-primary" href={startHref}>
+          <a class="btn btn-primary" href={startHref} data-adult-link={title.ageRating === 'r18' ? '' : undefined}>
             {hasReader ? '開始閱讀' : '查看章節'}
             {hasReader && (
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13l11-6.5z" /></svg>
@@ -195,7 +204,7 @@ const jsonLd = {
             const internal = isReadable(best);
             const variantCount = chapterVariants(c).length;
             return (
-              <a class="chapter-item" href={`/read/${best.id}`} data-readable={internal ? '1' : '0'} data-special={/番外|特別篇|特别篇|SP\.?|Extra/i.test(c.title) ? '1' : '0'}>
+              <a class="chapter-item" href={`/read/${best.id}`} data-adult-link={title.ageRating === 'r18' ? '' : undefined} data-readable={internal ? '1' : '0'} data-special={/番外|特別篇|特别篇|SP\.?|Extra/i.test(c.title) ? '1' : '0'}>
                 <span class="ch-title" data-no-i18n>
                   <span class="hant-only">{c.title}</span>
                   <span class="hans-only">{c.titleHans}</span>

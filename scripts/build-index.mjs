@@ -55,6 +55,7 @@ async function main() {
       t.latestChapter ?? '',
       `${t.externalKey} ${t.slug} ${t.id}`,
       readable,
+      t.ageRating ?? 'general',
     ];
   });
 

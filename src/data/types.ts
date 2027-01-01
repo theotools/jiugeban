@@ -4,6 +4,8 @@ export type ContentMode = 'L1' | 'L2' | 'L3';
 
 export type TitleStatus = 'ongoing' | 'completed' | 'oneshot' | 'unknown';
 
+export type AgeRating = 'general' | 'r15' | 'r18';
+
 export interface PageRef {
   /** 原站圖片 URL（可能帶簽名同過期時間） */
   url: string;
@@ -93,6 +95,7 @@ export interface Title {
   lines: TitleLine[];
   syncedAt: number;
   hidden?: boolean;
+  ageRating?: AgeRating;
 }
 
 export interface LibraryFile {
@@ -118,4 +121,5 @@ export type SearchRow = [
   /** 11 latest */ string,
   /** 12 拼音/slug 關鍵字 */ string,
   /** 13 可站內閱讀版本數 */ number,
+  /** 14 年齡分級 general | r15 | r18 */ string,
 ];

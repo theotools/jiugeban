@@ -8,6 +8,7 @@ const TOKEN_KEY = 'jgb_mobile_token';
 const USER_KEY = 'jgb_mobile_user_v1';
 const GUEST_KEY = 'jgb_mobile_guest_v1';
 const REV_KEY = 'jgb_mobile_rev_v1';
+const AGE_KEY = 'jgb_mobile_age_v1';
 
 export function emptyDaily(): DailyState {
   return {
@@ -131,5 +132,25 @@ export async function saveToken(token: string | null): Promise<void> {
     } catch {
       /* ignore */
     }
+  }
+}
+
+export type AgeConsent = 'ok' | 'no' | '';
+
+export async function loadAgeConsent(): Promise<AgeConsent> {
+  try {
+    const v = await AsyncStorage.getItem(AGE_KEY);
+    return v === 'ok' || v === 'no' ? v : '';
+  } catch {
+    return '';
+  }
+}
+
+export async function saveAgeConsent(v: AgeConsent): Promise<void> {
+  try {
+    if (v) await AsyncStorage.setItem(AGE_KEY, v);
+    else await AsyncStorage.removeItem(AGE_KEY);
+  } catch {
+    /* ignore */
   }
 }

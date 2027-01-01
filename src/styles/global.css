@@ -2815,3 +2815,101 @@ mark {
   font: inherit;
   font-size: 0.78rem;
 }
+
+/* 18+ age gate & adult card blur */
+.adult-pill {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #ff3b30;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  z-index: 3;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.adult-pill.r15 {
+  background: #ffb23e;
+  color: #1b1408;
+}
+html:not([data-age="ok"]) .adult-card .cover img {
+  filter: blur(12px);
+  transform: scale(1.06);
+}
+.adult-card .cover {
+  overflow: hidden;
+}
+html:not([data-age="ok"]) .adult-card .cover::after {
+  content: "18+ 確認後觀看";
+  position: absolute;
+  inset: auto 8px 8px;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(11, 11, 14, 0.82);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  z-index: 2;
+}
+.age-gate-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(5, 5, 8, 0.78);
+  backdrop-filter: blur(8px);
+}
+.age-gate-modal[hidden] {
+  display: none;
+}
+.age-gate-card {
+  width: min(420px, 100%);
+  background: #17171f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  padding: 28px 24px 22px;
+  text-align: center;
+  color: var(--paper);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+.age-gate-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: #ff3b30;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+.age-gate-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+}
+.age-gate-card p {
+  margin: 0 0 18px;
+  color: #c9c5d2;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.age-gate-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.age-gate-hint {
+  display: block;
+  margin-top: 14px;
+  color: #777386;
+  font-size: 0.74rem;
+}

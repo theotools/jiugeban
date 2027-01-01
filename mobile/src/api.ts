@@ -49,14 +49,34 @@ export async function api<T>(path: string, opts: ApiOptions = {}): Promise<T> {
   }
 }
 
-export async function getHome(limit = 30): Promise<Title[]> {
+export async function getHome(limit = 60): Promise<Title[]> {
   const data = await api<{ titles: Title[] }>(`/api/mobile/home?limit=${limit}`);
   return data.titles;
 }
 
-export async function getRank(limit = 50): Promise<Title[]> {
-  const data = await api<{ titles: Title[] }>(`/api/mobile/rank?limit=${limit}`);
+export async function getRank(limit = 50, sort: 'hot' | 'updated' | 'readable' = 'hot'): Promise<Title[]> {
+  const data = await api<{ titles: Title[] }>(`/api/mobile/rank?limit=${limit}&sort=${encodeURIComponent(sort)}`);
   return data.titles;
+}
+
+export async function getUpdates(limit = 50): Promise<Title[]> {
+  const data = await api<{ titles: Title[] }>(`/api/mobile/updates?limit=${limit}`);
+  return data.titles;
+}
+
+export async function browseTitles(opts: { tag?: string; q?: string; sort?: 'hot' | 'updated' | 'readable'; limit?: number } = {}): Promise<Title[]> {
+  const params = new URLSearchParams();
+  if (opts.tag) params.set('tag', opts.tag);
+  if (opts.q) params.set('q', opts.q);
+  if (opts.sort) params.set('sort', opts.sort);
+  params.set('limit', String(opts.limit ?? 40));
+  const data = await api<{ titles: Title[] }>(`/api/mobile/browse?${params.toString()}`);
+  return data.titles;
+}
+
+export async function getTags(): Promise<{ name: string; nameHans: string; count: number }[]> {
+  const data = await api<{ tags: { name: string; nameHans: string; count: number }[] }>('/api/mobile/tags');
+  return data.tags;
 }
 
 export async function searchTitles(q: string): Promise<Title[]> {

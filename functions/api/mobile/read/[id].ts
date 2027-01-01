@@ -27,6 +27,7 @@ export const onRequestGet: PagesFunction<AppEnv> = async ({ env, params }) => {
     chapterTitle: st.chapter_title_hant,
     chapterTitleHans: st.chapter_title_hans,
     ord: Number(st.ord ?? 0),
+    ageRating: st.age_rating === 'r18' ? 'r18' : st.age_rating === 'r15' ? 'r15' : 'general',
   };
   if (pagesOrigin.length === 0) {
     let readableId: string | null = null;
